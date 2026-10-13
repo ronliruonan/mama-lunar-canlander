@@ -1,0 +1,12 @@
+ User 0: id=32: mWhich=1: mSystemWasBoth=false
+  mWidth=4800  mHeight=2400
+  mName=
+  mWallpaperComponent=ComponentInfo{com.android.systemui/com.android.systemui.wallpapers.ImageWallpaper}
+ User 0: id=31: mWhich=2: mSystemWasBoth=false
+  mWidth=4800  mHeight=2400
+  mName=
+  mWallpaperComponent=null
+ User 0: id=1: mWhich=1: mSystemWasBoth=false
+  mWidth=4800  mHeight=2400
+  mName=
+  mWallpaperComponent=ComponentInfo{com.android.systemui/com.android.systemui.wallpapers.ImageWallpaper}

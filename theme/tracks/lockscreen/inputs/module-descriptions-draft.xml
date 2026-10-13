@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 待通过官方母主题工程加入 themeInfo.xml 并再次由官方编辑器导出。
+     仅描述草稿，不是替换完整 themeInfo.xml 的文件，也不是授权文件。
+     描述只列本模块功能；12/24 小时兼容尚未通过真机，暂不宣传。
+     来源规则：https://open.oppomobile.com/documentation/page/info?id=13316 -->
+<ModuleDescriptionsDraft>
+    <LockscreenDescription>稻穗背景搭配清晰大字农历月日，显示闰月标记，并显示时间、公历和星期。</LockscreenDescription>
+    <IconsDescription>以深绿、米白和几何符号绘制的原创测试图标。锁屏使用者可保留系统默认图标。</IconsDescription>
+</ModuleDescriptionsDraft>

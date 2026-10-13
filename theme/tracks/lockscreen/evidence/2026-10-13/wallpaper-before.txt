@@ -1,0 +1,8 @@
+ User 0: id=30: mWhich=1: mSystemWasBoth=false
+  mWidth=4800  mHeight=2400
+  mName=
+  mWallpaperComponent=ComponentInfo{com.android.wallpaper.livepicker/com.android.wallpaper.livepicker.service.video.op.Op9Rt3VideoWallpaper}
+ User 0: id=1: mWhich=1: mSystemWasBoth=false
+  mWidth=4800  mHeight=2400
+  mName=
+  mWallpaperComponent=ComponentInfo{com.android.systemui/com.android.systemui.wallpapers.ImageWallpaper}

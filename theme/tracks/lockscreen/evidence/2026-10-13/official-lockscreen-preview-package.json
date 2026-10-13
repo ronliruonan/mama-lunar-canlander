@@ -1,0 +1,22 @@
+{
+  "bytes": 4313181,
+  "sha256": "e7aac8b815c3b04ee8126d46c715e81c622c09f461afb8ebad72033a7f35ea69",
+  "entries": [
+    "com.android.launcher",
+    "com.android.systemui",
+    "com.coloros.alarmclock",
+    "com.oppo.launcher",
+    "icons/",
+    "icons/allApps.xml",
+    "icons/fancy_icons/",
+    "icons/res/",
+    "icons/res/drawable-xxhdpi/",
+    "lockscreen/",
+    "lockscreen/lockstyle",
+    "picture/",
+    "themeInfo.xml"
+  ],
+  "theme_info": "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>\n<OplusSmartPhoneThemeInfo>\n  <Author>1</Author>\n  <Summary>农历锁屏单模块测试的锁屏_1791857212961</Summary>\n  <Description>1</Description>\n  <EditorVersion>6</EditorVersion>\n  <LastModifyTime>2022-12-01 11:03:23</LastModifyTime>\n  <IsGlobalTheme>0</IsGlobalTheme>\n  <UUID>B77BDD7E9BC749EA8C1C7E575B15CD5A</UUID>\n  <PackageName>B77BDD7E9BC749EA8C1C7E575B15CD5A</PackageName>\n  <StandardVersion>1</StandardVersion>\n  <VersionName>1</VersionName>\n  <VersionCode>1</VersionCode>\n  <disableLockPictorial>1</disableLockPictorial>\n  <enableLauncherApplyEffect>1</enableLauncherApplyEffect>\n  <packageInfo>\n    <package name=\"com.android.launcher\" version=\"001,002\"/>\n    <package name=\"com.android.systemui\" version=\"001\"/>\n    <package name=\"com.coloros.alarmclock\" version=\"001\"/>\n    <package name=\"com.oppo.launcher\" version=\"001\"/>\n    <package name=\"icons\" version=\"001\"/>\n    <package name=\"lockscreen\" version=\"001\"/>\n    <package name=\"picture\" version=\"001\"/>\n    <package name=\"picture-quicksearchbox\" version=\"001\"/>\n  </packageInfo>\n  <resolutionInfo>\n    <resolution>1920*1080</resolution>\n    <resolution>960*540</resolution>\n  </resolutionInfo>\n</OplusSmartPhoneThemeInfo>",
+  "scope": "官方锁屏调试自动生成；默认图标不得作最终原创交付；包仅临时目录和设备调试目录",
+  "not_long_term_license": true
+}

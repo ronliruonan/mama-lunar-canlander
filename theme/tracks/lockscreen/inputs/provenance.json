@@ -1,0 +1,7 @@
+{
+  "source": "theme/exports/爸妈农历日期验证_6.theme",
+  "source_sha256": "ed24bd5946053fb2e950b7ea3da0952496bff4bd66552b8b91e091a1b89d53d0",
+  "background": "项目已有原创稻穗图，不含日期；不是用户当前壁纸",
+  "change": "按官方 #time_format 区分 12/24 小时；农历月日和闰月变量保持；最终包必须由官方编辑器导出",
+  "input_only": true
+}
