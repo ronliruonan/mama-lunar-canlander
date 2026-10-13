@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<OppoSmartPhoneThemeInfo>
+  <Cards>
+    <Card title="清历小卡" description="动态农历月日大字显示" script="w2_h2/widget1" preview="w2_h2/preview/preview_widget1.png" uuid="2-2-1" />
+    <Card title="清历横卡" description="动态农历月日大字显示" script="w4_h2/widget1" preview="w4_h2/preview/preview_widget1.png" uuid="4-2-1" />
+    <Card title="清历大卡" description="动态农历月日大字显示" script="w4_h4/widget1" preview="w4_h4/preview/preview_widget1.png" uuid="4-4-1" />
+  </Cards>
+</OppoSmartPhoneThemeInfo>

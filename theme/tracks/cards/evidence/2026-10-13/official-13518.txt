@@ -1,0 +1,131 @@
+ 文本<Text> 
+ 功能概述 
+ 
+ 支持范围：所有场景 
+ 
+ 显示指定格式的文字，坐标属性支持变量 
+ xml 规范 
+ < Text x = "" y = "" alignV = "" align = "" color = "" size = "" format = "" paras = "" visibility = "" /> 
+ 
+ 参数说明 
+ 
+table th:first-of-type {
+ width: 15%;
+}
+table th:nth-of-type(2) {
+ width: 20%;
+}
+table th:nth-of-type(3) {
+ width: 65%;
+}
+ 
+ 
+ 
+ 
+ 参数 
+ 类型 
+ 描述 
+ 
+ 
+ 
+ 
+ color 
+ 十六位颜色代码 
+ 文字颜色，#FFFFFF 
+ 
+ 
+ size 
+ 数值 
+ 文字大小，单位 ps 
+ 
+ 
+ bold 
+ 数值或 true/false 
+ 粗体，1/true 表示加粗 
+ 
+ 
+ format 
+ 字符串 
+ 如果需要在文字中显示变量数字，需要指定格式, 用%d 指定数字位置 
+ 
+ 
+ paras 
+ 字符串 
+ 如果指定了 format, 需要在 paras 里指定%d 对应的变量表达式, 可以有多个变量表达式用"," 隔开 
+ 
+ 
+ text 
+ 字符串 
+ 文字显示内容 
+ 
+ 
+ align 
+ left, center, right 
+ 文字坐标的对齐方式 
+ 
+ 
+ textExp 
+ 字符串 
+ 文字表达式，可以直接调用变量等如想要输出“现在时间是 9 点”，可以写成 textExp="‘现在时间是’+#hour12+‘点’" 
+ 
+ 
+ width 
+ 数值 
+ 文字宽度,当文字超过指定宽度时会被切掉。如果指定了多行显示，则会折行显示。如果指定了文字滚动，则会在指定的位置滚动显示文字 
+ 
+ 
+ marqueeSpeed 
+ 数值 
+ 文字滚动速度，配合上面的宽度使用。需设置文本宽，只支持单行显示的文本滚动 
+ 
+ 
+ marqueeGap 
+ 数值 
+ 滚动间隔。当文字显示完后再次出现的间隔，默认为四个汉字的宽度 
+ 
+ 
+ multiLine 
+ true/false 
+ 是否支持多行显示，默认 false 
+ 
+ 
+ autoLineFeed 
+ true/false 
+ 是否支持自动换行，默认 false 
+ 
+ 
+ spacingMult 
+ 数值 
+ 行距倍数 默认 1 
+ 
+ 
+ spacingAdd 
+ 数值 
+ 行距增加量 默认 0 
+ 
+ 
+ typeface 
+ 字符串 
+ 字体文件路径，会加载该路径字体文件并设置为文本字体 
+ 
+ 
+ shadow 
+ 字符串 
+ 文本投影，需设置 4 个数字，以|分割，阴影半径| X 轴方向的偏移量| Y 轴方向的偏移量|阴影颜色，如 shadow=“5.0|5|5|#585858” 
+ 
+ 
+ letterSpacing 
+ 数值 
+ 字符间隔。默认 0，无间隔，1 表示一个字符的间隔，支持设置浮点型数值，如 0.3，表示字符间隔是 0.3 个字符宽。 
+ 
+ 
+ gradient 
+ 字符串 
+ 文字渐变色，必须设置完整的七个参数，以|分隔，x0|y0|x1|y1|startColor|endColor|mode，前四个参数表示坐标位置，startColor 表示开始颜色，endColor 表示结束颜色，mode 表示着色模式支持 clamp 和 repeat，如：gradient=“0|0|800|0|#ec1c24|#1f1cec|repeat”，表示 x 轴方向 0-800 范围进行渐变颜色 
+ 
+ 
+ 
+ 应用示例 
+ 示例：format里面%d 保留的数字替代符，实际上是通过paras里面的变量 #sms_unread_count 来进行填充的。 
+ < Text x = "420" y = "840" alignV = "center" align = "center" color = "#ffffff" size = "48" format = "您有%d 个未读信息" paras = "#sms_unread_count" visibility = "#sms_unread_count" /> 
+ 

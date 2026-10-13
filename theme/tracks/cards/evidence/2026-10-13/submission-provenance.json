@@ -1,0 +1,14 @@
+{
+  "base_export_sha256": "4dada0f3a12b90b0ab1b95e81085fe24c3956251592361401ef47dc1b02271c0",
+  "prepared_sha256": "709a9212e671a581154bf801e571e49752a3f5173eab42294d16ae3c73e56775",
+  "method": "manual metadata repair per official 12225; not a new editor export",
+  "changes": [
+    "remove duplicate-import suffix from Summary",
+    "register picture in packageInfo",
+    "restore three Card descriptions",
+    "replace catalogue pictures with original static layout examples"
+  ],
+  "scripts_modified": false,
+  "authorization": "none granted by packaging",
+  "release_status": "pending engine/device/designer/review checks"
+}

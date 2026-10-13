@@ -1,0 +1,52 @@
+ 组件卡常见问题 
+ 运营问题 
+ 组件卡推荐规则？ 
+ 当前组件卡tab页今日推荐与瀑布流【为你推荐】均为算法推荐，部分列表页面将通过标签识别数据优质的资源推荐。 
+ 组件卡需要什么资质？ 
+ 需入驻主题商店成为组件卡设计师，上传作品展示图以及作品文件，审核通过后即可拥有对应资质。 
+   
+ 资源上传问题 
+ 上传提示themeInfo.xml信息文件不存在 
+ 检查文件层级是否多压缩了一层文件包 
+ 步数，心率组件被打回 
+ 健康信息内容需要删除，当前有问题无法解决：步数，心率 
+ 步数，应用无法跳转快捷方式，但已经加了快捷跳转 
+ 应用跳转记得加category=“android.intent.category.LAUNCHER” 
+ 应用后无圆角 
+ 脚本需要放置背景图片 
+ 快捷APP如何添加未安装跳转商店APP下载详情页 
+ 可以配置market=“1”，如：QQ邮箱没有安装时会引导去软件商店下载 
+ 手机上显示组件内元素位置变了 
+ 背景不开放变量，需要调整设计稿 除背景以外的部分是遵循代码写的坐标和宽高，建议不做依赖边缘的设计 另建议在脚本编写时，采用相对布局的写法，比如 #view_height * 0.1 #view_width - 0.2* #view_width，并考虑各种桌面布局下的取值范围，在#view_height、#view_width调准确后，脚本效果不会有太大变化 
+ 更多建议来自设计师提供： 已知 设计稿的尺寸是450 判断 实际尺寸#view_width大于 450+75 的时候就内容居中 +75是oppo 圆角 一定要大于+75 的原因是 自己做的背景避免被系统裁剪 那么我们实际制作的时候就可以使用整体宽度缩减一点 高度缩减一点的写法 #view_width-(450 +75) 大于0使用 
+ 完整代码     
+ <Var name="oppo_bg_x" expression="ifelse(gt(#view_width-525,0),1,0)" type="number" persist="true" /> 
+   
+     <Var name="mjui_xfx" expression="ifelse(gt(#view_width-525,0),int(#view_width-525),0)" type="string" persist="true" /> 
+     <Var name="mjui_xfy" expression="ifelse(gt(#view_height-525,0),int(#view_height-525),0)" type="string" persist="true" /> 
+   
+     <Var name="w" expression="#view_width+int(@mjui_xfx)" type="number" /> 
+     <Var name="h" expression="#view_height+int(@mjui_xfy)" type="number" /> 
+      
+     <Var name="wx" expression="#w/450" type="number" /> 
+     <Var name="hy" expression="#h/450" type="number" /> 
+     <Image name="system" src="bg.png" isBackground="true" /> 
+     <!--<Image visibility="eq(#oppo_bg_x,1)" src="bg2.png" x="abs(int(#mjui_xfx)/2)+#w/2" y="abs(int(#mjui_xfy)/2)+#h/2" w="#w" h="#h" align="center" alignV="center" />--> 
+      
+     <Group x="abs(int(#mjui_xfx)/2)" y="abs(int(#mjui_xfy)/2)"> 
+     <Image src="a.png" x="#wx*37" y="#hy*84" w="min(#wx*100,100)" h="min(#wx*100,100)" align="left" alignV="center" /> 
+     </Group> 
+ 怎么跳转资源详情页 
+ 跳转命名 uri不支持表达式（即要将uri的内容用 Var变量引用） 
+ 为什么会出现卡片空白 
+ 多存在于4*4卡片 代表图片太多面积太大了 ，面积大概要限制在最小分辨率手机三屏的面积，需要删减素材，如背景纯色一般直接删除isBackground为true的src和对应图片，写成color="#xxxxxx（六位颜色值）" 就可以了 
+ 为什么打回资源说不得在预览图和简介展示友商图标及信息 
+ 不得包含友商图标或第三方安卓数码社区 
+ 切换布局后组件被裁减 
+ 来回切换几次布局一般可恢复 
+ 怎么将实现编辑项为【默认】，但实际展示的默认内容是另外的内容 
+ 用表达式，比如给一个string型变量赋值为 
+ ifelse(eqs(@var_example_str,‘默认’),‘默认的其他文本’,@var_example_str) 
+ 这样默认的时候此变量的值就是【默认的其他文本】了，而输入其他文本的时候就是用户输入的文本 其中 var_example_str 指的是文本输入框绑定的变量名 
+ 组件卡因“内存过大”打回 
+ 1.核实版本：早期版本是有异常，13.0.72-Test 及以后的版本恢复正常。 2.若是符合上述版本，请核实是否使用图片是否过多？（多张图片的面积累加>1.5个屏幕面积）建议减少图片数量、减小图片尺寸。 

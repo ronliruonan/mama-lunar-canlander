@@ -1,0 +1,410 @@
+ 变量<Var> 
+ 功能描述 
+ 
+ 支持范围：锁屏、主题卡、百变壁纸、一镜到底 
+ 
+ 通过 Var 标签自定义变量，指定变量名称、变量类型和变量值等参数，用于表达式计算、视图属性更新以及其它功能的实现。 
+ XML 规范 
+ 定义变量 
+ <!-- 定义数字类型变量 --> 
+ < Var name = "w" expression = "500" /> 
+
+ <!-- 定义字符串类型变量 --> 
+ < Var name = "desc" expression = "这是一段描述文本" type = "string" /> 
+ 
+ 使用变量 
+ Var 标签支持定义数字和字符串两种类型的变量，假设变量名称为"xxxx"，一般情况下，数字类型的变量通过"#xxxx"表达式来使用变量；字符串类型的变量通过"@xxxx"表达式来使用变量。例如： 
+ <!--
+1、Text 组件的 width 属性值引用 w 变量设置宽度，使用#符号引用数字类型变量
+2、textExp 属性值引用 desc 变量设置文字信息，使用@符号引用字符串类型变量
+--> 
+ < Text width = "#w" height = "200" textExp = "@desc" /> 
+ 
+ 特别注意 
+ 
+ 
+ 一个脚本文件 manifest.xml 中不要定义重复名称(name)的变量,变量一定要写名字(name=“xx”)，变量名不能跟内置的全局变量名称重复。 
+ 
+ 
+ 字符串类型的变量必现配置 type=“string”，否则默认为数字类型，可能导致字符串结果不符合预期。 
+ 
+ 
+ 变量的表达式中禁止包含自身变量。例如下面的示例中，变量 a1 的 expression 中调用了自身，会导致变量计算结果达不到预期。 
+ 
+ 
+ < Var name = "a1" expression = "#y_acc+#a1" /> 
+ 
+ 
+ 变量表达式中禁止有循环调用的关系。例如下面示例中，变量 a 调用了变量 c，变量 c 调用了变量 f，变量 f 又调用了变量 a，这三个变量循环调用，会导致变量计算结果达不到预期。 
+ 
+ < Var name = "a" expression = "#b+#c" /> 
+ < Var name = "c" expression = "#e+#f" /> 
+ < Var name = "f" expression = "#a+#m" /> 
+ 
+ 参数说明 
+ 
+ 
+ 
+ 参数 
+ 类型 
+ 选项 
+ 注释 
+ 
+ 
+ 
+ 
+ name 
+ 自定义名称 
+ 必填 
+ 变量名 
+ 
+ 
+ expression 
+ 表达式 
+ 选填 
+ 变量对应的表达式或常量 注意：如果定义字符串常量需要多一套单引号: expression="‘my string’" 
+ 
+ 
+ type 
+ number/string 
+ 选填 
+ 定义数值变量或字符串变量 默认：“number” 
+ 
+ 
+ threshold 
+ 数值 
+ 选填 
+ 阈值，当变量值的变化超过设定的阈值时，可以触发一些命令 
+ 
+ 
+ persist 
+ true/false 
+ 选填 
+ 变量本地持久化，默认 false。指定为 true 后，重启手机或者应用重启后，数据仍然保留。当资源取消应用后，数据将被清除。常用于设备重启后需要保存数据的场景。 
+ 
+ 
+ globalPersist 
+ true/false 
+ 选填 
+ 变量全局持久化，默认 false。指定为 true 后，变量值将保存到系统中，重启手机或者切换其它资源后，数据仍然会保留。常用于音乐感知玩法。 
+ 
+ 
+ 
+ 应用示例 
+ 示例一： 变量的变量动画，设置 name 等于 sss 的全局变量在 0~300ms 内值从#ani_begin_x 变化到 0，然后一直保持不变。 
+ <Var name="sss">
+ <VariableAnimation>
+ <AniFrame value="#ani_begin_x" time="0"/>
+ <AniFrame value="0" time="300"/>
+ <AniFrame value="0" time="100000000000000"/>
+ </VariableAnimation>
+</Var>
+ 
+ 示例二： 演示设置阈值，当 expression 的值大于或等于阈值 threshold 时，则执行 Trigger 中的命令，设置图片的 visibility 属性为 toggle。 
+ <Image name="img" x="540" y="300" w="200" h="200" src="123.jpg"/>
+<Var name="timeTest" expression="#second % 2" threshold="1">
+ <Trigger>
+ <Command target="img.visibility" value="toggle"/>
+ </Trigger>
+</Var>
+ 
+ 附录 
+ 全局变量 
+ 全局变量是指在主题引擎中已经预置好的固定名字的变量，可供直接使用 
+ 
+ 触摸 
+ 
+ 
+ 
+ 
+ 变量 
+ 解释 
+ 备注 
+ 
+ 
+ 
+ 
+ touch_x 
+ 当前触摸点的 x 坐标 
+ 
+ 
+ 
+ touch_y 
+ 当前触摸点的 y 坐标 
+ 
+ 
+ 
+ touch_begin_x 
+ 按下屏幕时的初始 x 坐标 
+ 
+ 
+ 
+ touch_begin_y 
+ 按下屏幕时的初始 y 坐标 
+ 
+ 
+ 
+ touch_begin_time 
+ 按下屏幕时的时间 
+ 
+ 
+ 
+ touch_pressure 
+ 按屏幕的压力值【需要设备支持】 
+ 
+ 
+ 
+ 
+ 
+ 日期时间 
+ 
+ 
+ 
+ 
+ 变量 
+ 解释 
+ 备注 
+ 
+ 
+ 
+ 
+ time 
+ 时间 
+ 由于历史原因，time 全局变量在不同场景下有不同的含义，并取不同的值： 1、主题卡场景下，time 变量取当前时间的时间戳。2、非主题卡场景下（锁屏、百变壁纸、一镜到底等），time 变量取当前设备开机时间的时间戳。 
+ 
+ 
+ time_sys 
+ 系统时间毫秒数，当前时间戳除以 3600000 并取余数即为 time_sys 的值 
+ 
+ 
+ 
+ year 
+ 年份 
+ 
+ 
+ 
+ month 
+ 月份（取值范围是 0~11，0 表示一月，1 表示二月，以此类推） 
+ 
+ 
+ 
+ date 
+ 日期 
+ 
+ 
+ 
+ day_of_week 
+ 星期（1 表示星期日，2 表示星期一，等等） 
+ 
+ 
+ 
+ hour12 
+ 12 小时制小时数 
+ 
+ 
+ 
+ hour24 
+ 24 小时制小时数 
+ 
+ 
+ 
+ minute 
+ 分钟 
+ 
+ 
+ 
+ second 
+ 秒 
+ 
+ 
+ 
+ ishour12 
+ 是否是 12 小时制（true，false） 
+ 
+ 
+ 
+ ampm 
+ 值等于 0 时为 上午，等于 1 时为 下午 
+ 
+ 
+ 
+ time_format 
+ 值为 0 时表示 12h 制，为 1 时表示 24h 制 
+ 
+ 
+ 
+ 
+ 特别注意： 
+ 由于历史原因，time 全局变量在不同场景下有不同的含义，并取不同的值： 
+ 1、主题卡场景下，time 变量取当前时间的时间戳。 
+ 2、非主题卡场景下（锁屏、百变壁纸、一镜到底等），time 变量取当前设备开机时间的时间戳。 
+ 
+ 农历 
+ 
+ 
+ 
+ 
+ 变量 
+ 解释 
+ 备注 
+ 
+ 
+ 
+ 
+ year_lunar 
+ 农历年份 
+ 
+ 
+ 
+ year_lunar1864 
+ 用来计算天干地支 
+ 
+ 
+ 
+ year_lunar_leap 
+ 0/1：是否闰年 
+ 
+ 
+ 
+ month_lunar 
+ 农历月份从 1 开始计 
+ 
+ 
+ 
+ month_lunar_leap 
+ 0/1：是否润月 
+ 
+ 
+ 
+ date_lunar 
+ 农历日期 从 1 开始计 
+ 
+ 
+ 
+ 
+ 
+ 电池相关 
+ 
+ 
+ 
+ 
+ 变量 
+ 解释 
+ 备注 
+ 
+ 
+ 
+ 
+ battery_level 
+ 当前电量，取值范围 1~100 
+ 
+ 
+ 
+ battery_state 
+ 当前电池状态，取值如下：0 表示正常使用状态；1 表示正在充电状态；2 表示低电量状态（电量小于 20）；3 表示电量已充满； 
+ 
+ 
+ 
+ 
+ 
+ 屏幕相关 
+ 
+ 
+ 
+ 
+ 变量 
+ 解释 
+ 备注 
+ 
+ 
+ 
+ 
+ screen_width 
+ 屏幕宽度 
+ 
+ 
+ 
+ screen_height 
+ 屏幕高度 
+ 
+ 
+ 
+ raw_screen_width 
+ 物理宽度(当前设备的屏幕分辨率，不受根节点 screenWidth 的影响) 
+ 
+ 
+ 
+ raw_screen_height 
+ 物理高度 
+ 
+ 
+ 
+ view_width 
+ view 的宽度 
+ 
+ 
+ 
+ view_height 
+ view 的高度 
+ 
+ 
+ 
+ 
+ 
+ 节日节气相关 
+ 
+ 
+ 
+ 
+ 变量 
+ 解释 
+ 备注 
+ 
+ 
+ 
+ 
+ feast 
+ 公历，阴历等节日，如：中秋节，植树节，父亲节等 
+ 
+ 
+ 
+ lunar_solar_term 
+ 24 节气，如：春分，冬至等 
+ 
+ 
+ 
+ 
+ 
+ 其它 
+ 
+ 
+ 
+ 
+ 变量 
+ 解释 
+ 备注 
+ 
+ 
+ 
+ 
+ sms_unread_count 
+ 未读短信数 
+ 
+ 
+ 
+ call_missed_count 
+ 未接电话数 
+ 
+ 
+ 
+ point_count 
+ 积分常量 
+ 
+ 
+ 
+ frame_rate 
+ 当前屏幕帧率 
+ 
+ 
+ 
+ 

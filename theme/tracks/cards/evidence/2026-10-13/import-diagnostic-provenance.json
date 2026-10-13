@@ -1,0 +1,11 @@
+{
+  "purpose": "Distinguish actual local file reload from cached previous resource metadata",
+  "kind": "Diagnostic metadata variant of official-export-derived prepared package; not another official export or release",
+  "base_sha256": "709a9212e671a581154bf801e571e49752a3f5173eab42294d16ae3c73e56775",
+  "sha256": "06ee2bbd8735388afc143a0cf7af2d4d994c338174eb7b8e7bc4bb594ca555fe",
+  "identity": "F128040A66B549F5A4881662EC795393",
+  "author": "LunarCal",
+  "script_or_background_modified": false,
+  "engine_info_modified": false,
+  "summary": "清历卡导入诊断"
+}

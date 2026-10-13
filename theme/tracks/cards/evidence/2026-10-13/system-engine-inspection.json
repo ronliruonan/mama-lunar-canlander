@@ -1,0 +1,24 @@
+{
+  "package": "com.heytap.colorfulengine",
+  "version": "13.0.83",
+  "sha256": "9d68f6ca5557124b9f52453353787acf02f4a5c77a44bda142fbb5365c8cf3ab",
+  "kind": "read-only string presence; does not prove execution",
+  "matches": {
+    "month_lunar": [
+      "classes.dex"
+    ],
+    "date_lunar": [
+      "classes.dex"
+    ],
+    "month_lunar_leap": [
+      "classes.dex"
+    ],
+    "WidgetSelectActivity": [
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "ThemeWidgetActivity": [
+      "classes.dex"
+    ]
+  }
+}

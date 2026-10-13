@@ -1,0 +1,24 @@
+$ adb shell getprop ro.product.model
+MT2110
+
+$ adb shell getprop ro.build.display.id
+MT2110_14.0.0.2701(CN01)
+
+$ adb shell getprop ro.build.version.release
+14
+
+$ adb shell getprop ro.build.version.oplusrom
+V14.0.0
+
+$ adb shell getprop persist.sys.locale
+zh-CN
+
+$ adb shell getprop persist.sys.timezone
+Asia/Shanghai
+
+$ adb shell date
+Tue Oct 13 11:22:24 CST 2026
+
+$ adb shell cmd appops get com.heytap.themestore MANAGE_EXTERNAL_STORAGE
+Uid mode: MANAGE_EXTERNAL_STORAGE: deny
+MANAGE_EXTERNAL_STORAGE: default; time=+1h20m24s847ms ago; rejectTime=+3d17h32m24s720ms ago

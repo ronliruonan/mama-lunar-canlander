@@ -1,0 +1,18 @@
+{
+  "verified_at": "2026-10-13T13:17:06+08:00",
+  "package": "com.heytap.themestore",
+  "permission": "MANAGE_EXTERNAL_STORAGE",
+  "user_authorization": "User explicitly answered 用 ADB 关闭",
+  "direct_appops_write": {
+    "result": "rejected by device Android SecurityException",
+    "missing_permission": "MANAGE_APP_OPS_MODES",
+    "success_claimed": false
+  },
+  "standard_settings_intent": "android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION with package:com.heytap.themestore",
+  "settings_screen_observation": "Screencap black; device Dozing; no blind taps",
+  "final_readonly_checks": 2,
+  "final_appops_output": "Uid mode: MANAGE_EXTERNAL_STORAGE: deny\nMANAGE_EXTERNAL_STORAGE: default; time=+24m39s793ms ago; rejectTime=+1h39m12s758ms ago",
+  "all_files_access_enabled": false,
+  "closing_action_observed": false,
+  "privilege_escalation_or_security_bypass": false
+}

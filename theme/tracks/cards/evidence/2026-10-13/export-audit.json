@@ -1,0 +1,43 @@
+{
+  "file": "theme/tracks/cards/exports/稻穗清历_官方编辑器测试.theme",
+  "sha256": "4dada0f3a12b90b0ab1b95e81085fe24c3956251592361401ef47dc1b02271c0",
+  "zip_crc": "pass",
+  "xml_structure": "pass",
+  "identity": "BCB21E98EA7A4D23B8416A105C72CA31",
+  "engine_info": "<EngineInfo>\n    <item pkg=\"com.heytap.widgetengine\" version=\"20106\" />\n  </EngineInfo>\n  ",
+  "manifests": [
+    {
+      "path": "theme-widget/w2_h2/widget1/manifest.xml",
+      "alias": "清历小卡",
+      "date_sizes": [
+        "64",
+        "64",
+        "64"
+      ]
+    },
+    {
+      "path": "theme-widget/w4_h2/widget1/manifest.xml",
+      "alias": "清历横卡",
+      "date_sizes": [
+        "100",
+        "100"
+      ]
+    },
+    {
+      "path": "theme-widget/w4_h4/widget1/manifest.xml",
+      "alias": "清历大卡",
+      "date_sizes": [
+        "144",
+        "144",
+        "144"
+      ]
+    }
+  ],
+  "card_descriptions": 0,
+  "has_cover": true,
+  "package_info": [
+    "theme-widget"
+  ],
+  "device_validation": "pending",
+  "long_term_authorization": "pending"
+}

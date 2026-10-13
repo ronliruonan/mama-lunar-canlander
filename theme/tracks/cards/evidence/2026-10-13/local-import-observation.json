@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-13",
+  "device_connected": true,
+  "artifact": "LunarCards_20261013_official.theme",
+  "artifact_sha256": "4dada0f3a12b90b0ab1b95e81085fe24c3956251592361401ef47dc1b02271c0",
+  "activity": "com.heytap.themestore/com.nearme.themespace.activities.ThemeDetailActivity",
+  "visible_title": "稻穗清历(2)",
+  "visible_size": "124 KB",
+  "metadata_description": "大字农历日期测试组件，旧格式候选面向OS12及以上、主题商店9.5及以上。闰月、跨日刷新和长期授权尚待验证",
+  "visible_buttons": [
+    "免费试用",
+    "购买"
+  ],
+  "preview": "blank",
+  "single_card_add_entry_observed": false,
+  "actions_taken": "Read metadata and screenshot; no trial, purchase or whole-theme apply",
+  "permission": "Historical import checks: Uid mode allow with user authorization. Final cleanup 13:17 +08:00: Uid mode deny, independently verified twice; see permission-cleanup.json",
+  "same_identity_prepared": {
+    "observation": "Still displayed original title 稻穗清历(2) and 124 KB",
+    "reload_confirmed": false,
+    "cause": "Unknown; cache or reload suspected"
+  },
+  "independent_identity_diagnostic": {
+    "identity": "F128040A66B549F5A4881662EC795393",
+    "title": "清历卡导入诊断",
+    "displayed_size": "120 KB",
+    "new_metadata_read": true,
+    "activity": "com.heytap.themestore/com.nearme.themespace.activities.ThemeDetailActivity",
+    "preview": "blank",
+    "buttons": [
+      "免费试用",
+      "购买"
+    ],
+    "single_card_add_entry_observed": false,
+    "trial_or_purchase_clicked": false
+  }
+}

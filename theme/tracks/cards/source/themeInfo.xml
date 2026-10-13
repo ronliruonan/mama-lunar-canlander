@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<OppoSmartPhoneThemeInfo>
+  <Author>LunarCal</Author>
+  <Summary>稻穗清历</Summary>
+  <Description>大字农历日期测试组件。旧格式候选面向OS12及以上、主题商店9.5及以上，闰月和刷新尚待真机验证。此包为编辑器输入，不是正式上架或永久授权资源</Description>
+  <UUID>BCB21E98EA7A4D23B8416A105C72CA31</UUID>
+  <PackageName>BCB21E98EA7A4D23B8416A105C72CA31</PackageName>
+  <VersionName>0.1.0</VersionName>
+  <VersionCode>1</VersionCode>
+  <packageInfo>
+    <package name="theme-widget" />
+    <package name="picture" />
+  </packageInfo>
+</OppoSmartPhoneThemeInfo>

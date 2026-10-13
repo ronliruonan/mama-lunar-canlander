@@ -1,0 +1,118 @@
+ 变量数组<VarArray> 
+ 功能描述 
+ 
+ 支持范围：所有场景 
+ 
+ 以数组的方式来保存变量，根据数组下标获取对应的变量值。 
+ XML 规范 
+ < VarArray type = "" > 
+ < Vars > 
+ < Var name = "" index = "" /> 
+ </ Vars > 
+ < Items > 
+ < Item expression = "" /> 
+ < Item value = "" /> 
+ ...
+ < Item value = "" /> 
+ < Item value = "" /> 
+ </ Items > 
+ </ VarArray > 
+ 
+ 
+ 
+ VarArray 标签定义数组中变量类型。 
+ 
+ 
+ Vars 标签中定义一个或多个 Var 子标签；Var 标签定义变量名字和取值序号。 
+ 
+ 
+ Items 标签中定义一个或多个 Item 子标签；Item 定义数组中每一项数据的取值或者表达式。 
+ 
+ 
+ 参数说明 
+ VarArray 参数 
+ 
+ 
+ 
+ 参数 
+ 类型 
+ 选项 
+ 解释 
+ 
+ 
+ 
+ 
+ type 
+ number/string 
+ 选填 
+ 定义数值变量或字符串变量，默认为"number" 
+ 
+ 
+ 
+ Var 参数 
+ 
+ 
+ 
+ 参数 
+ 类型 
+ 选项 
+ 解释 
+ 
+ 
+ 
+ 
+ name 
+ 字符串 
+ 必填 
+ 变量名 
+ 
+ 
+ index 
+ 数值/表达式 
+ 选填 
+ 数组变量中的序号，序号从 0 开始计算（数组中第一个变量的序号为 0，其它变量的序号依次递增）。 
+ 
+ 
+ 
+ Item 参数 
+ 
+ 
+ 
+ 参数 
+ 类型 
+ 选项 
+ 解释 
+ 
+ 
+ 
+ 
+ value 
+ 字符串或数字 
+ 选填 
+ 数组变量的值，可以是字符串，也可以是数字 
+ 
+ 
+ expression 
+ 字符串或数字 
+ 选填 
+ 数组变量值表达式，与 value 同时存在是，优先使用 expression 
+ 
+ 
+ 
+ 应用示例 
+ 实现脚本显示中文月份，建立一个名字为 month_str 的 string 数组，把十二个月份的中文定义到数组中，并把数组输出指定到全局变量 month（取值为 0-11，正好对应 VarArray 中 12 个数据的序号），这样使用变量 month_str 得到的就是当前月份的中文字符串。 
+ <!--定义数据保存 12 个月份的名称--> 
+ < VarArray type = "string" > 
+ < Vars > 
+ < Var name = "month_str" index = "#month" /> 
+ </ Vars > 
+ < Items > 
+ < Item value = "一月" /> 
+ < Item value = "二月" /> 
+ ...
+ < Item value = "十二月" /> 
+ </ Items > 
+ </ VarArray > 
+ <!--通过 Text 组件显示月份文字--> 
+ < Text color = "#FFFFFFFF" size = "20" text = "@month_str" x = "100" y = "100" /> 
+ 

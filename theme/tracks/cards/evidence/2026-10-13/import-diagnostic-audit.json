@@ -1,0 +1,44 @@
+{
+  "file": "theme/tracks/cards/inputs/清历卡_独立标识导入诊断.theme",
+  "sha256": "06ee2bbd8735388afc143a0cf7af2d4d994c338174eb7b8e7bc4bb594ca555fe",
+  "zip_crc": "pass",
+  "xml_structure": "pass",
+  "identity": "F128040A66B549F5A4881662EC795393",
+  "engine_info": "<EngineInfo>\n    <item pkg=\"com.heytap.widgetengine\" version=\"20106\" />\n  </EngineInfo>\n  ",
+  "manifests": [
+    {
+      "path": "theme-widget/w2_h2/widget1/manifest.xml",
+      "alias": "清历小卡",
+      "date_sizes": [
+        "64",
+        "64",
+        "64"
+      ]
+    },
+    {
+      "path": "theme-widget/w4_h2/widget1/manifest.xml",
+      "alias": "清历横卡",
+      "date_sizes": [
+        "100",
+        "100"
+      ]
+    },
+    {
+      "path": "theme-widget/w4_h4/widget1/manifest.xml",
+      "alias": "清历大卡",
+      "date_sizes": [
+        "144",
+        "144",
+        "144"
+      ]
+    }
+  ],
+  "card_descriptions": 3,
+  "has_cover": true,
+  "package_info": [
+    "theme-widget",
+    "picture"
+  ],
+  "device_validation": "pending",
+  "long_term_authorization": "pending"
+}

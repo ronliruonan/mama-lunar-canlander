@@ -1,0 +1,64 @@
+{
+  "renderer": "Pillow with host STHeiti Medium; font is not bundled",
+  "contrast_ratio": 10.15,
+  "layouts": [
+    {
+      "size": "w2_h2",
+      "reference_px": [
+        474,
+        474
+      ],
+      "font_px": 64,
+      "checked_strings": 54,
+      "widest_string": "闰十一月",
+      "max_glyph_px": [
+        256.0,
+        59
+      ],
+      "text_box_px": [
+        379.20000000000005,
+        132.72
+      ],
+      "fit": "pass"
+    },
+    {
+      "size": "w4_h2",
+      "reference_px": [
+        984,
+        474
+      ],
+      "font_px": 100,
+      "checked_strings": 720,
+      "widest_string": "闰十一月初一",
+      "max_glyph_px": [
+        600.0,
+        92
+      ],
+      "text_box_px": [
+        826.56,
+        189.60000000000002
+      ],
+      "fit": "pass"
+    },
+    {
+      "size": "w4_h4",
+      "reference_px": [
+        984,
+        984
+      ],
+      "font_px": 144,
+      "checked_strings": 54,
+      "widest_string": "闰十一月",
+      "max_glyph_px": [
+        576.0,
+        133
+      ],
+      "text_box_px": [
+        787.2,
+        275.52000000000004
+      ],
+      "fit": "pass"
+    }
+  ],
+  "limits": "Reference sizes only. OPPO font metrics, bold, baseline, rounded clipping, launcher layouts and system font scaling require device validation."
+}

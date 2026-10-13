@@ -1,0 +1,8 @@
+{
+  "retrieved": "2026-10-13",
+  "url": "https://open.oppomobile.com/documentation/page/info?id=12219",
+  "doc_id": 12219,
+  "title": "组件卡定价规范",
+  "content": "<table data-type=\"sm-sheets\" data-row=\"0\" data-col=\"0\" data-host=\"odocs.myoas.com\">\n<tbody>\n<tr>\n<td><strong>组件设计</strong></td>\n<td><strong>具体维度</strong></td>\n<td><strong>3、4、5元</strong></td>\n<td colspan=\"2\" data-col-width=\"182,200\"><strong>6、8、9、10、12 元</strong></td>\n</tr>\n<tr>\n<td rowspan=\"2\">组件类型</td>\n<td>单组件(2-3张）</td>\n<td rowspan=\"8\">1.普通单组件（3张）</td>\n<td colspan=\"2\" rowspan=\"8\">1.组件套装（3-9张）<br />2.有S级IPor艺术家联名合作<br /><br />满足一个即可</td>\n</tr>\n<tr>\n<td>组件套装（3-9张）</td>\n</tr>\n<tr>\n<td rowspan=\"2\">是否有配套主题</td>\n<td>有</td>\n</tr>\n<tr>\n<td>无</td>\n</tr>\n<tr>\n<td rowspan=\"3\">功能设计</td>\n<td>简单功能</td>\n</tr>\n<tr>\n<td>复杂功能（&ge;3种组合）</td>\n</tr>\n<tr>\n<td>特殊功能（感应、奇趣）</td>\n</tr>\n<tr>\n<td>视觉</td>\n<td>IP联名/艺术家合作</td>\n</tr>\n</tbody>\n</table>",
+  "ad_list": []
+}

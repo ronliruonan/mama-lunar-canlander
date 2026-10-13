@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Widget alias="清历横卡" screenWidth="1080" version="1">
+  <Image src="bg.png" isBackground="true" x="0" y="0" w="#view_width" h="#view_height" scaleType="fitxy" />
+  <VarArray type="string">
+    <Vars>
+      <Var name="lunar_month_text" index="#month_lunar-1" />
+    </Vars>
+    <Items>
+      <Item value="正月" />
+      <Item value="二月" />
+      <Item value="三月" />
+      <Item value="四月" />
+      <Item value="五月" />
+      <Item value="六月" />
+      <Item value="七月" />
+      <Item value="八月" />
+      <Item value="九月" />
+      <Item value="十月" />
+      <Item value="十一月" />
+      <Item value="腊月" />
+    </Items>
+  </VarArray>
+  <VarArray type="string">
+    <Vars>
+      <Var name="lunar_day_text" index="#date_lunar-1" />
+    </Vars>
+    <Items>
+      <Item value="初一" />
+      <Item value="初二" />
+      <Item value="初三" />
+      <Item value="初四" />
+      <Item value="初五" />
+      <Item value="初六" />
+      <Item value="初七" />
+      <Item value="初八" />
+      <Item value="初九" />
+      <Item value="初十" />
+      <Item value="十一" />
+      <Item value="十二" />
+      <Item value="十三" />
+      <Item value="十四" />
+      <Item value="十五" />
+      <Item value="十六" />
+      <Item value="十七" />
+      <Item value="十八" />
+      <Item value="十九" />
+      <Item value="二十" />
+      <Item value="廿一" />
+      <Item value="廿二" />
+      <Item value="廿三" />
+      <Item value="廿四" />
+      <Item value="廿五" />
+      <Item value="廿六" />
+      <Item value="廿七" />
+      <Item value="廿八" />
+      <Item value="廿九" />
+      <Item value="三十" />
+    </Items>
+  </VarArray>
+  <Text text="农历" x="#view_width*0.1" y="#view_height*0.12" w="#view_width*0.8" h="#view_height*0.15" size="52" textalign="center" color="#F4EBDD" bold="true" />
+  <Text textExp="@lunar_month_text+@lunar_day_text" visibility="eq(#month_lunar_leap,0)" x="#view_width*0.08" y="#view_height*0.40" w="#view_width*0.84" h="#view_height*0.40" size="100" textalign="center" color="#F4EBDD" bold="true" />
+  <Text textExp="'闰'+@lunar_month_text+@lunar_day_text" visibility="eq(#month_lunar_leap,1)" x="#view_width*0.08" y="#view_height*0.40" w="#view_width*0.84" h="#view_height*0.40" size="100" textalign="center" color="#F4EBDD" bold="true" />
+  <Button x="0" y="0" w="#view_width" h="#view_height">
+    <Triggers>
+      <Trigger action="click">
+        <IntentCommand action="android.intent.action.MAIN" package="com.coloros.calendar" category="android.intent.category.LAUNCHER" />
+      </Trigger>
+    </Triggers>
+  </Button>
+</Widget>

@@ -1,0 +1,13 @@
+{
+  "tool": "official HeyTap ThemeEditor 4.5.0",
+  "project": "稻穗清历(2)",
+  "capture": "GUI 保存截图; copied own project preview files",
+  "AX_observed": [
+    "农历",
+    "正月",
+    "初一"
+  ],
+  "not_device_date": true,
+  "not_phone_render": true,
+  "usb_success_text": "组件卡包已成功推送至手机的/sdcard/Android/data/com.heytap.colorfulengine/files/widget目录, 请使用调试引擎查看"
+}

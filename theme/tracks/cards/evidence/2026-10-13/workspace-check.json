@@ -1,0 +1,10 @@
+{
+  "text_whitespace": "pass for authored documentation, tools, XML and JSON; verbatim official evidence excluded",
+  "file_count": 91,
+  "changed_scope": "Only untracked theme/tracks/cards; tracked files unchanged",
+  "official_export_sha256": "4dada0f3a12b90b0ab1b95e81085fe24c3956251592361401ef47dc1b02271c0",
+  "official45_export_sha256": "968ed016a46918a71f7ae05c6f641e174b3fc2d3b01f14ccc1582e1102e7ba50",
+  "android_build": "not run; no Android source/resource changes",
+  "phone_state": "USB connected; device Dozing; ThemeStore all-files Uid mode deny verified twice at 13:17 +08:00",
+  "permission_cleanup_evidence": "permission-cleanup.json"
+}
