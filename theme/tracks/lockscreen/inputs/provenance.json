@@ -2,6 +2,6 @@
   "source": "theme/exports/爸妈农历日期验证_6.theme",
   "source_sha256": "ed24bd5946053fb2e950b7ea3da0952496bff4bd66552b8b91e091a1b89d53d0",
   "background": "项目已有原创稻穗图，不含日期；不是用户当前壁纸",
-  "change": "按官方 #time_format 区分 12/24 小时；农历月日和闰月变量保持；最终包必须由官方编辑器导出",
+  "change": "按 #time_format 区分 12/24 小时，保留农历月日和闰月变量。2026-10-29 增加仅上滑解锁条件和不可见、无跳转的 SupportPictorialButton。2026-11-27 移除自定义开灯/关灯按钮、手电筒指令和导入包内的图标。",
   "input_only": true
 }

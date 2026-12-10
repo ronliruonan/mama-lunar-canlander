@@ -1,0 +1,32 @@
+{
+  "recorded": "2026-10-13",
+  "source": "user physical phone observations in this conversation; no physical AOD photograph",
+  "observations": [
+    {
+      "test": "B02",
+      "font_scale": 1.6,
+      "density": 480,
+      "style": "original vertical digital",
+      "answer": "农历字没有变大",
+      "exact_date_confirmed": false
+    },
+    {
+      "test": "B03",
+      "font_scale": 1.15,
+      "density": 540,
+      "style": "original vertical digital",
+      "question_date": "九月初四",
+      "answer": "农历显示正确，字体大小一致没有变化",
+      "exact_date_confirmed": true
+    },
+    {
+      "test": "B04",
+      "font_scale": 1.15,
+      "density": 540,
+      "style": "weekday and horizontal digital",
+      "answer": "农历仍为“九月初四”，农历字的大小没有变化",
+      "exact_date_confirmed": true
+    }
+  ],
+  "scope": "Does not verify all built-in styles, custom resources, other models, midnight or long-term persistence."
+}

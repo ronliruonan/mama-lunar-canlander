@@ -1,5 +1,9 @@
 # ColorOS 动态农历锁屏独立路线
 
+2026-11-27：锁屏 XML 和编辑器导入 ZIP 已移除左下角自定义“开灯／关灯”按钮、手电筒指令和包内图标。稻穗背景、农历、上滑解锁和禁止左右滑动跳转的配置保留。
+
+2026-10-29：官方 6.1.0 导出的 `exports/农历锁屏交互优化_6.theme`（版本 4）带有自定义“开灯／关灯”按钮，当时已在 MT2110 应用。正文上中下三个区域左右滑动均保持锁屏。主题商店“服务管理”中的“锁屏展示官方服务入口”和“锁屏左滑查看精选内容”也已关闭，后者是独立于脚本的跳转来源。当前仍是测试资源，长期授权未完成。详见 [实测记录](INTERACTION_2026-10-29.md)。
+
 2026-10-13：已通过官方编辑器制作测试母主题，并在 MT2110 的主题商店混搭入口应用农历锁屏。已恢复组合为 **原紫红色动态桌面壁纸＋系统默认图标＋稻穗大字农历锁屏**。这只是设备上的阶段性测试状态，尚未取得可确认的长期授权，不能交付为长期家庭方案。
 
 ## 当前文件
@@ -10,6 +14,9 @@
 - `inputs/module-descriptions-draft.xml`：正式转制需要的两项描述草稿，须经官方工程加入并重新导出，不直接改写最终主题包。
 - `exports/农历锁屏单模块测试_6.theme`：官方 6.0.0 ARM 编辑器导出的**桌面母主题测试包**，不是正式独立锁屏 SKU。虽然名称含“单模块测试”，包内仍有必做图标等母主题资源。
 - `exports/*报告.xlsx`：编辑器导出检查报告。
+- `exports/农历锁屏交互测试_6.theme`：2026-10-29 官方 6.1.0 导出的交互候选，完整母主题测试包；保留旧导出供对照。
+- `exports/农历锁屏手电测试_6.theme`：版本 3 的中间实验；状态绑定未能取值，按钮显示“不可用”，不用于交付。
+- `exports/农历锁屏交互优化_6.theme`：版本 4，左下角明确开灯和关灯，不依赖本地变量猜测状态；本轮实际应用并测试。
 - `TEST_RECORD.md`：本轮环境、设备证据、失败与待测项。
 - `HANDOFF_SUMMARY.md`：可合并到共享交接文档的摘要；本轮未覆盖共享文件。
 - `tools/audit_export.py`：只读 CRC、XML、12 个比例布局、月日数组及字符串夹具检查；不替代引擎、审核或授权测试。
@@ -45,4 +52,10 @@
 ```sh
 python3 theme/tracks/lockscreen/tools/audit_export.py \
   theme/tracks/lockscreen/exports/农历锁屏单模块测试_6.theme
+
+python3 theme/tracks/lockscreen/tools/audit_export.py \
+  theme/tracks/lockscreen/exports/农历锁屏交互测试_6.theme --interaction
+
+python3 theme/tracks/lockscreen/tools/audit_export.py \
+  theme/tracks/lockscreen/exports/农历锁屏交互优化_6.theme --interaction --flashlight
 ```

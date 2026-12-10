@@ -1,0 +1,8 @@
+{
+  "retrieved": "2026-10-16",
+  "url": "https://open.oppomobile.com/documentation/page/info?id=13028",
+  "doc_id": 13028,
+  "title": "组件卡结构Q&A",
+  "content": "<h1><a id=\"_QA_0\"></a># 组件卡新包Q&amp;A</h1>\n<p>Q1：卡片描述中，卡片名称、介绍等是否是1对1<br />\nA1：是一对一的</p>\n<p>Q2：卡片描述中，关于卡片UUID的描述缺失<br />\nA2：UUID是相当于卡片的身份ID，是必须且唯一的。它的作用是用于统计追踪，接着分析</p>\n<p>Q3：卡片描述中，新增的卡片部分在描述文件的哪一部分插入<br />\nA3：新的Card写在Cards标签内，和其他的Card平行（如下图）<br />\n<img src=\"https://openfs.oppomobile.com/open/oop/202404/29/7b4e5424edc4d7de2fffae9ffd1d9fe8.png\" alt=\"67436a5e97a285aa1125a8ec42f2b56c.jpg\" /></p>\n",
+  "ad_list": []
+}

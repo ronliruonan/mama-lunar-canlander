@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Widget screenWidth="1080" alias="文本检查">
+  <Image src="bg.png" isBackground="true" w="984" h="474"/>
+  <Text text="农历文本检查" x="#view_width*0.07" y="#view_height*0.08" w="#view_width*0.86" h="#view_height*0.18" size="42" color="#F4EBDD" textalign="center" bold="true"/>
+  <Text format="%s%s" paras="@month_lunar,@date_lunar" x="#view_width*0.07" y="#view_height*0.38" w="#view_width*0.86" h="#view_height*0.25" size="90" color="#F4EBDD" textalign="center" bold="true"/>
+  <Text text="字符串探针不作为正式日期" x="#view_width*0.07" y="#view_height*0.73" w="#view_width*0.86" h="#view_height*0.18" size="32" color="#F4EBDD" textalign="center" bold="true"/>
+</Widget>

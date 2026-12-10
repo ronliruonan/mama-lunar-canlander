@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-29",
+  "official_docs": [
+    {
+      "id": 13611,
+      "url": "https://open.oppomobile.com/documentation/page/info?id=13611",
+      "finding": "ExternCommand 的 openFlashlight/closeFlashlight 标注支持 ColorOS 7 及以上；本轮优先核实系统原生快捷入口。"
+    },
+    {
+      "id": 13529,
+      "url": "https://open.oppomobile.com/documentation/page/info?id=13529",
+      "finding": "Unlocker 是滑动解锁控件；左右跳转不是农历显示所必需。"
+    }
+  ],
+  "editor": {
+    "version": "6.1.0",
+    "path": "/Applications/HeyTapThemeEditor.app",
+    "finding": "导出阶段若 XML 不含 <SupportPictorialButton，会追加全屏左滑乐划 Intent。候选显式提供不可见且无 Trigger 的该节点；导出 12 份布局未再追加 Intent。",
+    "qualification": "本地编辑器源码和导出包取证，不是官方审核对该写法的承诺。"
+  },
+  "native_shortcut": {
+    "setting_path": "设置 → 桌面与锁屏 → 锁屏快捷入口 → 左侧入口 → 手电筒",
+    "state": "设置选择已确认；旧主题实际图标和功能尚未跟随，等待应用新包后验证。"
+  },
+  "theme_store_entrances": {
+    "source": "ADB 只读读取 secure settings；尚待界面开关核实",
+    "button_enabled": 1,
+    "swipeleft_enabled": 1,
+    "swipeleft_settings": 1,
+    "target": "主题商店 lockentrance 页面",
+    "finding": "与脚本中的乐划 Intent 独立；删除后者不足以关闭商店自身的入口。"
+  },
+  "applied_candidate": {
+    "active_path": "/data/theme/lock/lockstyle",
+    "sha256": "a26b7c39c97be903041f44b4bfc5ac72e143383ea9ffe4d992e7c8f604da115f",
+    "byte_identical_to_export": true
+  }
+}

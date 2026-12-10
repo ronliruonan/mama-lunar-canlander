@@ -5,8 +5,9 @@
 <Lockscreen version="1" frameRate="30" vibrate="false" displayDesktop="true" screenWidth="1080">
     <Wallpaper src="default_lock_wallpaper.png" visibility="1" />
     <Unlocker alias="解锁控件" name="unlocker">
-        <StartPoint x="0" y="#touch_begin_y" w="#screen_width" h="1" />
-        <EndPoint x="0" y="ifelse(gt(-#unlocker.move_y,450),#touch_y,-1)" w="#screen_width" h="1" />
+        <!-- 底部 300px 留给系统快捷入口；正文只接受向上的解锁手势。 -->
+        <StartPoint x="0" y="ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)" w="#screen_width" h="1" />
+        <EndPoint x="0" y="ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)" w="#screen_width" h="1" />
     </Unlocker>
     <VarArray type="string">
         <Vars><Var name="lc_month_text" index="#month_lunar-1" /></Vars>
@@ -40,4 +41,7 @@
     <Text x="540" y="#screen_height*0.65" color="#103424" size="52" align="center" alignV="center" text="农历" />
     <Text x="540" y="#screen_height*0.725" color="#103424" size="138" align="center" alignV="center"
           textExp="ifelse(#month_lunar_leap,'闰','')+@lc_month_text+@lc_day_text" />
+    <!-- 编辑器 6.1 检测到此标签后不再自动追加乐划左滑 Intent。
+         不注册左右滑动操作；系统底部快捷入口由手机设置控制。 -->
+    <SupportPictorialButton w="1080" h="#screen_height" visibility="0" />
 </Lockscreen>

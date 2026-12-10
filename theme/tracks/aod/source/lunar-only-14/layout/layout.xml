@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<GroupLayout gravity="center" groupLayout="vertical" height="match_parent" width="match_parent">
+  <LunarView alignment="center" direction="horizontal" width="wrap_content" height="wrap_content" textSize="14" typefacePath="normal" linearGradientStart="lt" linearGradientEnd="rb" linearGradientColors="#FFFFFF|#FFFFFF" supportGradientColors="true" supportVisiableLunar="true" visibility="visiable" />
+</GroupLayout>

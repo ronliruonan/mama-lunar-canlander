@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-10-13T07:16:41.085980+00:00",
+  "surface": "existing signed-in Chrome tab; OPPO开放平台 / 我的资质",
+  "operation": "read-only; selected 息屏 tab; no form input, uploads or submission",
+  "statuses": {
+    "ColorOS主题": "审核中",
+    "息屏": "未申请",
+    "组件卡": "未申请"
+  },
+  "aod_form_visible_text": [
+    "请您上传至少5份作品或作品展示链接，让我们更快的了解您。 单张图片大小请限制在5M以内，数量不少于2张，仅限png，jpg格式。",
+    "请将作品PSD文件打成文件大小不大于200MB，rar、zip格式压缩包，在进行上传。"
+  ],
+  "privacy": "Only relevant qualification states and generic form instructions retained. No identity material, contact details or submitted file URLs."
+}

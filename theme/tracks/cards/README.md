@@ -1,5 +1,7 @@
 # OPPO 大字农历组件卡：稻穗清历
 
+**2026-10-16复核更新：基础组件卡有明确官方技术依据，不能因上次未添加成功而判定不可行。本轮6.1编辑器诊断发现：原始农历值可显示，旧数字数组脚本却显示正月初一；直接format／paras绑定可显示月日，但模拟日期仍差一天。原三尺寸脚本暂不可作为已验证实现。详见 [重新研读与实测](RESEARCH_2026-10-16.md) 和 [四卡诊断包](probes/2026-10-16/README.md)。**
+
 2026-10-13 阶段产物。已制作原创 **2×2、4×2、4×4** 动态日期脚本，经官方 HeyTap 主题编辑器 6.0.0 导出，并通过 4.5.0 官方 USB 预览流程推送到测试手机。**尚未在实体桌面显示，尚未确认长期授权，不能作为完成交付或已支持全部 ColorOS 14.0 的结论。**
 
 本目录独立处理 OPPO 组件卡。未修改 Android 应用、小部件、节气／节日功能，也未改写共享交接文档。锁屏和息屏资源仍由各自路线维护。
@@ -65,7 +67,7 @@ USB恢复后，用户通过文件管理打开原样导出，主题商店能读�
 
 ## 包结构与复现
 
-[官方新包结构 12225](https://open.oppomobile.com/documentation/page/info?id=12225)要求顶层 `themeInfo.xml`、唯一 `theme-widget`、`description.xml` 的 Cards 列表，以及 `picture/thumbnail_16x9.png`（1440×3216）。原样导出会丢弃输入中的 `description.xml`，且只登记 theme-widget；因此另存“结构整理待审核”包，恢复三个 Card、picture 登记与原创预览，保留所有脚本及背景字节。`submission-provenance.json`记录来源和 SHA256。结构检查通过不代表审核通过。
+[官方新包结构 12225](https://open.oppomobile.com/documentation/page/info?id=12225)要求顶层 `themeInfo.xml`、唯一 `theme-widget`、`description.xml` 的 Cards 列表，以及 `picture/thumbnail_16x9.png`（1440×3216）。原样导出会丢弃输入中的 `description.xml`，且只登记 theme-widget；12225同时明确缺描述时仍按旧方式收集卡片，故该缺失不是已证明的本地添加失败原因。为符合新上传规范，另存“结构整理待审核”包，恢复三个 Card、picture 登记与原创预览，保留所有脚本及背景字节。`submission-provenance.json`记录来源和 SHA256。结构检查通过不代表审核通过。
 
 ```sh
 # 结构检查只需 Python 标准库

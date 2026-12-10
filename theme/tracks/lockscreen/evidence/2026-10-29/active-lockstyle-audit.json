@@ -1,0 +1,151 @@
+{
+  "sha256": "a26b7c39c97be903041f44b4bfc5ac72e143383ea9ffe4d992e7c8f604da115f",
+  "manifests": [
+    {
+      "file": "advance/11x5/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/13x6/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/16x9/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/19x9/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/20x9/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/2x1/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/301x135/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/403x180/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/67x30/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/693x310/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/7x3/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    },
+    {
+      "file": "advance/manifest.xml",
+      "pictorial": [
+        {
+          "w": "1080",
+          "h": "#screen_height",
+          "visibility": "0"
+        }
+      ],
+      "intents": [],
+      "unlocker": "<Unlocker alias=\"解锁控件\" name=\"unlocker\">\n    <StartPoint x=\"0\" y=\"ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)\" w=\"#screen_width\" h=\"1\" />\n    <EndPoint x=\"0\" y=\"ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)\" w=\"#screen_width\" h=\"1\" />\n  </Unlocker>\n  "
+    }
+  ],
+  "exported_lockstyle_sha256": "a26b7c39c97be903041f44b4bfc5ac72e143383ea9ffe4d992e7c8f604da115f",
+  "byte_identical_to_official_export": true
+}

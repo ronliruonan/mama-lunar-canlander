@@ -1,0 +1,725 @@
+小组件脚本设计
+Mainifest.xml
+根节点
+制作小组件时，xml文件配置最外层根节点定义为Widget，如下
+<Widget alias="蜡笔小新" screenWidth="200" screenHeight="200" >
+<Image />
+<TextClock />
+…
+<Text />
+</Widget >
+属性说明
+字段：alias，类型：String，含义是：为自己产品取的名字。
+screenWidth和screenHeight：设定屏幕宽高标准，屏幕基准是screenWidth = “1080”
+view_width和view_width：是小组件窗口大小。
+比如1080P机子上4x2规格小组件实际容器区域假定是984x474，当根标签screenWidth为1080时#view_width应为984，#view_height为474，
+根标签为其他宽度数值时应提供等比缩放后的容器宽高。
+当屏幕布局改变时（例如4✖6变成✖6），此数值应在不同的屏幕有不同的值。设计师写代码需要基于此数值对布局缩放和对齐做调整，根据此数值，小组件将适应不同屏幕布局。
+参考
+尺寸
+view_width*view_height（px）
+圆角（px）
+[IMAGE https://openfs.oppomobile.com/open/oop/202304/10/76383d8d760d4dc286c002f004ec1bee.png]
+2X2（小卡）
+＜15kb
+474*474px
+72px
+[IMAGE https://openfs.oppomobile.com/open/oop/202304/10/5d50aa94f68da5f478ce10c0faf0097e.png]
+4X2（中卡）
+＜80kb
+984*474px
+72px
+[IMAGE https://openfs.oppomobile.com/open/oop/202304/10/3960aaf98aa4247ca68960cd927d4ba0.png]
+4X4（大卡）
+＜400kb
+984*984px
+72px
+语法
+变量<Var>
+用于定义单个数据，Int类型变量使用#xx，string类型变量使用@xx调用。
+<Var name="" expression="" type="" const="" threshold=""/>
+属性说明：
+属性名
+含义
+取值
+取值说明
+name
+变量名
+类似于java变量命名
+expression
+变量对应的表达式或常量
+文本不得包含“~”字符；
+如果定义字符串常量，需要多一套单引号，例如 expression="'my string'"
+type
+定义数值变量或字符串
+number/string
+默认number
+threshold
+数值
+number
+阈值触发，当变量值的变化超过设定的阈值时，可以触发一些命令; 触发的频率时机与组件内容更新时机一致（含分钟的时间组件每分钟刷新一次、任意组件触发点击内容会刷新一次），默认情况下每30分钟组件内容更新一次
+示例：
+<Var name="count " expression="1" persist="true" />
+<Var name="time" expression="#minute%10" threshold="1">
+<Trigger>
+<VariableCommand target="count" value="#count+1" type="number"/>
+</Trigger>
+</Var>
+上述代码表示#time的值每变化1，就会执行<Trigger/>里面的所有命令
+变量数组<VarArray>
+用于定义一列数据，Int类型变量使用#xx，string类型变量使用@xx调用。
+1.Item 数组元素定义 name：元素名称
+2.expression 如果元素值是表达式， 用expression 指定表达式
+3.value 如果元素值是常量，则用value指定常量值
+4.index元素位置 对应用当前变量的值在item数组中的位置。这块变量定义分为var和item是方便index使用表达式控制。
+5.type 元素类型，支持string，默认为int类型
+示例：
+<VarArray type="string">
+<Vars>
+<Var name="date_format1" index="#time/2000%5"/>
+<Var name="date_format2" index="2" const="true"/>
+...
+</Vars>
+<Items>
+<Item expression="ifelse(isnull(@date_format),'MMMMd日 EEEE', @date_format)"/>
+<Item value="EEEE"/>
+...
+</Items>
+</VarArray>
+全局变量
+用于定义单个数据，任何地方均可以调用。不需要用户自定义，可直接使用。Int类型使用#xx，string类型使用@xx。
+time类
+year
+年份
+month
+月份（取值范围是0~11，0表示一月，1表示二月，以此类推）
+date
+日期
+day_of_week
+星期（1表示星期日，2表示星期一，等等）
+hour12
+当前小时（12小时制）
+hour24
+24小时制
+minute
+分钟
+second
+秒 参考useVariableUpdater
+ampm
+上下午 0:am 1:pm
+time_format
+0:12h 1:24h
+农历
+month_lunar
+农历月份从1开始计
+date_lunar
+农历日期从1开始计
+battery:
+battery_level 当前电量，1~100
+battery_state 0正常 1充电 2电量低 3已充满
+screen:
+screen_width 屏幕宽度
+screen_height 屏幕高度
+raw_screen_width 物理宽度（这个表示当前设备的屏幕分辨率，不受根节点screenWidth的影响）
+raw_screen_height 物理高度
+系统
+night_mode 标识暗色模式，1标识暗色模式，0标识亮色模式
+设备信息
+total_storage_size
+number
+总存储空间
+（5分钟内不定时刷新，单位：kB，单位换算：1000）
+free_storage_size
+number
+空闲存储空间
+（5分钟内不定时刷新，单位：kB，单位换算：1000）
+used_storage_size
+number
+已用存储空间，不定时刷新
+（5分钟内不定时刷新，单位：kB，单位换算：1000）
+ram_total_size
+number
+总运行内存
+（5分钟内不定时刷新，单位：kB，单位换算：1024）
+ram_avail_size
+number
+当前可用运行内存
+（5分钟内不定时刷新，单位：kB，单位换算：1024）
+device_name
+string
+手机名称
+（不定时刷新）
+model
+string
+手机型号
+screen_brightness
+number
+屏幕亮度 , 1~255
+(5分钟内不定时刷新，自动亮度模式无效）
+screen_size
+number
+屏幕尺寸
+android_version
+string
+Android版本
+color_version
+string
+ColorOS版本
+battery_capacity
+number
+电池容量
+bluetooth_state
+number
+蓝牙开关状态，1-开启，0-关闭
+（延时1~3秒自动刷新）
+data_state
+number
+移动网络开关状态，1-开启，0-关闭
+（延时1~3秒自动刷新）
+wifi_state
+number
+WiFi开关状态，1-开启，0-关闭
+（延时1~3秒自动刷新）
+airplanemode_state
+number
+飞行模式开关状态，1-开启，0-关闭
+（延时1~3秒自动刷新）
+表达式
+用于表示不确定的值，通过不同的条件计算得出相应的值
+支持加减乘除取模括号和函数：加减乘除取模 : + - * / %
+支持函数:sin, cos, tan, asin, acos, atan, sinh, cosh, sqrt, abs, min, max 参考java的math类方法
+len(字符串) 返回 给定字符串位数 len(1234)=4
+digit(数字, 第几位) 取给定数字的第几位 digit(1234, 2) = 3
+substr(原字符串，字串开始位置，字串长度) substr('今天真热',1,2) = '天真'
+round() 四舍五入取整
+int()向下取整
+rand() 获取随机数（0-1之间）
+eq(x, y) // x==y ? 1 : 0 （若x=y 取值1，否则取值0）
+ne(x, y) // x!=y ? 1 : 0 （若x!=y 取值1，否则取值0）
+ge(x, y) // x>=y ? 1 : 0 （若x>=y 取值1，否则取值0）
+gt(x, y) // x>y ? 1 : 0 （若x>y 取值1，否则取值0）
+le(x, y) // x<=y ? 1 : 0 （若x<=y 取值1，否则取值0）
+lt(x, y) // x<y ? 1 : 0 （若x<y 取值1，否则取值0）
+isnull(x) // x==null ? 1 : 0 // 是否表达式为空变量，通常用于判断绑定的变量是否查到数据
+not(x) x>0 ? 0 : 1 （若x>0 取值0，否则取值1）
+ifelse(x, y, z) // x>0 ? y : z （若x>0 取值y，否则取值z）
+ifelse(x1, y1, x2, y2, ... , z)
+formatDate(x,  y) // formatDate(yyyy-MM-dd@HH:mm:ss, 1731311002000)  = 2024-11-11@15:43:22
+strIsEmpty(x) // strIsEmpty(x) （若x是空字符串取值为1，否则取值0）
+strIndexOf(x, y) // strIndexOf("abcb", “b”) = 1(取y在x中的首个位置，没有返回-1)
+strLastIndexOf(x, y) // strLastIndexOf("abcb", “b”) = 3 (取y在x中的最后位置，没有返回-1)
+strContains(x, y) // strContains("abcb", “b”) = 1（若x包含y取值为1，否则取值0）
+strReplaceAll(x, y, z) // strReplaceAll("abcb", “b”, "d") = "adcd" (把x中的y替换成z)
+strReplaceFirst(x, y, z) // strReplaceFirst("abcb", “b”, "d") = "adcb" (把x中的第一个y替换成z)
+strMatches(x, y) //strMatches(“我是设计师”, “我是(.*)”) （若x的有符合y的取值1，否则取值-1）
+可编辑项
+功能概述
+1.脚本里面， Input标签中变量，其它标签可以直接通过“前缀+变量名”引用，来替换占位符
+2.引擎解析根据Input标签生成对应的界面，在界面上 每个Input标签 输入框会有默认值显示
+3.在Input界面上 用户输入 或者 招聘选择以后，其对应的值要与第 1 步的功能串起来
+XML规范
+<Input  present="text" alias="重要的事" type="String" name="event" def="妈妈的生日" />
+标签为<Input>其中包含了变量类型、变量名、默认值。
+运营规范
+1.不可使用【可编辑项】写【可编辑倒计时】
+2.标题不得含选项意义
+3.标题规范建议6个字内，最多8个字，不得带标点符号
+4.标题内容需容易被大众理解，不可使用专业文案或意义不明文案，参考如下
+标题√
+标题×
+编辑QQ号
+更换背景圆角
+编辑QQ群号
+更换透明度
+编辑个性签名
+添加类名
+更改常用APP
+平台APP
+编辑常用歌单
+5.默认展示编辑内容必须为以下内容，如内容范围不在以下列表，可以与标题相关但不得带有引流性质
+内容范围
+默认展示编辑内容
+个人名称
+张小欧
+其他名称
+默认
+手机号
+18888888888
+其他号码
+123456
+网址相关
+默认
+参数说明
+参数
+类型
+选项
+注释
+type
+字符串
+必填
+变量的类型
+alias
+字符串
+必填
+变量的别名，用于展示给用户，给CP的编辑提供更个性化的展示
+name
+字符串
+必填
+变量的名字
+value
+字符串
+非必填
+变量的值，可以有默认值，它的类型必须和在type中声明的类型一致
+而不同的present有不同的特别参数,present参数的几种基本类型
+text类型的present无特殊参数说明
+Img类型的present的几种参数说明
+参数
+类型
+选项
+注释
+srcType
+字符串
+非必填
+图片类型"ResourceImageProvider"指的是资源包中提供
+aspectX
+整数
+非必填
+X方向上的比例
+aspectY
+整数
+非必填
+Y方向上的比例
+outputX
+整数
+非必填
+裁剪区的宽
+outputY
+整数
+非必填
+裁剪区的高
+date类型的present的几种参数说明
+参数
+类型
+选项
+注释
+alias
+字符串
+必填
+alias是共有参数，在这里要说明规范是:开始、结束，用于明确日期倒计时，比如该日期用户希望从前天算作开始，就需要提供开始时间的自定义； 这里可以给3种展示方式：开始+结束、结束 、开始
+pattern
+字符串
+必填
+日期现在只支持两种类型
+pattern="yyyy-MM-dd@hh:mm"
+pattern="yyyy-MM-dd"
+type参数的几种基本类型
+类型
+引用前缀
+注释
+String
+@
+引用String类型时，要加的前缀，比如一个String类型的变量为str，引用时就要用@str
+Double
+#
+引用Double类型时，要加的前缀，比如一个Double类型的变量为db，引用时就要用#db
+Date
+#
+引用Date类型时，要加的前缀，这个和Doube类型一致，这是因为实际上Date最终会转变成Double
+应用示例
+示例一：双十一的倒计时
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080">
+<InputGroup>
+<Input alias="结束" present="date" type="Date" name="time1" value="2023-11-11" pattern="yyyy-MM-dd"/>
+<Input alias="开始" present="date" type="Date" name="time" value="2023-11-11@11:43" pattern="yyyy-MM-dd@hh:mm"/>
+<Input present="img" type="String" name="bg" value="bg.png" outputX="984" outputY="984" aspectX="1"
+aspectY="1"/>
+<Input alias="购物日" present="text" type="String" name="event" value="是双十一啊" limitNum="14"/>
+<Input present="text" type="String" name="event1" value="大甩卖了" limitNum="18"/>
+</InputGroup>
+<Image src="@bg" x="0" y="0"/>
+<Text text="@event" x="82" y="152"/>
+<Text text="@event1" x="82" y="202"/>
+<Chronometer time="#time1" x="82" y="260"/>
+<Chronometer time="#time" x="82" y="310"/>
+<Text textExp="formatDate('yyyy',#time)" x="82" y="360"/>
+<Text textExp="formatDate('MM',#time)" x="82" y="410"/>
+<Text textExp="formatDate('dd',#time)" x="82" y="460"/>
+<Text textExp="formatDate('hh',#time)" x="82" y="510"/>
+<Text textExp="formatDate('mm',#time)" x="82" y="560"/>
+</Widget>
+上面的示例是一个倒计时控件，它的Input标签有两个，一个是事件event，一个是倒计时的时间time。最终这个倒计时的含义就是：2024-11-11-双十一的倒计时。
+示例组件包 w4_h4（20240108更新）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/ea8f4af3dfe50a6d065814144b47fb69.zip] 点击下载
+可编辑倒计时
+功能概述
+1.可编辑的倒计时输入
+2.如果要使得倒计时可以刷新的话，那么必须引入系统时间#time才能触发更新。
+运营规范
+含倒计时相关必须使用本脚本
+应用示例
+示例一：可编辑的倒计时
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080">
+<InputGroup>
+<Input alias="结束" present="date" type="Date" name="endTime" value="2024-11-11@11:43"
+pattern="yyyy-MM-dd@HH:mm"/>
+</InputGroup>
+<Var name="redd" expression="int((#endTime-#time)/(24*60*60*1000))" type="number"/>
+<Var name="rehh" expression="int((#endTime-#time)/(60*60*1000))" type="number"/>
+<Var name="remm" expression="int((#endTime-#time)/(60*1000))" type="number"/>
+<Var name="ress" expression="int((#endTime-#time)/(1000))" type="number"/>
+<Image src="bg.png" x="0" y="0"/>
+<Text text="现在是" x="10" y="30"/>
+<Text textExp="formatDate('yyyy年MM月dd日hh时mm分',#time)" x="145" y="30"/>
+<Text text="距离" x="10" y="80"/>
+<Text textExp="formatDate('yyyy年MM月dd日hh时mm分',#endTime)" x="98" y="80"/>
+<Text text="还剩" x="600" y="80"/>
+<Text format="%s 日" paras="@redd" x="82" y="230"/>
+<Text format="%s 时" paras="@rehh" x="82" y="280"/>
+<Text format="%s 分" paras="@remm" x="82" y="330"/>
+<Text format="%s 秒" paras="ress" x="82" y="380"/>
+</Widget>
+示例组件包 w4_h2（20240108更新）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/112abf9a5db11cad5468110c7525f92f.zip] 点击下载
+可选择项
+功能概述
+1.给出可编辑项目的选择器，可以让用户在CP设置的有限值中选择一个自己要的值。
+运营规范
+1.标题规范建议6个字内，最多8个字，不得带标点符号
+2.标题内容需容易被大众理解，不可使用专业文案或意义不明文案，参考如下
+标题√
+标题×
+卡片颜色选择
+背景圆角
+文字颜色选择
+类名选择
+游戏选择
+平台
+节日选择
+包名
+3.选项内容不规范字数但必须展示完整，不得带标点符号
+4.默认展示选择内容必须为以下内容，如内容范围不在以下列表，可以与标题相关但不得带有引流性质
+内容范围
+默认展示编辑内容
+个人名称
+张小欧
+其他名称
+默认
+手机号
+18888888888
+其他号码
+123456
+网址相关
+默认
+参数说明
+参数
+类型
+选项
+注释
+type
+字符串
+必填
+选择器的值类型，只有两种
+1.String
+2.Number
+name
+字符串
+必填
+选择器的值名字
+valueIndex
+整数
+非必填
+指定的第几个Item选项，没有指定的话，默认第一个，序号从0开始为第一位置。
+alias
+字符串
+非必填
+选择器弹窗的title，这个用于表达这个选择器在选什么。
+Item
+xml中的一行元素
+必填
+选择器的选项
+应用示例
+示例一：可选择的参数
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080">
+<InputGroup>
+<Input type="number" present="selector" name="Buttonon" valueIndex="1" alias="选择一个参数">
+<Item name="Button_s_1" value="0" alias="第1个参数"/>
+<Item name="Button_s_2" value="1" alias="第2个参数"/>
+<Item name="Button_s_3" value="2" alias="第3个参数"/>
+</Input>
+</InputGroup>
+<Text textExp="#Buttonon" x="82" y="610"/>
+<Text textExp="#Button_s_1" x="82" y="660"/>
+<Text textExp="#Button_s_2" x="82" y="710"/>
+<Text textExp="#Button_s_3" x="82" y="760"/>
+</Widget>
+示例组件包 w4_h4（20240108更新）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/ea8f4af3dfe50a6d065814144b47fb69.zip] 点击下载
+多图编辑
+功能概述
+1.支持在组件内添加多张相册中的图片，并且支持裁剪。
+运营规范
+1.标题规范建议6个字内，最多8个字，不得带标点符号
+2.标题内容需容易被大众理解，不可使用专业文案或意义不明文案，参考如下
+标题√
+标题×
+卡片图片选择
+背景圆角
+轮播图片选择
+类名选择
+参数说明
+参数
+类型
+选项
+注释
+type
+字符串
+必填
+多图编辑的值类型，只有两种
+1.String
+present
+字符串
+非必填固定值
+multiimg
+alias
+字符串
+非必填
+多图编辑的title，这个用于表达这个多图编辑的图用于什么。
+max
+整数
+必填
+多图编辑的最大图片数量
+outputX
+整数
+必填
+输出图片的宽度，与outputY构成图片比例，最终输出宽高不超过图片本身宽高
+outputY
+整数
+必填
+输出图片的高度，与outputX构成图片比例，最终输出宽高不超过图片本身宽高
+[IMAGE https://odocs.myoas.com/uploader/f/Uuarg80me2YqYkd6.jpg?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJleHAiOjE3MjQwMzM2MjgsImZpbGVHVUlEIjoiZ1hxbWVPWE44N0Y1NERxbyIsImlhdCI6MTcyNDAzMzAyOCwiaXNzIjoidXBsb2FkZXJfYWNjZXNzX3Jlc291cmNlIiwidXNlcklkIjoyNDExMDR9.Wa-NpM09rxUTdj54b0fIQ77vt72-0TqCrK_nrMSQgz0]
+应用示例
+示例一：选择多张图片
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080">
+<InputGroup>
+<Input type="string" present="multiimg" name="imgs" alias="选择多张图片" max="100" outputX="984" outputY="489"/>
+</InputGroup>
+<Var name="def0" expression="'emotion_0.png'" type="string" persist="true"/>
+<Var name="def1" expression="'emotion_1.png'" type="string" persist="true"/>
+<Var name="def2" expression="'emotion_2.png'" type="string" persist="true"/>
+<Image isBackground="true" src="bg.png" x="0" y="0"/>
+<ViewFlipper x="0" y="0" w="#view_width" h="#view_height" interval="5000">
+<Group x="15" y="130" w="#view_width" h="280">
+<Image srcExp="ifelse(strIsEmpty(@imgs0),@def0,@imgs0)" x="0" y="0" w="280" h="280" scaleType="centerCrop">
+<Mask w="280" h="280" xfermode="dst_in" src="mask_image_2.png"/>
+</Image>
+<Image srcExp="ifelse(strIsEmpty(@imgs1),@def1,@imgs1)" x="320" y="0" w="280" h="280"
+scaleType="centerCrop">
+<Mask w="280" h="280" xfermode="dst_in" src="mask_image_2.png"/>
+</Image>
+<Image srcExp="ifelse(strIsEmpty(@imgs2),@def2,@imgs2)" x="2 * 320" y="0" w="280" h="280"
+scaleType="centerCrop">
+<Mask w="280" h="280" xfermode="dst_in" src="mask_image_2.png"/>
+</Image>
+</Group>
+<Group x="15" y="130" w="#view_width" h="280">
+<Image srcExp="ifelse(strIsEmpty(@imgs0),@def0,@imgs0)" x="0" y="0" w="280" h="280" scaleType="centerCrop">
+<Mask w="280" h="280" xfermode="dst_in" src="mask_image_2.png"/>
+</Image>
+<Image srcExp="ifelse(strIsEmpty(@imgs1),@def1,@imgs1)" x="320" y="0" w="280" h="280"
+scaleType="centerCrop">
+<Mask w="280" h="280" xfermode="dst_in" src="mask_image_2.png"/>
+</Image>
+<Image srcExp="ifelse(strIsEmpty(@imgs2),@def2,@imgs2)" x="2 * 320" y="0" w="280" h="280"
+scaleType="centerCrop">
+<Mask w="280" h="280" xfermode="dst_in" src="mask_image_2.png"/>
+</Image>
+</Group>
+</ViewFlipper>
+<!-- 点击打开编辑页面 -->
+<Button name="btn" x="0" y="0" w="#view_width" h="#view_height">
+<Triggers>
+<Trigger action="click">
+<IntentCommand action="oplus.widgetengine.action.edit" package="com.heytap.colorfulengine">
+<Extra name="edit_from" type="string" expression="'edit'"/>
+</IntentCommand>
+</Trigger>
+</Triggers>
+</Button>
+</Widget>
+示例说明
+上述示例<Image>标签中 srcExp属性的参数"@imgs0","@imgs1", "@imgs2" 为   <Input  name="imgs" /> 标签中定义的 "imgs"里的第n-1张图（n>=1)，进入编辑界面选择图片后生效。请注意使用strIsEmpty判断该值是否未取得，未取得时可考虑使用默认占位图
+上述示例中 <Extra name="edit_from" type="string" expression="'edit'"/> 为点击打开编辑页面的固定参数，请勿更改
+示例组件包
+[LINK https://openfs.oppomobile.com/open/oop/202408/16/edda8f3c06ba5de1b454fe6301117176.zip] 点击下载
+颜色编辑项
+功能概述
+提供规范单色选择和明度调节，供组件卡内容颜色变换
+运营规范
+颜色编辑内容一般为字体颜色、组件背景等，颜色选择内容为同一规范，可设置一个默认颜色
+参数说明
+type
+字符串
+必填
+只能是String值类型
+present
+字符串
+必填
+text，类型固定
+alias
+字符串
+非必填
+颜色编辑的title，这个用于表达这个编辑的图用于什么。
+uiStyle
+字符串
+必填
+colorhsl，表示颜色编辑样式
+value
+整数
+必填
+默认初始颜色值，例如#FF00FF
+应用示例
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080" displayDesktop="true" frameRate="30" version="1">
+<InputGroup>
+<Input alias="文字颜色" value="#6F66CC" name="oppo_color" type="String" present="text" uiStyle="colorhsl"/>
+</InputGroup>
+<Group x="(#view_width-450)/2" y="(#view_height-450)/2">
+<Text align="right" alignV="center" textExp="@oppo_color" x="337+62" y="371+25/2" size="34" color="@oppo_color" typeface="1.otf"/>
+</Group>
+</Widget>
+示例说明
+最左边的色值是CP定义的value值，如果cp没定义或定制错了则默认灰色；
+示例组件包
+[LINK https://openfs.oppomobile.com/open/oop/202504/08/82111fc15bc6c6722b3dc94e3abbb54a.zip] colorHSL点击下载
+编辑样式： [IMAGE https://odocs.myoas.com/uploader/f/NRigoqJUMwYqlahE.png?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJleHAiOjE3NDQwOTMwOTMsImZpbGVHVUlEIjoiZ1hxbWVPWE44N0Y1NERxbyIsImlhdCI6MTc0NDA5MjQ5MywiaXNzIjoidXBsb2FkZXJfYWNjZXNzX3Jlc291cmNlIiwidXNlcklkIjozMDQ2OTF9.ZOY0SfjKjl8VeH336nObD1aYHS9WCxAO5U3w4jN5nQ8]
+透明度编辑项
+功能概述
+提供规范透明度十级调节，供组件卡内容透明度变换
+运营规范
+透明度编辑内容一般为组件背景，调节为0-100%十级调节
+参数说明
+type
+字符串
+必填
+只能是number值类型
+present
+字符串
+必填
+text，类型固定
+alias
+字符串
+非必填
+透明度编辑的title，这个用于表达这个编辑的图用于什么。
+uiStyle
+字符串
+必填
+sectionseekbar，表示选择用带节点的进度条样式
+value
+整数
+必填
+值范围0.0~1.0，超过1.0默认为1.0；
+0.0：全透明
+1.0：不透明
+应用示例
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080" displayDesktop="true" frameRate="30" version="1">
+<InputGroup>
+<Input type="number" present="text" uiStyle="sectionseekbar" name="alpha_0" value="1.0" alias="背景透明度"/>
+</InputGroup>
+<Var name="bottom_alpha" expression="#alpha_0*255" type="number" persist="true"/>
+<Imagealpha="#bottom_alpha" scaleType="centerCrop" isBackground="true" src="bottom_0.png"/>
+</Widget>
+示例组件包
+[LINK https://openfs.oppomobile.com/open/oop/202504/08/82111fc15bc6c6722b3dc94e3abbb54a.zip] colorHSL-1点击下载
+编辑项样式： [IMAGE https://odocs.myoas.com/uploader/f/K4iK05AXPuPhhjLe.png?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJleHAiOjE3NDQwOTc0NDgsImZpbGVHVUlEIjoiZ1hxbWVPWE44N0Y1NERxbyIsImlhdCI6MTc0NDA5Njg0OCwiaXNzIjoidXBsb2FkZXJfYWNjZXNzX3Jlc291cmNlIiwidXNlcklkIjozMDQ2OTF9.eJSVyrnD1plix0gqoFXb21lSCTpn8A0z3x2bSxxOa88]
+开关编辑项
+功能概述
+提供规范开关控件供编辑
+运营规范
+开关编辑内容一般为组件背景开关，可应用于功能是&非场景
+参数说明
+type
+字符串
+必填
+开关的值类型，可以是任何类型值
+present
+字符串
+必填
+selector，选项类型
+alias
+字符串
+非必填
+开关编辑的title，这个用于表达这个编辑的图用于什么。
+uiStyle
+字符串
+必填
+switch，开关类型
+valueIndex
+整数
+必填
+默认是0位置数据，只能为0和1两项
+item
+整数
+必填
+有且只能由两项，0项表示关，1项表示开，value值为选中的值
+应用示例
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080" displayDesktop="true" frameRate="30" version="1">
+<InputGroup>
+-<Input alias="卡片背景透明" value="0" uiStyle="switch" valueIndex="0" name="Buttonon" present="selector" type="number">
+<Item alias="默认" value="0" name="Button_s_1"/>
+<Item alias="透明" value="1" name="Button_s_2"/>
+</Input>
+</InputGroup>
+<Image visibility="eq(#Buttonon,0)"  scaleType="centerCrop" isBackground="true" src="bottom_0.png"/>
+<Image  visibility="eq(#Buttonon,1)"  scaleType="centerCrop" isBackground="true" src=""/>
+</Widget>
+示例说明
+如果配置超过了两个item，编辑时也只会选取0和1的index生效；
+示例组件包
+[LINK https://openfs.oppomobile.com/open/oop/202504/08/82111fc15bc6c6722b3dc94e3abbb54a.zip] colorHSL-2点击下载
+效果示例 [IMAGE https://odocs.myoas.com/uploader/f/GUKp6VmSNcdJYFdp.png?accessToken=eyJhbGciOiJIUzI1NiIsImtpZCI6ImRlZmF1bHQiLCJ0eXAiOiJKV1QifQ.eyJleHAiOjE3NDQwOTc3NDUsImZpbGVHVUlEIjoiZ1hxbWVPWE44N0Y1NERxbyIsImlhdCI6MTc0NDA5NzE0NSwiaXNzIjoidXBsb2FkZXJfYWNjZXNzX3Jlc291cmNlIiwidXNlcklkIjozMDQ2OTF9.8wCuNVzOfR_M3lMg3aKIR8Y-FySoU0JOpOrRvKNgnsk]
+预览图编辑项
+功能概述
+可上传预览图片，以替换组件卡内样式
+运营规范
+需上传组件卡资源相同尺寸大小的预览图，可上传带透明通道的图片
+参数说明
+type
+字符串
+必填
+string，必须为字符类型
+present
+字符串
+必填
+selector，选项类型
+alias
+字符串
+非必填
+编辑项名称，这个用于表达这个编辑的图用于什么。例：背景
+uiStyle
+字符串
+非必填
+viewpager，编辑界面平铺样式展示预览图片；默认为弹窗样式。
+valueIndex
+整数
+非必填
+默认是0位置数据
+<Item/>标签参数
+name
+字符串
+必填
+变量的名称
+value
+字符串
+必填
+引用的图片资源
+alias
+字符串
+非必填
+选项名称，弹窗列表样式时显示，平铺样式不显示
+（2025年4月8日更新至8.10预览图编辑项）

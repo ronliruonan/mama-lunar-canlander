@@ -1,0 +1,26 @@
+{
+  "kind": "settings preview comparison, not physical AOD measurement",
+  "roi_native_pixels": [
+    40,
+    700,
+    290,
+    780
+  ],
+  "font_scale_baseline": 1.15,
+  "font_scale_test": 1.6,
+  "bounds_baseline": [
+    22,
+    15,
+    207,
+    61
+  ],
+  "bounds_test": [
+    22,
+    15,
+    207,
+    61
+  ],
+  "identical_crop_pixels": true,
+  "physical_feedback": "User: 农历字没有变大",
+  "physical_date_verified": false
+}

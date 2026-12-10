@@ -1,0 +1,166 @@
+{
+  "reference": {
+    "archive": "/private/tmp/lunar-cards-reread-20261016/structure-template.zip",
+    "sha256": "5040f56e3ba021fd61cc3879a274822da5d2b2d76b5c15178cae42ec88b0f232",
+    "nested_theme": "widget_new_res202404261418.theme",
+    "zip_crc": "pass",
+    "packages": [
+      "theme-widget",
+      "picture"
+    ],
+    "engine_info": [],
+    "has_description": true,
+    "card_count": 2,
+    "cards": [
+      {
+        "script": "w2_h2/widget1",
+        "preview": "w2_h2/preview/preview_widget1.png",
+        "uuid": "71eb2548-a9f3-4ae1-8e00-0ab7043e9086",
+        "title_empty": true,
+        "description_empty": true,
+        "targets_exist": true
+      },
+      {
+        "script": "w4_h4/widget1",
+        "preview": "w4_h4/preview/preview_widget1.png",
+        "uuid": "c247c277-695d-4456-ae3c-2edeac5b5e79",
+        "title_empty": true,
+        "description_empty": true,
+        "targets_exist": true
+      }
+    ],
+    "scripts": [
+      {
+        "path": "theme-widget/w2_h2/widget1/manifest.xml",
+        "root": "Widget",
+        "attributes": {
+          "screenWidth": "1080",
+          "displayDesktop": "true",
+          "frameRate": "30",
+          "version": "1"
+        },
+        "tags": [
+          "Button",
+          "Group",
+          "Image",
+          "IntentCommand",
+          "Trigger",
+          "Triggers",
+          "Var",
+          "Widget"
+        ],
+        "sha256": "1ea9877a24e0555e6e4d3471021d9515e658ab1e093e88c35bf86dce22a65217"
+      },
+      {
+        "path": "theme-widget/w4_h4/widget1/manifest.xml",
+        "root": "Widget",
+        "attributes": {
+          "screenWidth": "1080"
+        },
+        "tags": [
+          "Image",
+          "Input",
+          "InputGroup",
+          "Item",
+          "Widget"
+        ],
+        "sha256": "557f12f92387971c56fb80e9974f7b9881fe410bccdf7fe751b9d881128afa60"
+      }
+    ],
+    "runtime_compatibility": "Not established by archive comparison"
+  },
+  "candidate": {
+    "archive": "theme/tracks/cards/exports/稻穗清历_官方6.1编辑器测试.theme",
+    "sha256": "04f712b35998a67d105fbc8a8e71aa0c30cb633f2db37060821ece7d095c477c",
+    "nested_theme": null,
+    "zip_crc": "pass",
+    "packages": [
+      "theme-widget"
+    ],
+    "engine_info": [
+      {
+        "pkg": "com.heytap.widgetengine",
+        "version": "20106"
+      }
+    ],
+    "has_description": false,
+    "card_count": 0,
+    "cards": [],
+    "scripts": [
+      {
+        "path": "theme-widget/w2_h2/widget1/manifest.xml",
+        "root": "Widget",
+        "attributes": {
+          "alias": "清历小卡",
+          "screenWidth": "1080",
+          "version": "1"
+        },
+        "tags": [
+          "Button",
+          "Image",
+          "IntentCommand",
+          "Item",
+          "Items",
+          "Text",
+          "Trigger",
+          "Triggers",
+          "Var",
+          "VarArray",
+          "Vars",
+          "Widget"
+        ],
+        "sha256": "863d5cab563c1cf1129ed122c10a7000512905d9e1ab1fc9ff2bf8f187f61249"
+      },
+      {
+        "path": "theme-widget/w4_h2/widget1/manifest.xml",
+        "root": "Widget",
+        "attributes": {
+          "alias": "清历横卡",
+          "screenWidth": "1080",
+          "version": "1"
+        },
+        "tags": [
+          "Button",
+          "Image",
+          "IntentCommand",
+          "Item",
+          "Items",
+          "Text",
+          "Trigger",
+          "Triggers",
+          "Var",
+          "VarArray",
+          "Vars",
+          "Widget"
+        ],
+        "sha256": "d725cebc7c3dd7e329270db898214fd96e94af55026998e6939472003fdc2c32"
+      },
+      {
+        "path": "theme-widget/w4_h4/widget1/manifest.xml",
+        "root": "Widget",
+        "attributes": {
+          "alias": "清历大卡",
+          "screenWidth": "1080",
+          "version": "1"
+        },
+        "tags": [
+          "Button",
+          "Image",
+          "IntentCommand",
+          "Item",
+          "Items",
+          "Text",
+          "Trigger",
+          "Triggers",
+          "Var",
+          "VarArray",
+          "Vars",
+          "Widget"
+        ],
+        "sha256": "e84957215cae8a8333ca40b655fbc817193c803036ad23d832cbe4f994e9c5f6"
+      }
+    ],
+    "runtime_compatibility": "Not established by archive comparison"
+  },
+  "boundary": "Learning reference only; no reference identity, imagery or code transplanted into candidate. No claim that absent reference fields should be removed from official exports."
+}

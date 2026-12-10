@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Original geometric flashlight icon, drawn for this project. -->
+  <g fill="#103424" stroke="#103424" stroke-width="7" stroke-linecap="round">
+    <path d="M64 5v11M29 9l8 10M99 9l-8 10" fill="none"/>
+    <rect x="30" y="30" width="68" height="23" rx="4" stroke="none"/>
+    <path d="M36 59h56L80 76v38H48V76z" stroke="none"/>
+  </g>
+  <rect x="59" y="78" width="10" height="18" rx="4" fill="#fff4da"/>
+</svg>

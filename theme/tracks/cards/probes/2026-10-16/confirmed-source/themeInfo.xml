@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OppoSmartPhoneThemeInfo>
+  <Author>LunarCal</Author>
+  <Summary>清历变量检查</Summary>
+  <Description>原创基础组件诊断，检查文字绘制与农历数值及文本变量。非正式日期卡，日期准确性与长期使用待测</Description>
+  <UUID>C947019BB1864D13B5D7E6D36E3498F2</UUID>
+  <PackageName>C947019BB1864D13B5D7E6D36E3498F2</PackageName>
+  <VersionName>1</VersionName>
+  <VersionCode>1</VersionCode>
+  <EngineInfo>
+    <item pkg="com.heytap.widgetengine" version="20106"/>
+  </EngineInfo>
+  <packageInfo>
+    <package name="theme-widget"/>
+  </packageInfo>
+</OppoSmartPhoneThemeInfo>

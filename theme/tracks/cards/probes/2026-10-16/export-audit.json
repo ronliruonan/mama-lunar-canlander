@@ -1,0 +1,39 @@
+{
+  "official_editor": "6.1.0",
+  "export_method": "Native GUI import / confirm modification / export success",
+  "sha256": "e0d5ed55e10aa6ff3197a15e23ac6c9ce3ed0f5e7f40a41c6914e7ad9ec25897",
+  "crc": "pass",
+  "card_count": 4,
+  "scripts": [
+    {
+      "path": "theme-widget/w4_h2/widget1/manifest.xml",
+      "alias": "绘制检查",
+      "sha256": "6e8172baf767f02302e9481d0a38b1c22307b4e4ca95eb89a907de4474b4bce0"
+    },
+    {
+      "path": "theme-widget/w4_h2/widget2/manifest.xml",
+      "alias": "数值检查",
+      "sha256": "f479d1281edc06c7c09753520ebe475596d6fbd50be0e7f2f9e4f6b243cae92d"
+    },
+    {
+      "path": "theme-widget/w4_h2/widget3/manifest.xml",
+      "alias": "文本检查",
+      "sha256": "dacf1e91eaaff3d22def99279b87459089a50c3cf8a37298bc419221f3a2925c"
+    },
+    {
+      "path": "theme-widget/w4_h2/widget4/manifest.xml",
+      "alias": "日期检查",
+      "sha256": "6f41744e08dc7b1997342810443563e6ea082dcb22b3e1d8c92784b7f6b16d58"
+    }
+  ],
+  "difference_from_input": "widget3 changed in editor from textExp concatenation to format=%s%s paras=@month_lunar,@date_lunar; editor added image dimensions; editor rebuilt metadata/catalogue",
+  "card_description_in_export": false,
+  "engine_info": [
+    {
+      "pkg": "com.heytap.widgetengine",
+      "version": "20106"
+    }
+  ],
+  "device_rendering": "not tested",
+  "date_accuracy": "simulator text 九月初八 differs from 2026-10-16 HKO 九月初七; not passed"
+}

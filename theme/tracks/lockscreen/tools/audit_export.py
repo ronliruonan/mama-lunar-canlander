@@ -31,6 +31,10 @@ def archive(data, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path)
+    parser.add_argument("--interaction", action="store_true",
+                        help="Check the no-horizontal-navigation interaction candidate")
+    parser.add_argument("--flashlight", action="store_true",
+                        help="Also check the original flashlight asset and explicit on/off commands")
     args = parser.parse_args()
     raw = args.package.read_bytes()
     result = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
@@ -57,6 +61,29 @@ def main():
                 clocks = {n.get("format"): n.get("visibility") for n in root.findall("DateTime")}
                 assert clocks["HH:mm"] == "#time_format"
                 assert clocks["hh:mm"] == "not(#time_format)"
+                if args.interaction:
+                    support = root.findall("SupportPictorialButton")
+                    assert len(support) == 1 and support[0].get("visibility") == "0", name
+                    assert not root.findall(".//IntentCommand"), name
+                    assert not root.findall(".//Intent"), name
+                    unlocker = root.find("Unlocker")
+                    assert unlocker is not None, name
+                    assert unlocker.find("StartPoint").get("y") == (
+                        "ifelse(lt(#touch_begin_y,#screen_height-300),#touch_begin_y,-1)"), name
+                    assert unlocker.find("EndPoint").get("y") == (
+                        "ifelse(gt(-#unlocker.move_y,450)*lt(abs(#touch_x-#touch_begin_x),180),#touch_y,-1)"), name
+                if args.flashlight:
+                    button = root.find("Button[@name='lc_torch_button']")
+                    assert button is not None, name
+                    commands = button.findall("Triggers/Trigger[@action='up']/ExternCommand")
+                    assert [c.get("command") for c in commands] == ["openFlashlight"], name
+                    off_button = root.find("Button[@name='lc_torch_off_button']")
+                    assert off_button is not None, name
+                    commands += off_button.findall("Triggers/Trigger[@action='up']/ExternCommand")
+                    assert [c.get("command") for c in commands] == ["openFlashlight", "closeFlashlight"], name
+                    assert all("lt(abs(#touch_x-#touch_begin_x),60)" in c.get("condition", "") for c in commands), name
+                    assert not root.findall("VariableBinders"), name
+                    assert "advance/lunar_flashlight.png" in lock.namelist(), name
                 fixtures = [(9, 4, 0, "九月初四"), (8, 29, 0, "八月廿九"),
                             (9, 1, 0, "九月初一"), (6, 1, 1, "闰六月初一"),
                             (6, 30, 0, "六月三十"), (12, 30, 0, "腊月三十")]
@@ -66,6 +93,8 @@ def main():
                                              "engine_validation": "not performed by this script"})
     result["release_gaps"] = [key for key in ("LockscreenDescription", "IconsDescription")
                               if not result["identity"].get(key)]
+    if args.interaction:
+        result["interaction_structure"] = "pass; device behavior requires separate testing"
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

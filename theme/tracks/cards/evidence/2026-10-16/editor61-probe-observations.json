@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-16",
+  "editor_version": "6.1.0",
+  "interaction": "Official native GUI through CUA; imported original diagnostic input, selected each card, confirmed code change, exported through GUI",
+  "project_id": "3c4076f6-9ec5-4be8-8484-c8aa2690c3bd",
+  "observations": [
+    {
+      "card": "绘制检查",
+      "visible": "基础文字检查 / 引擎已绘制 / 容器 960 × 480"
+    },
+    {
+      "card": "数值检查",
+      "script": "format with %d and #month_lunar, #date_lunar, #month_lunar_leap",
+      "visible": [
+        "月 九月",
+        "日 初八",
+        "闰"
+      ]
+    },
+    {
+      "card": "文本检查 initial",
+      "script": "textExp= @month_lunar+' '+@date_lunar",
+      "visible": "九月0初八"
+    },
+    {
+      "card": "日期检查",
+      "script": "Existing numeric-index VarArray date script",
+      "visible": "正月初一"
+    },
+    {
+      "card": "文本检查 confirmed variant",
+      "script": "format=%s%s paras=@month_lunar,@date_lunar",
+      "visible": "九月初八"
+    }
+  ],
+  "conclusions": [
+    "Original numeric-array script is not validated by the simulator and currently renders incorrectly there",
+    "Direct text formatting avoids the observed literal-space concatenation artifact in this simulator",
+    "Actual device renderer type mapping, leap-month content, date accuracy and refresh remain untested"
+  ],
+  "phone_actions": "Read-only version, appops, provider metadata and APK inspection; no installation, trial, permission grant or UI changes",
+  "actual_date_reference": "See research report; simulator is not the date oracle"
+}

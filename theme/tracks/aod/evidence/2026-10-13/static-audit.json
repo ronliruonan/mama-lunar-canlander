@@ -1,0 +1,55 @@
+{
+  "scope": "static structure only; no runtime, readability or license certification",
+  "source_candidates": [
+    {
+      "path": "source/lunar-only-14/layout/layout.xml",
+      "textSize": "14",
+      "sha256": "bfd81cf3b485bd090bb5a4d3834a17b65921678987afc85546eabcfe60f0ae88"
+    },
+    {
+      "path": "source/lunar-only-36/layout/layout.xml",
+      "textSize": "36",
+      "sha256": "d1bf939afabd2429221b167ed43c14e6a718b2a4de7ac45e833dbd1c7933c216"
+    },
+    {
+      "path": "source/lunar-only-48/layout/layout.xml",
+      "textSize": "48",
+      "sha256": "6cb08a450954b93818a2dc7a0b5ce2d435655b25a1158f469749d55093bf45aa"
+    }
+  ],
+  "official_exports": [
+    {
+      "path": "exports/清历农历_官方原样导出_1.0.0.zip",
+      "sha256": "d2abfe533f7ffaaf4554e7c7a5221646503a4ced6497af80458a1dbc2bbb88bb",
+      "bytes": 16139,
+      "author": "HiRonan",
+      "packageName": "416a86fdbce9b259b51db2eec601205e",
+      "engineInfo": [
+        {
+          "package": "com.oplus.aod",
+          "version": "1000"
+        }
+      ],
+      "lunar": {
+        "alignment": "center",
+        "direction": "horizontal",
+        "width": "wrap_content",
+        "height": "wrap_content",
+        "textSize": "14",
+        "typefacePath": "normal",
+        "linearGradientStart": "lt",
+        "linearGradientEnd": "rb",
+        "linearGradientColors": "#FFFFFF|#FFFFFF",
+        "supportGradientColors": "true",
+        "supportVisiableLunar": "true",
+        "visibility": "visiable"
+      },
+      "visible_views": [
+        "TimeView",
+        "LunarView",
+        "AodMediaView"
+      ],
+      "background_matches_original_source": true
+    }
+  ]
+}

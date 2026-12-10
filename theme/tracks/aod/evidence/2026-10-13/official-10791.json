@@ -1,0 +1,12 @@
+{
+  "code": 0,
+  "message": "请求成功",
+  "log_id": "17918708969250a54aafe00006638309",
+  "trace_id": "f5b006a4cdc6abef64ad910a70288086",
+  "data": {
+    "doc_id": 10791,
+    "title": "资源上架流程简介",
+    "content": "<h1><a id=\"_0\"></a><strong>流程简介</strong></h1>\n<h2><a id=\"_2\"></a><strong>开发流程</strong></h2>\n<h3><a id=\"_4\"></a><strong>主题开发流程</strong></h3>\n<p><img src=\"https://openfs.oppomobile.com/open/res/202010/13/757652d7c904a88b1b390c1fd72abe72.png\" alt=\"img\" /></p>\n<p>1）设计师根据官方提供的设计模板，进行主题的设计；<br />2）设计完成后，按照规定的命名方式导出切图文件<br />3）将切图文件、颜色设置等内容上传到OPPO的在线主题编辑器<br />4）上传完成后，导出一个以&ldquo;.theme&rdquo;后缀结尾的主题包<br />5）进行自检后，上传到开放平台，官方审核通过后即可上架</p>\n<h3><a id=\"_14\"></a><strong>其他资源开发流程</strong></h3>\n<p>按照设计规范输出文件，上传至开发平台即可。</p>\n<h3><a id=\"_14\"></a><strong>其他注意事项</strong></h3>\n<p>资源上传涉及对资源进行打标签，新手设计师建议在开放平台查阅<a href=\"https://open.oppomobile.com/new/developmentDoc/info?id=11138\">标签规范</a>后再进行打标。一个自然月内平台如发现明显和标签不符的资源达到10个或存在恶意打标情况，设计师帐号次月将会被限制上新一个月（含所有资源类型）。&nbsp;</p>\n<p>&nbsp;</p>\n<h2><a id=\"_17\"></a><strong>资源标签树</strong></h2>\n<h2><a id=\"_17\"></a><strong>上架流程</strong></h2>\n<p><img src=\"https://openfs.oppomobile.com/open/res/202010/13/51ee8a1a37f33603b0708c3e1fcb7b16.png\" alt=\"img\" /></p>",
+    "ad_list": []
+  }
+}

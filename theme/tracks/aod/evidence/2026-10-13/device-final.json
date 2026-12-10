@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-10-13T07:13:08.628400+00:00",
+  "serial": "56cfa1c6",
+  "device": {
+    "model": "MT2110",
+    "build": "MT2110_14.0.0.2701(CN01)",
+    "coloros": "V14.0.0",
+    "android": "14",
+    "locale": "zh-CN",
+    "timezone": "Asia/Shanghai"
+  },
+  "font_scale": "1.15",
+  "density": "Physical density: 480",
+  "aod": {
+    "Setting_AodSwitchEnable": "1",
+    "Setting_AodEnable": "1",
+    "Setting_AodAdditionalLunar": "1",
+    "Setting_AodUserEnergySavingSet": "2",
+    "Setting_AodClockModeFolder": "aod/0/1725846618142"
+  },
+  "themestore_all_files": "Uid mode: MANAGE_EXTERNAL_STORAGE: deny\nMANAGE_EXTERNAL_STORAGE: default; time=+1h27m44s68ms ago; rejectTime=+1h28m1s979ms ago",
+  "aod_package_version": [
+    "versionCode=1420043 minSdk=30 targetSdk=34",
+    "versionName=14.20.43"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "Setting_AodEnable": "1",
+    "Setting_AodAdditionalLunar": "1",
+    "Setting_AodUserEnergySavingSet": "2",
+    "theme_store_variengine_entrance_button_enable": "0",
+    "theme_store_variengine_entrance_swipeleft_enable": "0",
+    "theme_store_variengine_gesture_entrance_button_enable": "0"
+  },
+  "locale": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "build": "MT2110_14.0.0.2701(CN01)",
+  "torch_final": "0"
+}

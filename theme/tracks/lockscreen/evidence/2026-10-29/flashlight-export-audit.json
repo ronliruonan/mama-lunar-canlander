@@ -1,0 +1,143 @@
+{
+  "sha256": "61d54df8e3c3a9167ba4ee9bc4a3b9d0d947658ab7bdb52821d9ef48172a580b",
+  "bytes": 42135474,
+  "structure": {
+    "path": "农历锁屏手电测试_6.theme",
+    "crc_error": null,
+    "xml_errors": [],
+    "nested": [
+      {
+        "path": "assets",
+        "crc_error": null,
+        "xml_errors": [],
+        "nested": []
+      },
+      {
+        "path": "com.android.launcher",
+        "crc_error": null,
+        "xml_errors": [],
+        "nested": []
+      },
+      {
+        "path": "com.android.systemui",
+        "crc_error": null,
+        "xml_errors": [],
+        "nested": []
+      },
+      {
+        "path": "com.coloros.alarmclock",
+        "crc_error": null,
+        "xml_errors": [],
+        "nested": []
+      },
+      {
+        "path": "com.coloros.alarmclock_002",
+        "crc_error": null,
+        "xml_errors": [],
+        "nested": []
+      },
+      {
+        "path": "icons",
+        "crc_error": null,
+        "xml_errors": [],
+        "nested": []
+      },
+      {
+        "path": "lockscreen/lockstyle",
+        "crc_error": null,
+        "xml_errors": [],
+        "nested": []
+      },
+      {
+        "path": "wallpaper",
+        "crc_error": null,
+        "xml_errors": [],
+        "nested": []
+      }
+    ]
+  },
+  "manifests": [
+    {
+      "file": "advance/11x5/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/13x6/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/16x9/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/19x9/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/20x9/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/2x1/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/301x135/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/403x180/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/67x30/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/693x310/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/7x3/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    },
+    {
+      "file": "advance/manifest.xml",
+      "host_string_fixtures": "pass",
+      "engine_validation": "not performed by this script"
+    }
+  ],
+  "identity": {
+    "Author": "LunarCal",
+    "Summary": "农历锁屏手电测试",
+    "Description": "原创大字农历日期锁屏。上滑解锁。农历月日及闰月动态生成，不显示节气名称。仅供验证，长期授权未确认；包内稻穗背景不会读取当前壁纸。",
+    "EditorVersion": "6",
+    "LastModifyTime": "2026-10-29 18:40:00",
+    "IsGlobalTheme": "0",
+    "UUID": "6E16BF03961E440F959B087DF09A54F2",
+    "PackageName": "6E16BF03961E440F959B087DF09A54F2",
+    "StandardVersion": "1",
+    "VersionName": "3.0.0",
+    "VersionCode": "3",
+    "disableLockPictorial": "1",
+    "enableLauncherApplyEffect": "1",
+    "packageInfo": "\n    ",
+    "resolutionInfo": "\n    "
+  },
+  "release_gaps": [
+    "LockscreenDescription",
+    "IconsDescription"
+  ],
+  "interaction_structure": "pass; device behavior requires separate testing"
+}

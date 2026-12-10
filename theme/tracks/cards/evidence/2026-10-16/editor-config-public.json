@@ -1,0 +1,10 @@
+{
+  "source": "https://design.heytap.com/new_api/theme/desktop/get-config",
+  "method": "POST without credentials",
+  "retrieved": "2026-10-16",
+  "version": "4.5.0",
+  "apk_url": "https://theme.heytapimage.com/202508/12/475132a364d9c5464329cc8313527d53.apk",
+  "engine_url": "https://theme.heytapimage.com/202306/19/5be48822c20d409f7498c0c6f03dd8ce.apk",
+  "upgrade_url": "https://theme.heytapimage.com/desktop/design/upgrade/1744787352/",
+  "themeInstallerDownlod": "{\"exe\":{\"version\":\"6.0.0\",\"url\":\"https://openfs.oppomobile.com/open/oop/202608/21/4ab955f07ca9fda4b06d96d09d35ec98.zip\"},\"mac\":{\"version\":\"6.0.0\",\"url\":\"https://store.heytapimage.com/openplat/resource/202608/21/350b0aaa0ef7541daf6e0eb9ad983911.zip\"}}"
+}

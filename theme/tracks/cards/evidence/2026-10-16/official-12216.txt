@@ -1,0 +1,64 @@
+组件卡类型与示意
+OS14.0.1及以上将支持桌面组件卡替换，将基于如下类型对组件卡进行分类
+细分类型
+动效特征
+组件大小
+组件描述
+示意
+普通组件
+普通组件
+趣味组件
+大/中/小均有
+类似【木鱼敲击】、【答案之书】、【每日抽签】等趣味互动类组件。如示意，用户点击木鱼后，点击动效/声音反馈。点击到达一定次数，全屏展示佛光普照效果
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/90ce3cf6ec6a948d2a86bd8ca63e11a6.png]
+个性文字
+大/中/小均有
+设计师可使用模版文字或自定义文字，并设置不同颜色的文字、自定义文字内容以及组件背景
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/aa60452f2d12c9ddc039405524a22d90.png]
+大/中/小均有
+用户可从句子库中选择喜欢的句子，或者自定义编辑
+*建议支持用户自定义文本内容
+个性时钟
+大/中/小均有
+个性化的时钟表盘
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/9dbc59cca384657da1f71e47660d3b95.png]
+个性化的数字时钟样式
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/ba0a74081c4734d9112eb1cc43133b03.png]
+个性天气
+大/中/小均有
+根据天气情况形象将呈现不同穿搭，如：雾霾天戴口罩，下雨天打伞，晴天戴墨镜等。
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/56d900867328709460d433191b9e7827.png]
+个性健康
+大/中/小均有
+展示【步数】、【心率】等用户健康相关信息的组件卡，可根据用户的步数，展示不同的图片效果。当用户步行到一定目标时，可触发彩蛋激励用户达成目标
+*建议支持用户设置自定义步数目标
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/2053ad1a52579aff2eccbce8e28f9f5a.png]
+倒计时
+大/中/小均有
+设置重要事件名称，事件发生时间，可显示倒数日或正数日
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/a26b3661da90acc52e1364bb9a03c0c4.png]
+大/中/小均有
+显示今年已过时间进度；或其他重要事件设置开始和结束时间，显示当前时间进展百分比，如考研进度条
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/310d3598c848634151f7f29a2850f939.png]
+大/中/小均有
+设置生日，可显示总计出生时间，下一个生日的剩余时间
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/c7890808684fd44eb1f9fec385cdccdf.png]
+个性日历
+大/中/小均有
+基于日历进行的样式美化
+大/中/小均有
+用户可以主动设置待办项名称，可在组件上勾选完成
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/c8998cc0acee1799b628b1a5972eedc9.png]
+快捷方式
+大/中/小均有
+点击组件打开应用，并跳转到配置的落地页
+*暂不支持跳转activity页面
+[IMAGE https://openfs.oppomobile.com/open/oop/202303/30/fe0ee293853e83130ebf8c73782a9920.png]
+个性贴纸
+大/中/小均有
+自定义图片，装饰性大于工具属性
+[embedded image; retained in JSON]
+个性工具
+大/中/小均有
+喝水提示、电池电量、手机设备信息等卡片
+[IMAGE https://openfs.oppomobile.com/open/oop/202404/29/b960217a7bb95612b3276b9d5b511565.png]

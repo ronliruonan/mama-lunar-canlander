@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<OppoSmartPhoneThemeInfo>
+  <Cards>
+    <Card title="绘制检查" description="基础文字和容器变量" script="w4_h2/widget1" preview="w4_h2/preview/preview_widget1.png" uuid="4-2-1" />
+    <Card title="数值检查" description="农历月日闰月数值" script="w4_h2/widget2" preview="w4_h2/preview/preview_widget2.png" uuid="4-2-2" />
+    <Card title="文本检查" description="农历字符串对照" script="w4_h2/widget3" preview="w4_h2/preview/preview_widget3.png" uuid="4-2-3" />
+    <Card title="日期检查" description="既有日期脚本对照" script="w4_h2/widget4" preview="w4_h2/preview/preview_widget4.png" uuid="4-2-4" />
+  </Cards>
+</OppoSmartPhoneThemeInfo>

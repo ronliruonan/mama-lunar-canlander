@@ -1,0 +1,27 @@
+{
+  "created": "2026-10-13",
+  "author": "LunarCalendar project",
+  "kind": "original source candidates, not official editor exports",
+  "syntax_reference": "https://open.oppomobile.com/documentation/page/info?id=10829",
+  "template_artwork_retained": false,
+  "template_identity_retained": false,
+  "font_unit": "not verified",
+  "date_format": "LunarView runtime output; month/day-only, leap-prefix and solar-term behavior not verified",
+  "candidates": [
+    {
+      "path": "source/lunar-only-14/layout/layout.xml",
+      "textSize": 14,
+      "sha256": "bfd81cf3b485bd090bb5a4d3834a17b65921678987afc85546eabcfe60f0ae88"
+    },
+    {
+      "path": "source/lunar-only-36/layout/layout.xml",
+      "textSize": 36,
+      "sha256": "d1bf939afabd2429221b167ed43c14e6a718b2a4de7ac45e833dbd1c7933c216"
+    },
+    {
+      "path": "source/lunar-only-48/layout/layout.xml",
+      "textSize": 48,
+      "sha256": "6cb08a450954b93818a2dc7a0b5ce2d435655b25a1158f469749d55093bf45aa"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-16",
+  "time_range_local": "17:30–17:34 UTC+08:00",
+  "entry": "User physically opened Widgets > All > Home screen widgets; page title Widgets",
+  "authorization": "User explicitly allowed ADB swipes and screenshots of this list only; no card addition, permission or setting changes",
+  "method": "Vertical overlapping screenshots inspected from initial middle toward start (Clock first), then from start through the same covered range to end (闲鱼 last). No horizontal card carousel inspection required for absent provider groups.",
+  "observed_android_app_widget": "今日农历; existing Android app; excluded from OPPO card result",
+  "target_groups": [
+    "Theme Store",
+    "Colorful/Theme component engine",
+    "主题商店",
+    "主题组件引擎",
+    "组件引擎"
+  ],
+  "result": "No target provider group observed in this current ordinary picker",
+  "start": "Clock first, then Alipay and Amap",
+  "end": "美的美居 then 闲鱼; repeated upward swipes did not expose another group",
+  "interruption": "A downward swipe at the top dismissed the sheet. Input stopped; user reopened the picker. Mirror click did not reopen it. No card drag/add was performed.",
+  "phone_ui_state_changed": true,
+  "card_added_or_moved": false,
+  "wallpaper_changed": false,
+  "settings_changed": false,
+  "permissions_added": false,
+  "theme_trial_or_apply": false,
+  "themestore_all_files_final": "Uid mode MANAGE_EXTERNAL_STORAGE deny; operation default",
+  "boundary": "Only this build and this ordinary picker. Does not prove basic OPPO cards unsupported or rule out a supported debug engine/store entry.",
+  "screenshots": [
+    {
+      "file": "picker-start.png",
+      "sha256": "b51f593cbb50106c2c81df90afff562481b612b05e9fb3291fea6c315c5013a7"
+    },
+    {
+      "file": "picker-middle.png",
+      "sha256": "8ba16cdafc4c65334e11bd7e64a36489ca281dcf6ab625cb004b788ef224cfd2"
+    },
+    {
+      "file": "picker-end.png",
+      "sha256": "eba849f82a023a08e26ae80f19f2885ff6fd7f4a2e31ec880c4608de68073d67"
+    }
+  ]
+}

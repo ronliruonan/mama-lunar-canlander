@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-16",
+  "build": "MT2110_14.0.0.2701(CN01)",
+  "engine": "13.0.83 / 13000083",
+  "engine_apk_sha256": "9d68f6ca5557124b9f52453353787acf02f4a5c77a44bda142fbb5365c8cf3ab",
+  "locale": "en-US",
+  "aod_enable": 1,
+  "aod_lunar": 1,
+  "aod_energy_mode": 2,
+  "global_low_power": 0,
+  "themestore_all_files_uid_mode": "deny",
+  "settings_changed_this_run": false,
+  "mirror": "Connected; visible; native mirror input unreliable; no added input permissions",
+  "phone_ui_state_changed": true,
+  "manual_picker_check": "Completed by user opening the picker and explicitly authorized ADB swipes/screenshots; no theme engine/store group observed; see picker-check.json",
+  "apk_installed_or_downgraded": false,
+  "trial_or_theme_apply": false,
+  "probe_pushed": false,
+  "themestore_all_files_final": "deny"
+}

@@ -1,0 +1,2 @@
+Uid mode: MANAGE_EXTERNAL_STORAGE: deny
+MANAGE_EXTERNAL_STORAGE: default; time=+19m50s774ms ago; rejectTime=+14d0h17m20s283ms ago

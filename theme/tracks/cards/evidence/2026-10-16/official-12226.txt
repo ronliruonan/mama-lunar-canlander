@@ -1,0 +1,2558 @@
+各类组件书写及模板
+视图组件
+通用属性
+参数
+类型
+选项
+注释
+visibility
+数值
+选填
+默认值是1，也就是显示；0则是隐藏；支持表达式
+x/left
+数值
+选填
+x坐标值
+y/top
+数值
+选填
+Y坐标值
+w/width
+数值
+选填
+宽
+h/height
+数值
+选填
+高
+align
+字符串
+选填（left/center/right）
+坐标点水平对齐方式，分别表示居左，居中（实际坐标点 = 指定坐标点- w/2）
+居右（实际坐标点 = 指定坐标点- w）。默认left
+alignV
+字符串
+选填(top/center/bottom)
+坐标点垂直对齐方式，分别表示居上，居中（实际坐标点 = 指定坐标点- h/2）
+居下（实际坐标点 = 指定坐标点- h），默认top
+容器
+功能概述
+Group是组的意思，相当于控件们的一个容器，可以用来包含住其他元素，比如图片，时间等等，容器内元素的坐标是相对于容器（group）的。 通过给组添加坐标和宽高，可以便捷地一次性调整多个元素的位置和大小。容器还能应用动画（anim）。
+使用机型范围
+不限
+XML规范
+标签为<Group>
+<Group x="35" y="40" w="190" h="220">
+<!-- 文字 -->
+<Text text="@title" x="10" y="30" w="190" h="220"/>
+<!-- 文字 -->
+<Text text="@content" x="15" y="75" w="190" h="220"/>
+<Chronometer time="#time" x="15" y="130"/>
+</Group>
+参数说明
+参数
+类型
+选项
+注释
+visibility
+数值
+选填
+默认值是1，也就是显示；0则是隐藏；支持表达式
+x
+数值
+选填
+x坐标值
+y
+数值
+选填
+Y坐标值
+w
+数值
+选填
+宽
+h
+数值
+选填
+高
+clip
+true/false
+选填
+是否只在group限定区域（x, y, x+w, y+h）内绘图，默认true
+anim
+字符串
+选填
+scale_anim，表达缩放的动画。
+示例组件包（20240108更新9.1）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/8664214b17a2480dfdc8c5688b5d627c.zip] 点击下载
+图片(Image)
+功能概述
+绘制图片。
+使用机型范围
+不限
+XML规范
+标签为<Image>
+<Image src="bg.png" x="0" y="0" w="410" h="460"/>
+参数说明
+参数
+类型
+选项
+注释
+visibility
+数值
+选填
+默认值是1，也就是显示；0则是隐藏；支持表达式
+x
+数值
+选填
+x坐标值
+y
+数值
+选填
+Y坐标值
+w
+数值
+选填
+宽
+h
+数值
+选填
+高
+scaleType
+字符串
+选填
+图片的缩放模式，目前支持三种模式：fitxy、centerCrop、center和fitCenter，默认为centerCrop模式。
+fitxy 表示填充满容器，若图片比例与容器不匹配会导致图片拉伸。
+centerCrop 表示按照容器宽高的比例进行缩放，使图片居中充满整个容器，多余部分裁剪。
+center 表示图片不进行缩放处理，若图片宽高大于容器，图片居中裁剪脚本中设置的w、h区域；
+若图片宽高小于容器，图片在容器中居中显示。
+fit_center 标识图片会被等比缩放到能够填充容器大小，并居中展示。
+isBackground
+字符串
+选填
+true、false 该图片是否作为组件背景，默认false；
+在作为组件背景的情况下，x/y/w/h相关设置会失效，图片内容会填充整个组件容器背景
+src
+字符串
+选填
+图片在资源包内的相对路径
+srcid
+数值
+选填
+图片序列后缀数字，一般用变量表示，可以根据变量显示不同的图片，
+如果src=“pic.png” srcid=“1” 则最后会显示图片 “pic_1.png”
+alpha
+数值
+选填
+透明度，取值0-255，小于等于0不显示
+srcExp
+字符串
+选填
+片在资源包内的相对路径，使用表达式指定
+color
+字符串
+选填
+以颜色填充整个图片，优先级低于src/srcExp/…，即有配置src优先响应src。
+支持6位或8位16进制颜色表示，如：#FFFFFF . #FFFFFFFF，8位中前两位表示透明度，
+后六位依次表示红. 绿. 蓝；支持函数argb(255,255,255,255) (argb(透明度，红，绿，蓝)，
+每个数值在[0-255]范围内）；支持字符串变量，如：@abc，字符串变量需为无#的6或8位16进制表示：
+“ffffff”. “ffffffff"，或argb函数。注意：设置color后属性alpha设置无效。
+align
+字符串
+选填
+left,center,right 坐标点水平对齐方式，分别表示居左，居中（实际坐标点 = 指定坐标点- w/2）
+居右（实际坐标点 = 指定坐标点- w）。默认left
+alignV
+字符串
+选填
+top,center,bottom 坐标点垂直对齐方式，分别表示居上，居中（实际坐标点 = 指定坐标点- h/2）
+居下（实际坐标点 = 指定坐标点- h），默认top
+示例组件包（20240108更新9.2）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/44b12af0ca38ce0fed2569e95ae6513d.zip] 点击下载
+图片遮罩(Mask)
+功能概述
+与图片（Image）标签结合使用，在图片上设置遮罩，遮罩图片与目标图片会叠加绘制。
+使用机型范围
+不限
+XML规范
+标签为<Mask>
+<Image src="bg.png" x="0" y="0" w="410" h="460">
+<Mask src="mask.png" x="0" y="0" w="410" h="460" xfermode="dst_out"/>
+</Image>
+参数说明
+参数
+类型
+选项
+注释
+visibility
+数值
+选填
+默认值是1，也就是显示；0则是隐藏；支持表达式
+x
+数值
+选填
+x坐标值
+y
+数值
+选填
+Y坐标值
+w
+数值
+选填
+宽
+h
+数值
+选填
+高
+scaleType
+字符串
+选填
+图片的缩放模式，目前支持三种模式：fitxy、centerCrop、center和fitCenter，默认为centerCrop模式。fitxy 表示填充满容器，若图片比例与容器不匹配会导致图片拉伸。centerCrop 表示按照容器宽高的比例进行缩放，使图片居中充满整个容器，多余部分裁剪。center 表示图片不进行缩放处理，若图片宽高大于容器，图片居中裁剪脚本中设置的w、h区域；若图片宽高小于容器，图片在容器中居中显示。fit_center 标识图片会被等比缩放到能够填充容器大小，并居中展示。
+isBackground
+字符串
+选填
+true、false 该图片是否作为组件背景，默认false；在作为组件背景的情况下，x/y/w/h相关设置会失效，图片内容会填充整个组件容器背景
+src
+字符串
+选填
+图片在资源包内的相对路径
+srcid
+数值
+选填
+图片序列后缀数字，一般用变量表示，可以根据变量显示不同的图片，如果src=“pic.png” srcid=“1” 则最后会显示图片 “pic_1.png”
+alpha
+数值
+选填
+透明度，取值0-255，小于等于0不显示
+srcExp
+字符串
+选填
+片在资源包内的相对路径，使用表达式指定
+srcFormat
+字符串
+选填
+指定图片在资源包内的相对路径字符串的格式
+srcForamtExp
+字符串
+选填
+指定图片在资源包内的相对路径字符串的格式，用表达式指定
+srcParas
+字符串
+选填
+指定图片在资源包内的相对路径字符串的格式的参数，与srcFormat或者srcForamtExp配合使用。 可参考java api String.format方法的参数说明
+color
+字符串
+选填
+以颜色填充整个图片，优先级低于src/srcExp/…，即有配置src优先响应src。支持6位或8位16进制颜色表示，如：#FFFFFF . #FFFFFFFF，8位中前两位表示透明度，后六位依次表示红. 绿. 蓝；支持函数argb(255,255,255,255) (argb(透明度，红，绿，蓝)，每个数值在[0-255]范围内）；支持字符串变量，如：@abc，字符串变量需为无#的6或8位16进制表示：“ffffff”. “ffffffff"，或argb函数。注意：设置color后属性alpha设置无效。
+align
+字符串
+选填
+left,center,right 坐标点水平对齐方式，分别表示居左，居中（实际坐标点 = 指定坐标点- w/2），居右（实际坐标点 = 指定坐标点- w）。默认left
+alignV
+字符串
+选填
+top,center,bottom 坐标点垂直对齐方式，分别表示居上，居中（实际坐标点 = 指定坐标点- h/2），居下（实际坐标点 = 指定坐标点- h），默认top
+[IMAGE https://openfs.oppomobile.com/open/oop/202305/31/7eb968cdc945ca3dcd3464754258acd9.png]
+示例组件包（20240108更新9.3）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/44b12af0ca38ce0fed2569e95ae6513d.zip] 点击下载
+文字（Text）
+功能概述
+展示文本。
+使用机型范围
+不限
+XML规范
+<Text text="标题" x="10" y="30" w="190" h="220"/>
+图片标签为<Text>；文本内容不得包含“~”字符
+参数说明
+参数
+类型
+选项
+注释
+visibility
+数值
+选填
+默认值是1，也就是显示；0则是隐藏；支持表达式
+x
+数值
+选填
+x坐标值
+y
+数值
+选填
+y坐标值
+w
+数值
+选填
+宽
+h
+数值
+选填
+高
+color
+字符串
+选填
+支持6位或8位16进制颜色表示，如：#FFFFFF . #FFFFFFFF，8位中前两位表示透明度，后六位依次表示红. 绿. 蓝；支持函数argb(255,255,255,255) (argb(透明度，红，绿，蓝)，每个数值在[0-255]范围内）；支持字符串变量，如：@abc，字符串变量需为无#的6或8位16进制表示：“ffffff”. “ffffffff"，或argb函数。
+size
+数值
+选填
+文字大小，取值正数，单位为像素。
+text
+字符串
+选填
+文字展示具体内容
+format
+字符串
+选填
+文本格式，如果需要在文字中显示变量数字，需要指定格式, 用%d 指定数字位置
+paras
+字符串
+选填
+如果指定了format, 需要在paras里指定%d对应的变量表达式, 可以有多个变量表达式用"," 隔开
+textExp
+字符串
+选填
+文字表达式，可以直接调用变量等如想要输出“现在时间是9点”，可以写成textExp="‘现在时间是’+#hour12+‘点’" 文字显示优先级textExp>paras>text
+textalign
+字符串
+选填
+left, center, right，文本内容在指定w内的对齐方式，仅在单行文本且文本长度小于w时有效；left标识内容在容器宽w以内左对齐，center为居中，right为右对齐
+multiLine
+字符串
+选填
+ture/false 是否支持多行显示，默认false
+spacingMult
+数值
+选填
+行距倍数默认1
+spacingAdd
+数值
+选填
+行距增加量默认0
+typeface
+字符串
+选填
+字体文件路径，会加载该路径字体文件并设置为文本字体
+shadow
+字符串
+选填
+文本投影，需设置4个数字，以|分割，阴影半径| X轴方向的偏移量| Y轴方向的偏移量|阴影颜色
+bold
+字符串
+选填
+true/false，设置字体为粗体，默认为false
+示例组件包（20240108更新9.4）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/c3559af33e5a5e6a66e27a367733558e.zip] 点击下载
+按钮 (Button)
+功能概述
+可以响应点击事件的控件
+使用机型范围
+不限
+XML规范
+标签为<Button>
+<Input present="music" type="String" name="MyMusic"
+value="https://storage.googleapis.com/automotive-media/The_Coldest_Shoulder.mp3"/>
+<!-- 按钮 -->
+<Button text="播放音乐" x="10" y="100">
+<Triggers>
+<Trigger action="click">
+<!-- 声音 -->
+<SoundCommand sound="@MyMusic" volume="1" loop="true" keepCur="true"/>
+</Trigger>
+</Triggers>
+</Button>
+参数说明
+参数
+类型
+选项
+注释
+visibility
+数值
+选填
+默认值是1，也就是显示；0则是隐藏；支持表达式
+x
+数值
+选填
+x坐标值
+y
+数值
+选填
+y坐标值
+w
+数值
+必填
+宽
+h
+数值
+必填
+高
+示例组件包（20240108更新9.5）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/aed987d1cf6ea988dbe4924b49148b1d.zip] 点击下载
+表盘时钟（AnalogClock）
+功能概述
+自定义表盘图片、时针、分针、秒针图片，动态显示当前实时时间。
+使用机型范围
+Android 12及以上的机型
+XML规范
+表盘时钟标签为<AnalogClock>
+<AnalogClock
+x="150"
+y="240"
+dial="bg1_2.png"
+hand_hour="hour.png"
+hand_minute="minute.png"
+hand_second="second.png"/>
+参数说明
+参数
+类型
+选项
+注释
+visibility
+数值
+选填
+默认值是1，也就是显示；0则是隐藏；支持表达式
+x
+数值
+选填
+x坐标值
+y
+数值
+选填
+y坐标值
+w
+数值
+必填
+宽
+h
+数值
+必填
+高
+dial
+图片
+必须
+模拟时钟的表背景 （默认有表盘背景图，未填写该参数则为默认图）
+hand_hour
+图片
+必须
+模拟时钟的表时针（默认有表盘背景图，未填写该参数则为默认图）
+hand_minute
+图片
+必须
+模拟时钟的表分针 （默认有表盘背景图，未填写该参数则为默认图）
+hand_second
+图片
+选填
+模拟时钟的表秒针 （默认有表盘背景图，未填写该参数则为默认图）
+示例组件包（20240108更新9.6）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/d3a0bf5bb6efa0a26859aa8c364d3273.zip] 点击下载
+数字时钟（TextClock）
+功能概述
+按需设置时间格式，数字时钟控件
+使用机型范围
+Android 12及以上的机型
+XML规范
+数字时钟标签为<TextClock>
+<TextClock
+x="150" y="240"
+format12hour="yyyy年MM月dd日 HH时mm分ss秒"
+format24hour="yyyy年MM月dd日 HH时mm分ss秒" />
+参数说明
+参数
+类型
+选项
+注释
+visibility
+数值
+选填
+默认值是1，也就是显示；0则是隐藏；支持表达式
+x
+数值
+选填
+x坐标值
+y
+数值
+选填
+y坐标值
+w
+数值
+必填
+宽
+h
+数值
+必填
+高
+format12Hour
+时间格式
+选填
+设置12时制的格式
+format24Hour
+时间格式
+选填
+设置24时制的格式
+color
+字符串
+选填
+支持6位或8位16进制颜色表示，如：#FFFFFF . #FFFFFFFF，8位中前两位表示透明度，后六位依次表示红. 绿. 蓝；支持函数argb(255,255,255,255) (argb(透明度，红，绿，蓝)，每个数值在[0-255]范围内）；支持字符串变量，如：@abc，字符串变量需为无#的6或8位16进制表示：“ffffff”. “ffffffff"，或argb函数。
+size
+数值
+选填
+文字大小，取值正数，默认40，单位为像素。
+注意事项及示例
+[IMAGE https://openfs.oppomobile.com/open/oop/202305/31/283f04e5a2e27c7c7f5a702dd1113766.png]
+manifest.xml文件示例格式
+注： format12Hour和format24Hour两个属性都需要设置，这样不管用户手机设置的是十二小时制还是二十四小时制的时间显示，都能设置数字时钟的时间格式
+示例一
+<TextClock y="240" x="150"
+format12hour="yyyy年MM月dd日 HH时mm分ss秒"
+format24hour="yyyy年MM月dd日 HH时mm分ss秒"/>
+显示为 2022年11月28日 17时24分27秒
+示例二
+format12hour="yy/MM/dd HH:mm"
+format24hour="yy/MM/dd HH:mm"
+显示为04/12/16 17:24
+示例三
+format12hour="yyyy-MM-dd HH:mm:ss"
+format24hour="yyyy-MM-dd HH:mm:ss"
+显示为2004-12-16 17:24:27
+示例组件包（20240108更新9.7）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/c69f9a7b341e1ed3bb30b30e7ceb7274.zip] 点击下载
+数字图片（ImageNumber）
+功能概述
+数字映射加载：如果src=“number.png” 则会使用 number_0.png number_1.png … 图片文件来绘制数字。即映射"_"字符后的数字字符
+XML规范
+数字图片标签为<ImageNumber>
+<ImageNumber x="82" y="570" number="123" src="num/t.png" />
+参数说明
+参数
+类型
+选项
+注释
+visibility
+数值
+选填
+默认值是1，也就是显示；0则是隐藏；支持表达式
+x
+数值
+选填
+x坐标值
+y
+数值
+选填
+y坐标值
+w
+数值
+选填
+宽
+h
+数值
+选填
+高
+number
+数值
+必填
+要显示的数字表达式
+src
+字符串
+必填
+图片源的文件名
+示例组件包（20240108更新9.8）
+正计时/倒计时（Chronometer）
+功能概述
+能够计算目前时间到另外一个日期时间所剩余的时间，提供了多个不同粒度的时间显示
+以及不同的目标日期的设定方法。
+XML规范
+<Chronometer time="2022年12月15日" format="yyyy年MM月dd日" x="20" y="70" />
+倒计时标签为**<**Chronometer **>**其中仅仅包含了时间的设定以及格式设定。
+参数说明
+参数
+类型
+选项
+注释
+time
+字符串
+必填
+目标日期，根据不同的日期或者时间的格式，结合类型判断目标时间
+应用示例
+示例一：距离开学的倒计时
+<Text text="距离开学还有" x="20" y="35" />
+<Text text="2022年12月15日" format="yyyy年MM月dd日" x="20" y="50" />
+<Chronometer time="2022年12月15日" format="yyyy年MM月dd日" x="20" y="70" />
+待办事项（Checkbox）
+功能概述
+给用户提供一个简约的、直观的待办清单，每一个待办项的右边有一个Checkbox可以勾选来记录用户是否完成此项，可以动态添加待办事项。
+XML规范
+<CheckBox text="早起跑步半小时" x="20" y="70" />
+参数说明
+参数
+类型
+选项
+注释
+text
+字符串
+必填
+待办项目的名称
+应用示例
+示例一：一天的生活
+<Var name="check1" expression="1" type="number"/>
+<Group x="0" y="0">
+<CheckBox text="三国演义" x="0" y="120" checkedState = "#check1">
+<Triggers>
+<Trigger action="check">
+<VariableCommand name="num" expression="(#check1+1)%2" type="number" />
+</Trigger>
+</Triggers>
+</CheckBox>
+</Group>
+示例组件包（20240108更新9.10）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/f89b518484554d37928b25a28a8691bb.zip] 点击下载
+播放音频
+功能组件包含两大类别：
+命令标签：现有音频播放
+功能概述
+1.可以播放短音频文件
+2.关于播放时长和音频采样率：
+通常人耳能听到频率范围大约在20Hz～20kHz之间的声音，为了保证声音不失真，采样频率应在40kHz以上。  常用的音频采样频率有：8kHz、11.025kHz、22.05kHz、16kHz、37.8kHz、44.1kHz、48kHz、96kHz、192kHz等。
+16kHz为语音通话常用采样率，44.1kHz为音乐标准采样率。
+采样频率
+支持播放时长
+44.1kHz
+约5.6秒 （推荐）
+16kHz
+约16秒
+8kHz
+大于20秒 （不推荐）
+XML规范
+<SoundCommand sound="sound.mp3" volume="0.1" loop="flase" keepCur="false" />
+参数说明
+参数
+类型
+选项
+注释
+sound
+字符串
+必填
+音乐文件的地址
+volume
+浮点数
+选填
+音量，范围是0到1
+loop
+布尔值
+选填
+是否循环，默认为fasle
+stop
+数值
+选填
+1为停止播放
+keepCur
+布尔值
+选填
+点击其他音频卡片播放时，是否保持当前卡片音频播放，默认为false
+应用示例
+播放本地音频文件，同时播放动效
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080">
+<Image isBackground="true" color="#334455"/>
+<Var name="status" type="number" expression="1" persist="true"/>
+<Text x="40" y="#view_height-100" size="40" color="#FFFFFF" text="今天也要加油呀"/>
+<Image x="40" y="#view_height/2" alignV="center" w="200" h="200" src="2SO.png"/>
+<!-- 播放动效 -->
+<SourceImage x="#view_width-100" y="20" sourceName="s" format=".png" from="0" to="1" space="100" visibility="ifelse(#status,0,1)"/>
+<Button w="#view_width" h="#view_height">
+<Triggers>
+<Trigger action="click">
+<!-- 取消 target='soundIconDelay'的延时事件 -->
+<CancelDelayCommand target="soundIconDelay" condition="1" />
+<!-- 播放声音 -->
+<SoundCommand sound="1XW.m4a" volume="0.1" loop="flase" keepCur="false" />
+<!-- 把变量'status' 设为0 -->
+<VariableCommand tag="soundIconDelay" name="status" type="number" expression="0"/>
+<!-- 延时4.2s后把'status'设为1 -->
+<VariableCommand tag="soundIconDelay" name="status" type="number" expression="1" delay="4200"/>
+</Trigger>
+</Triggers>
+</Button>
+</Widget>
+示例组件包（20240816更新示例二组件包）
+[LINK https://openfs.oppomobile.com/open/oop/202408/19/6d642558c59f3d3b8e37b699f53a0807.zip] 音频播放.zip
+数据查询 ContentProviderBinder
+使用ContentProviderBinder标签信息
+代码
+值
+解释
+name
+字符串
+名称
+uri
+字符串
+查询uri
+columns
+字符串
+查询列名
+where
+字符串
+条件语句
+whereExp
+字符串
+条件语句表达式
+天气数据
+因天气版本迭代关系，11.1以下的os版本查询到的天气类型跟目前的天气类型代表的天气气象可能有出入。
+支持查询最近七天的数据，查询时传入参数weather_index=-1查询昨天天气数据，weather_index=0查询当天天气数据，值1, 2, 3, 4, 5分别对应未来5天的数据
+特别说明：因历史版本兼容原因，如果涉及查询明天的天气，请把根标签Widget中参数version写为10000，version=“10000”
+接口字段
+天气信息
+城市数据表（关键字段）
+uri="content://com.oplusos.weather.service.provider.data/attent_city"
+天气数据表（关键字段）
+uri="content://com.oplusos.weather.service.provider.data/oplus_weather_info"
+whereExp="'city_id='+#cityid+' and weather_index=0'"                  countName="hasWeather" uri="content://com.oplusos.weather.service.provider.data/oplus_weather_info"
+注：cityid为上述表一查询的城市数据id（表_id对应的值），
+weather_index表示查询的日期，0表示今天，-1表示昨天，1表示明天
+城市信息列字段名(columns)
+类型
+说明
+字段值示例
+_id
+int
+城市ID,城市唯一标识
+1
+city_name
+string
+城市名称
+深圳
+city_name_en
+string
+城市名称(英文)
+city_name_tw
+string
+城市名称(繁体)
+天气信息列字段名****(columns)
+类型
+说明
+字段值示例
+weather_id
+int
+天气int类型
+1
+current_weather
+string
+天气现象
+多云
+current_temp
+int
+温度
+26℃
+current_wind_direct
+string
+风向
+东南风
+current_wind_power
+string
+风力大小
+2 级
+day_temp
+int
+白天温度
+18℃
+night_temp
+int
+夜晚温度
+8℃
+整体示例脚本
+<VariableBinders>
+<!--当前城市-->
+<ContentProviderBinder name="weather1" columns="_id,city_name,city_name_en,city_name_tw" countName="hasWeather"
+uri="content://com.oplusos.weather.service.provider.data/attent_city" >
+<Variable name="cityid" column="_id" type="int"/>
+<Variable name="cityname" column="city_name" type="string"/>
+<Variable name="cityname_en" column="city_name_en" type="string"/>
+<Variable name="cityname_tw" column="city_name_tw" type="string"/>
+</ContentProviderBinder>
+<!--当天天气信息-->
+<ContentProviderBinder name="weather2"  dependency="weather1" countName="hasWeather"
+columns="weather_id,current_weather,current_temp,current_wind_direct,current_wind_power,day_temp,night_temp"
+uri="content://com.oplusos.weather.service.provider.data/oplus_weather_info" whereExp="'city_id='+#cityid+' and weather_index=0'">
+<Variable name="cur_weather_type" column="weather_id" type="int"/><!--当前天气int类型-->
+<Variable name="cur_weather" column="current_weather" type="string"/><!--当前天气string类型-->
+<Variable name="cur_weather_temp" column="current_temp" type="int"/><!--当前温度-->
+<Variable name="cur_weather_direct" column="current_wind_direct" type="string"/><!--当前风向string类型-->
+<Variable name="cur_weather_power" column="current_wind_power" type="string"/><!--当前风力大小string类型-->
+<Variable name="day_temp" column="day_temp" type="int"/><!--白天温度-->
+<Variable name="night_temp" column="night_temp" type="int"/><!--夜晚温度-->
+</ContentProviderBinder>
+</VariableBinders>
+<!--文本方式展示天气信息-->
+<Text x="135" y="1209" color="#000000" size="24" format="%d~%d℃" paras="#night_temp,#day_temp" />
+<Text x="180" y="1245" color="#000000" size="24" format="今天/%s" paras="@cur_weather" align="center" />
+实时天气
+天气信息 uri="content://deepthinker_data_expositor/actual_weather"
+天气信息列字段名****(columns)
+类型
+说明
+字段值示例
+code
+int
+天气编码
+1
+date
+long
+日期
+146354612564
+description
+string
+描述
+阴
+humidity
+double
+湿度
+77%
+temperature
+double
+温度
+18℃
+body_temp
+double
+人体温度
+36.6℃
+visibility
+int
+能见度
+30千米
+air_pressure
+double
+气压
+1004百帕
+uv_index
+int
+紫外线指数
+3
+wind_power
+int
+风力大小
+5级
+wind_degree
+int
+风向
+180
+wind_speed
+int
+风速
+11
+aq_index
+int
+空气质量指数
+37
+获取实时天气中 wind_power列代表风力大小，wind_degree代表风向（如：wind_power=2, wind_degree=135），各风向对应的wind_degree取值如下：
+风向
+取值范围
+北风
+348.75 - 360, 0 - 11.25
+东北偏北
+11.25 - 33.75
+东北风
+33.75 - 56.25
+东北偏东
+56.25 - 78.75
+东风
+78.75 - 101.25
+东南偏东
+101.25 - 123.75
+东南风
+123.75 - 146.25
+东南偏南
+146.25 - 168.75
+南风
+168.75 - 191.25
+西南偏南
+191.25 - 213.75
+西南风
+213.75 - 236.25
+西南偏西
+236.25 - 258.75
+西风
+258.75 - 281.25
+西北偏西
+281.25 - 303.75
+西北风
+303.75 - 326.25
+西北偏北
+326.25 - 348.75
+注：每个风向跨度为22.5度，所有风向跨度总和为360度。正北风范围为 360-11.25到11.25，其它风向依次类推计算。
+天气最高温度，最低温度数据
+可以查询昨天，今天，明天，以及未来一段时间的天气信息
+查询uri=“ [LINK content://deepthinker] content://deepthinker_data_expositor/daily_forecast”
+参数设置说明：
+where=“date=-1”：查询昨天天气数据
+where=“date=0”：查询当天天气数据
+where=“date=1”：查询明天天气数据
+where=“date=2”：查询后天天气数据
+以此类推
+temp_min：最低温度
+temp_max：最高温度
+xml规范示例：
+<!-- date = -1 是昨天， 0是今天， 1是明天，2是后天，以此类推-->
+<ContentProviderBinder name="daily_forecast"
+columns="day_code,night_code,temp_min,temp_max,description"
+uri="content://deepthinker_data_expositor/daily_forecast"
+where="date=-1">
+<Variable name="weather_day_code" column="day_code" type="int"/>
+<Variable name="weather_night_code" column="night_code" type="int"/>
+<Variable name="temp_min" column="temp_min" type="double"/>
+<Variable name="temp_max" column="temp_max" type="double"/>
+<Variable name="description" column="description" type="string"/>
+</ContentProviderBinder>
+步数数据
+可获取步数
+接口字段
+步数信息 uri="content://deepthinker_data_expositor/health?query_func=step"
+1.Variable标签中的name和colume, 步数信息名字和步数列字段名需要固定，不可更改
+xml规范示例：
+<VariableBinders>
+<!--步数-->
+<ContentProviderBinder name="health1" columns="step"
+uri="content://deepthinker_data_expositor/health?query_func=step">
+<Variable name="step" column="step" type="int"/>
+</ContentProviderBinder>
+</VariableBinders>
+步数信息名字和步数信息列字段名需要固定，不可更改
+步数信息名字****(name)
+步数列字段名(columns)
+类型
+说明
+字段值示例
+step
+step
+int
+步数
+1000
+心率数
+可获取心率，当天最高心率，当天最低心率
+心率信息 uri="content://deepthinker_data_expositor/health?query_func=heart_rate"
+1.Variable标签中的name和colume, 心率信息名字和心率列字段名需要固定，不可更改
+xml规范示例：
+<VariableBinders>
+<!--心率-->
+<ContentProviderBinder name="health2" columns="heart_rate_min,heart_rate_max,heart_rate_current"                                    uri="content://deepthinker_data_expositor/health?query_func=heart_rate">                     <Variable name="heart_min" column="heart_rate_min" type="int"/>                     <Variable name="heart_max" column="heart_rate_max" type="int"/>                     <Variable name="heart_current" column="heart_rate_current" type="int"/>
+</ContentProviderBinder>
+</VariableBinders>
+心率列字段名
+心率列字段名(name)
+类型(coumns)
+说明
+字段值示例
+heart_rate_min
+int
+当天心率最低值
+60
+heart_rate_max
+int
+当天心率最高值
+60
+heart_rate_current
+int
+当前心率
+60
+示例组件包（20240108更新9.12）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/1623d80d90e507deadc6d5f9711b1a62.zip] 点击下载
+快捷跳转（IntendCommand）
+**与锁屏快捷跳转一致，《**主题锁屏快捷跳转方式》 [LINK https://open.oppomobile.com/new/developmentDoc/info?id=12193] 点击跳转
+部分含URI链接
+功能概述
+快捷跳转的功能是从小组件跳转至其他的应用，如主题商店、应用商店等
+代码
+值
+解释
+action
+表达式
+android.intent.action.VIEW，显示一个页面。
+package
+表达式
+页面所在应用的包名。
+uri
+表达式
+应用参数
+market
+表达式
+如果页面所在的应用没安装的话，那么market为true将会打开应用商店，market为false不会去打开应用商店。
+condition
+表达式
+条件判断，支持表达式。当condition里的条件判断为真时，执行命令；为假时，不执行。
+class
+表达式
+需要打开的公开页面。例：com.android.settings.Settings。
+额外参数（Extra）
+在下一级使用，用于传递额外的参数（Key-Value模型）
+name
+表达式
+需要传递的Key
+type
+表达式
+需要传递的value类型，仅支持以下参数：
+string、number、double、int、float、boolean、stringArray、intArray、doubleArray、booleanArray
+expression
+表达式
+需要传递的Value
+特殊说明：通过点击卡片进入编辑页面，除了拥有编辑功能标签外，点击进入编辑页面的规范必须是以下固定写法
+<IntentCommand action="oplus.widgetengine.action.edit" package="com.heytap.colorfulengine">
+<Extra name="edit_from" type="string" expression="'edit'"/>
+</IntentCommand>
+xml规范
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080">
+<Image src="@bg" x="0" y="0"/>
+<Button name="btn" text="饿了么猪脚外卖" x="100" y="400" w="200" h="100">
+<Triggers>
+<Trigger action="click">
+<IntentCommand action="android.intent.action.VIEW" package="me.ele" uri="eleme://search?keyword=猪脚"
+market="true"/>
+</Trigger>
+</Triggers>
+</Button>
+<Button name="btn" text="部落冲突" x="100" y="600" w="100" h="100">
+<Triggers>
+<Trigger action="click">
+<IntentCommand action="android.intent.action.MAIN" package="com.supercell.clashofclans.bilibili"
+class="com.supercell.titan.kunlun.GameAppKunlun" market="true"/>
+</Trigger>
+</Triggers>
+</Button>
+<!-- Extra 标签 -->
+<Button text="微信-付款码" x="100" y="800" w="400" h="50">
+<Triggers>
+<Trigger action="click">
+<IntentCommand action="android.intent.action.MAIN" package="com.tencent.mm" class="com.tencent.mm.ui.LauncherUI">
+<!-- Extra 标签 用于传递额外参数-->
+<Extra name="LauncherUI.Shortcut.LaunchType" type="string" expression="'launch_type_offline_wallet'" />
+</IntentCommand>
+</Trigger>
+</Triggers>
+</Button>
+</Widget>
+示例包（20240819更新）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/aed987d1cf6ea988dbe4924b49148b1d.zip] 点击下载
+变量命令（VariableCommand）
+变量命令，用来控制变量（Var）的值。包括name和expression两个特殊属性
+可实现通过改变变量进而改变与变量关联的控件元素的显示内容和可见性等
+代码
+值
+解释
+name
+变量名称
+变量的名称，如果要改变既有变量值，这里名称需要与既有变量名称一致。
+expression
+表达式
+变量对应的表达式或常量
+condition
+表达式
+条件判断，支持表达式。当condition里的条件判断为真时，执行命令；为假时，不执行。
+xml规范示例：
+<Text x="80" y="80" color="#FF000000" textExp="#num" visibility="#num"/>
+<!-- 按钮 -->
+<Var name="num" expression="1" type="number" persist="true"/>
+<Button name="btn" text="GO！敲木鱼" x="100" y="500" w="400" h="300" v="0">
+<Triggers>
+<Trigger action="click">
+<VariableCommand name="num" expression="(#num+1)%2" type="number"/>
+</Trigger>
+</Triggers>
+</Button>
+ColorOS常用快捷跳转参数
+ColorOS常用快捷跳转
+参数
+设置
+action=“android.intent.action.MAIN”；
+package=“com.android.settings”；
+class=“com.android.settings.Settings”
+或
+action=“android.settings.SETTINGS”；
+package=“com.android.settings”(package 为可选）
+设置-WLAN（WIFI）
+action="android.settings.WIFI_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-蓝牙
+action="android.settings.BLUETOOTH_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-移动网络
+action="android.settings.DATA_ROAMING_SETTINGS"
+package=“com.android.phone”(package 为可选）
+设置-电池
+action="android.settings.BATTERY_SAVER_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-应用
+action="android.settings.APPLICATION_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-显示与亮度
+action="android.settings.DISPLAY_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-无线和网络
+action="android.settings.WIRELESS_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-NFC
+action="android.settings.NFC_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-存储、内存
+action=“android.settings.INTERNAL_STORAGE_SETTINGS”
+或
+action="android.settings.MEMORY_CARD_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-权限与隐私
+action="android.settings.PRIVACY_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-系统安全
+action="android.settings.SECURITY_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-关于本机
+action="android.settings.DEVICE_INFO_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-声音和振动
+action="android.settings.SOUND_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-语言
+action="android.settings.LOCALE_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-日期和时间
+action="android.settings.DATE_SETTINGS"
+package=“com.android.settings”(package 为可选）
+设置-开发者选项
+action="android.settings.APPLICATION_DEVELOPMENT_SETTINGS"
+package=“com.android.settings”(package 为可选）
+时钟
+action="android.intent.action.MAIN"
+package="com.coloros.alarmclock"
+class=“com.coloros.alarmclock.AlarmClock”
+计算器
+action="android.intent.action.MAIN"
+package="com.coloros.calculator"
+class=“com.android.calculator2.Calculator”
+日历
+action="android.intent.action.MAIN"
+package="com.coloros.calendar"
+class=“com.android.calendar.AllInOneActivity”
+指南针
+action="android.intent.action.MAIN"
+package="com.coloros.compass2"
+class=“com.coloros.compass.flat.FlatCompass”
+相册
+action="android.intent.action.MAIN"
+package="com.coloros.gallery3d"
+class=“com.coloros.gallery3d.app.MainActivity”
+便签
+action="android.intent.action.MAIN"
+package="com.coloros.note"
+class=“com.nearme.note.view.AllNoteActivity”
+游戏中心
+action="android.intent.action.MAIN"
+package="com.nearme.gamecenter"
+class=“com.nearme.gamecenter.ui.activity.SplashActivity”
+小游戏
+action="android.intent.action.MAIN"
+package="com.nearme.play"
+class=“com.nearme.play.module.others.launcher.LauncherActivity”
+Soloop即录
+action="android.intent.action.MAIN"
+package="com.coloros.videoeditor"
+class=“com.coloros.videoeditor.SplashActivity”
+常用第三方App快捷跳转参数
+常用第三方App快捷跳转
+参数
+高德地图
+action="android.intent.action.MAIN"
+package=“com.autonavi.minimap”
+class=“com.autonavi.map.activity.SplashActivity”
+百度地图
+action="android.intent.action.MAIN"
+package="com.baidu.BaiduMap"
+class=“com.baidu.baidumaps.WelcomeScreen”
+百度
+action="android.intent.action.MAIN"
+package="com.baidu.searchbox"
+class=“com.baidu.searchbox.SplashActivity”
+支付宝
+action="android.intent.action.MAIN"
+package="com.eg.android.AlipayGphone"
+class=“com.eg.android.AlipayGphone.AlipayLogin”
+支付宝扫一扫
+action=“android.intent.action.VIEW”
+package="com.eg.android.AlipayGphone"
+uri=“alipayqr://platformapi/startapp?saId=10000007”
+支付宝付款码
+action="android.intent.action.MAIN"
+package=“com.eg.android.AlipayGphone”
+class=“com.eg.android.AlipayGphone.FastStartActivity”
+京东(新旧版本)
+<IntentCommand action=“android.intent.action.MAIN” package=“com.jingdong.app.mall” class=“com.jingdong.app.mall.main.MainActivity” />
+<IntentCommand action=“android.intent.action.MAIN” package=“com.jingdong.app.mall” class=“com.jingdong.app.mall.MainFrameActivity” />
+美团
+action=“android.intent.action.MAIN”
+package="com.sankuai.meituan"
+class=“com.meituan.android.pt.homepage.activity.MainActivity”
+滴滴出行
+action="android.intent.action.MAIN"
+package="com.sdu.didi.psnger"
+class=“com.didi.sdk.app.launch.splash.SplashActivity”
+微博
+action="android.intent.action.MAIN"
+package="com.sina.weibo"
+class="com.sina.weibo.SplashActivity
+微博-热搜
+action="com.sina.weibo.action.HOT"
+package="com.sina.weibo"
+class=“com.sina.weibo.SplashActivity”
+微博-消息
+action="android.intent.action.VIEW"
+package="com.sina.weibo"
+uri=“sinaweibo://message”
+快手
+action="android.intent.action.MAIN"
+package="com.smile.gifmaker"
+class=“com.yxcorp.gifshow.HomeActivity”
+今日头条
+action="android.intent.action.MAIN"
+package="com.ss.android.article.news"
+class=“com.ss.android.article.news.activity.MainActivity”
+西瓜视频
+action="android.intent.action.MAIN"
+package="com.ss.android.article.video"
+class=“com.ss.android.article.video.activity.SplashActivity”
+抖音
+action="android.intent.action.MAIN"
+package="com.ss.android.ugc.aweme"
+class=“com.ss.android.ugc.aweme.splash.SplashActivity”
+手机淘宝
+action="android.intent.action.MAIN"
+package="com.taobao.taobao"
+class=“com.taobao.tao.welcome.Welcome”
+微信
+action="android.intent.action.MAIN"
+package="com.tencent.mm"
+class=“com.tencent.mm.ui.LauncherUI”
+微信-扫一扫
+action=“android.intent.action.VIEW"
+package=“com.tencent.mm"
+class=“com.tencent.mm.ui.LauncherUI”
+<Extra name=“LauncherUI.From.Scaner.Shortcut”
+type=“boolean” expression=”‘true’”/>
+微信-付款码
+action=“android.intent.action.VIEW"
+package=“com.tencent.mm"
+class=“com.tencent.mm.ui.LauncherUI”
+<Extra name=“LauncherUI.Shortcut.LaunchType” type=“string”
+expression=”‘launch_type_offline_wallet’” />
+微信-二维码名片
+action=“android.intent.action.VIEW"
+package=“com.tencent.mm"
+class=“com.tencent.mm.ui.LauncherUI”
+<Extra name=“LauncherUI.Shortcut.LaunchType” type=“string”
+expression=”‘launch_type_my_qrcode’” />
+QQ
+action="android.intent.action.MAIN"
+package="com.tencent.mobileqq"
+class=“com.tencent.mobileqq.activity.SplashActivity”
+小红书
+action="android.intent.action.MAIN"
+package="com.xingin.xhs"
+class=“com.xingin.xhs.activity.SplashActivity”
+拼多多
+action="android.intent.action.MAIN"
+package="com.xunmeng.pinduoduo"
+class=“com.xunmeng.pinduoduo.ui.activity.MainFrameActivity”
+QQ音乐
+action="android.intent.action.MAIN"
+package="com.tencent.qqmusic"
+class="com.tencent.qqmusic.activity.AppStarterActivity
+网易云音乐
+action="android.intent.action.MAIN"
+class="com.netease.cloudmusic.activity.IconChangeDefaultAlias"
+package=“com.netease.cloudmusic”
+酷狗音乐
+action="android.intent.action.MAIN"
+package="com.kugou.android"
+class=“com.kugou.android.app.splash.SplashActivity”
+更多快捷跳转参见：https://open.oppomobile.com/new/developmentDoc/info?id=12193
+示例组件包（20240108更新9.14）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/aed987d1cf6ea988dbe4924b49148b1d.zip] 点击下载1
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/f89b518484554d37928b25a28a8691bb.zip] 点击下载2
+声音命令（SoundCommand）
+播放音频。
+XML规范
+<SoundCommand sound="kaiguan_yin.mp3" volume="0.4" loop="false" stop="1"/>
+标签为**<Video>**
+代码
+类型
+解释
+sound
+字符串
+音频名称的相对路径，音频文件名video.mp4，可在前加文件夹，如mic/music.mp4。
+volume
+数值
+音量，范围是0到1
+loop
+字符串
+true和false，是否循环播放，默认是false。
+stop
+数值
+0是不停止，1是停止。
+xml规范示例：
+<Button x="(#screen_width-420)/2" y="(#screen_width-420)/2" w="210" h="210">
+<Triggers>
+<Trigger action="click">
+<!-- stop声音 -->
+<SoundCommand sound="kaiguan_yin.mp3" volume="0.4" loop="false" stop="1"/>
+</Trigger>
+</Triggers>
+</Button>
+例组件包（20240108更新9.17）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/aed987d1cf6ea988dbe4924b49148b1d.zip] 点击下载
+震动命令（VibratorCommand）
+让手机震动。
+XML规范
+<VibratorCommand spacetime="50" duration="50" loop="false"/>
+标签为**<Video>**
+代码
+类型
+解释
+spacetime
+字符串
+两次震动间隔时间。
+duration
+数值
+震动的持续时间，要求非零。
+loop
+字符串
+true和false，是否循环，默认是false。
+xml规范示例：
+<Button x="(#screen_width-420)/2" y="(#screen_width-420)/2" w="210" h="210">
+<Triggers>
+<Trigger action="click">
+<!-- 震动 -->
+<VibratorCommand spacetime="50" duration="50" loop="false"/>
+</Trigger>
+</Triggers>
+</Button>
+例组件包（20240108更新9.18）
+[LINK https://openfs.oppomobile.com/open/oop/202401/08/d9c480ee2c187c753fc6e82e8d4f75e8.zip] 点击下载
+简单图片动效（SourceImage）
+功能概述
+1.使用多张图片实现简单动效
+2.播放到最后一张图片后从第一张图继续播放
+参数说明
+参数
+类型
+选项
+注释
+sourceName
+字符串
+必填
+图片资源相对路径，例：图片名称"img0.jpg"，目录为"pic"，则sourceImage=“pic/img”
+format
+字符串
+必填
+图片资源格式（后缀），例：".jpg"
+from
+整数
+必填
+第一张图片的数字
+to
+整数
+必填
+最后一张图的数字
+space
+整数
+非必填
+切换下一帧图片的时间间隔，默认100，单位：毫秒
+图片资源命名规范
+1.图片名称格式：名称+数字+后缀
+2.不得使用特殊字符
+名称√
+名称×
+img0.jpg
+img.jpg
+img_0.jpg
+mg/0.jpg
+123.jpg
+img.jpg
+123img2.jpg
+123img.jpg
+XML规范
+<SourceImage x="20" y="20" sourceName="img" format=".png" from="0" to="10" space="100" />
+示例一：音频播放
+<?xml version="1.0" encoding="UTF-8"?>
+<Widget screenWidth="1080">
+<Image isBackground="true" color="#334455"/>
+<Var name="status" type="number" expression="1" persist="true"/>
+<Text x="40" y="#view_height-100" size="40" color="#FFFFFF" text="今天也要加油呀"/>
+<Image x="40" y="#view_height/2" alignV="center" w="200" h="200" src="2SO.png"/>
+<!-- 播放动效 -->
+<SourceImage x="#view_width-100" y="20" sourceName="s" format=".png" from="0" to="1" space="100" visibility="ifelse(#status,0,1)"/>
+<Button w="#view_width" h="#view_height">
+<Triggers>
+<Trigger action="click">
+<!-- 取消 target='soundIconDelay'的延时事件 -->
+<CancelDelayCommand target="soundIconDelay" condition="1" />
+<!-- 播放声音 -->
+<SoundCommand sound="1XW.m4a" volume="0.1" loop="flase" keepCur="false" />
+<!-- 把变量'status' 设为0 -->
+<VariableCommand tag="soundIconDelay" name="status" type="number" expression="0"/>
+<!-- 延时4.2s后把'status'设为1 -->
+<VariableCommand tag="soundIconDelay" name="status" type="number" expression="1" delay="4200"/>
+</Trigger>
+</Triggers>
+</Button>
+</Widget>
+示例组件包
+[LINK https://openfs.oppomobile.com/open/oop/202408/16/6d642558c59f3d3b8e37b699f53a0807.zip] widget_sound（音频播放）.zip
+全屏效果（FullScreenCommand）
+功能概述
+点击跳转支持拉起内置全屏页面，全屏页面内容由脚本渲染，支持帧动画、音频播放、设置x秒后页面自动关闭。用于点击播放全屏限时动效，可用于点击全屏放烟花、鞭炮、雪花飘落等动效玩法。
+包结构
+与manifest.xml同层级，新增fullscreen_manifest.xml
+[IMAGE https://openfs.oppomobile.com/open/oop/202412/17/1db21dbe17f2154488563786f9d59bc6.png]
+FullScreenCommand语法规范
+FullScreenCommand用于拉起全屏界面，只能在manifest.xml中按钮点击时使用，支持通用属性condition，无额外参数
+<Triggers>
+<Trigger action="click">
+<FullScreenCommand condition="1" />
+</Trigger>
+</Triggers>
+</Button>
+fullscreen_manifest语法规范
+全屏界面启动后会自动加载fullscreen_manifest.xml，其语法结构与manifest.xml基本一致，主要差异点如下
+1.根标签
+标签名为FullScreen，属性screenWidth与manifest含义一致
+2.ExternalCommands
+场景触发命令，用于接收全屏界面resume/pause状态，仅用于全屏界面。书写位置必须为根标签FullScreen的一级子级，其内部专有的Trigger触发器说明如下
+action
+说明
+resume
+全屏界面打开时触发
+pause
+全屏界面退到后台时触发，例如全屏界面展示过程中按home键
+语法示例
+<ExternalCommands>
+<Trigger action="resume">
+<!-- 全屏界面打开时触发，可播放声音、动画，发送延迟关闭界面的命令 -->
+</Trigger>
+<Trigger action="pause">
+<!-- 全屏界面退到后台时触发，必须关闭声音、立即关闭界面 -->
+</Trigger>
+</ExternalCommands>
+...
+</FullScreen>
+3.SoundCommand
+SoundCommand新增播放状态监听，其内部专有Trigger触发器说明如下
+action
+说明
+start
+音频开始播放时触发
+pause
+音频播放完成时触发
+<SoundCommand sound="yh.mp3" volume="0.4" loop="false" >
+<Trigger action="start">
+<!-- 音频文件开始播放时触发，可配合播放帧动画 -->
+<Command target="sourceImage.status" value="play" />
+</Trigger>
+<Trigger action="stop">
+<!-- 音频文件播放完成时触发，需停止帧动画 -->
+<Command target="sourceImage.status" value="stop" />
+</Trigger>
+</SoundCommand>
+4.ExternCommand
+内部指令，目前主要用于关闭全屏界面的指令发送，且仅用于全屏界面，支持属性如下
+action
+说明
+command
+音频开始播放时触发指令名称，当前只支持其值设为closeScreen
+condition
+是否发送延迟指令的判断条件
+delayCondition
+延迟时间达到后（即delay毫秒以后），是否执行指令的判断条件
+delay
+数字，延迟时间，单位为毫秒，例如值为3000则表示该指令延迟3秒后执行
+5.组件与数据
+全屏界面视图组件目前只支持Text、Image、SourceImage，数据组件支持Var、VarArray，全局变量、表达式计算支持与manifest一致，不支持ContentProviderBinder
+完整语法示例
+manifest.xml
+<Widget screenWidth="1080" screenHeight="1920" displayDesktop="true" frameRate="30" version="1">
+<Image src="bg.png" isBackground="true"/>
+<Button x="0" y="0" w="#view_width" h="#view_height">
+<Triggers>
+<Trigger action="click">
+<FullScreenCommand condition="1" />
+</Trigger>
+</Triggers>
+</Button>
+</Widget>
+fullscreen_manifest.xml
+<FullScreen screenWidth="1080">
+<ExternalCommands>
+<Trigger action="resume">
+<!-- 播放声音 -->
+<SoundCommand sound="bp.wav" volume="0.4" loop="false" >
+<Trigger action="start">
+<!-- 播放帧动画 -->
+<Command target="sourceImage.status" value="play" />
+</Trigger>
+<Trigger action="stop">
+<!-- 停止帧动画 -->
+<Command target="sourceImage.status" value="stop" />
+</Trigger>
+</SoundCommand>
+<!-- 震动 -->
+<VibratorCommand spacetime="50" duration="1000" loop="true"/>
+<!-- 关闭窗口 -->
+<ExternCommand command="closeScreen" condition="1" delayCondition="1" delay="3000"/>
+</Trigger>
+<Trigger action="pause">
+<!-- 停止声音 -->
+<SoundCommand sound="bp.wav" volume="0.4" loop="false" stop="1"/>
+<!-- 停止震动 -->
+<VibratorCommand spacetime="50" duration="1000" loop="true" stop="1"/>
+<!-- 马上关闭窗口 -->
+<ExternCommand command="closeScreen"/>
+</Trigger>
+</ExternalCommands>
+<!-- 透明度20%黑色 -->
+<Image color="#000000" alpha="51" isBackground="true"/>
+<!-- 帧动画初始时status置为stop，等待音频加载完成即SoundCommand的start Trigger触发，实现音画同步（音频时长、窗口关闭delay时长、帧动画时长三者需要一致） -->
+<!-- SourceImage的两帧时间间隔space默认50ms，指定space的值、结合帧数from/to，即可得到SourceImage帧动画播放时长 -->
+<SourceImage name="sourceImage" status="stop"  x="0" y="0" w="#screen_width" h="#screen_height" sourceName="images/bp_" format=".png" from="0" to="59" loop="false"/>
+</FullScreen>
+示例效果（20241217更新9.21）
+[LINK https://openfs.oppomobile.com/open/oop/202412/17/c8501d9e0f85384f32e8ee4ee6994b5a.zip] Record_音频演示效果.zip
+主题卡：组件化和组合卡（WidgetView）
+功能概述
+将部分功能封装成一个脚本，WidgetView通过解析外部脚本文件，渲染成一个组件，展示到当前的脚本中。外部脚本是一个新的脚本，支持现有的所有语法和标签。外部脚本与当前脚本是完全独立的，两者可以有相同命名的变量或者相同名称的标签。
+[IMAGE https://openfs.oppomobile.com/open/oop/202503/26/fe512031f1fc1ee110efe33c52b988da.png]
+如上图所示，示例中将时钟功能封装成clock.xml脚本，锁屏脚本manifest.xml中使用WidgetView加载clock.xml脚本，将脚本封装的时钟展示到manifest.xml脚本中。
+支持范围
+仅支持ColorOS 14.1及以上的主题卡，不支持插件卡
+标签设计
+参数
+类型
+描述
+scriptPath
+字符串
+需要加载的脚本路径，必填
+resPath
+字符串
+脚本中所用资源文件的目录路径，默认为scriptPath脚本文件的同级目录。非必填
+cornerRadius
+数字
+设置组件圆角半径，默认圆角半径为45，cp可以根据自己的需求更改组件圆角
+name
+字符串
+控件名称
+w或width
+数字
+组件宽度，必填
+h或height
+数字
+组件高度，必填
+x
+数字
+组件横向坐标，默认为0
+y
+数字
+组件纵向坐标，默认为0
+示例一：WidgetView的简单使用
+[LINK https://openfs.oppomobile.com/open/oop/202503/26/049a4c1b2286946c6d355b635fc22707.zip] WidgetView组件化主题锁屏资源包demo.zip
+将一个时钟功能封装为clock.xml，manifest.xml中通过WidgetView加载clock.xml脚本并展示。
+clock.xml脚本：
+<?xml version="1.0" encoding="utf-8"?>
+<Widget screenWidth="1080">
+<Time x="#view_width/2" y="100" src="time.png" formatExp="HH:mm" space="2" align="center" />
+<DateTime x="#view_width/2" y="320" color="#fefefe" size="50" align="center" format="MM月d日 EEE" />
+<DateTime x="#view_width/2" y="390" color="#ffffff" size="36" align="center" format="农历 NNNN" />
+</Widget>
+manifest.xml脚本：
+<?xml version="1.0" encoding="utf-8"?>
+<Widget screenWidth="1080" version="1">
+<!--背景-->
+<Wallpaper src="bg.webp"  w="#screen_width" h="#screen_height"/>
+<!--加载外部脚本-->
+<WidgetView scriptPath="clock/clock.xml" w="#screen_width" h="600" x="#screen_width/2" y="200" align="center"/>
+<!--。。。省略其它脚本。。。-->
+</Widget>
+示例二：主题组合卡
+3D翻转结合组件化WidgetView实现主题组合卡效果，支持横向或者纵向翻转切换卡片
+[LINK https://openfs.oppomobile.com/open/oop/202503/26/92356b2ae2ac7054b6d4ecd313c635c2.zip] 示例视频.zip
+示例脚本：
+<?xml version="1.0" encoding="utf-8"?>
+<Widget displayDesktop="true" frameRate="30" id="201711038143" screenWidth="1080" version="1">
+<!--背景需要透明，设置一个不存在的背景图，规避上架校验-->
+<Image isBackground="true" src="xxx.png" x="#view_width/2" y="#view_height/2" align="center" alignV="center" />
+<!--    更改角度按钮-->
+<Var name="angle" expression="90"/>
+<Var name="can3D" expression="1"/>
+<Var name="resistance" expression="3"/>
+<Var name="vertical" expression="1"/>
+<Var name="showSettings" expression="0"/>
+<StereoView name="stereo" resistance="#resistance" sAngle="#angle" can3D="#can3D" w="#view_width" h="#view_height" isVertical="#vertical">
+<StereoGroup>
+<WidgetView scriptPath="theme-widget/4x4/widget1/manifest.xml" w="#view_width" h="#view_height"/>
+</StereoGroup>
+<StereoGroup>
+<WidgetView scriptPath="theme-widget/4x4/widget2/manifest.xml" w="#view_width" h="#view_height"/>
+</StereoGroup>
+<StereoGroup>
+<WidgetView scriptPath="theme-widget/4x2/widget1/manifest.xml" x="50" y="50" w="#view_width-100" h="#view_height/2-100"/>
+<WidgetView scriptPath="theme-widget/4x2/widget2/manifest.xml" x="50" y="#view_height/2+50" w="#view_width-100" h="#view_height/2-100"/>
+</StereoGroup>
+<StereoGroup>
+<WidgetView scriptPath="theme-widget/2x2/widget1/manifest.xml" align="center" alignV="center" x="#view_width/4" y="#view_height/4" w="#view_width/2-100" h="#view_height/2-100"/>
+<WidgetView scriptPath="theme-widget/2x2/widget2/manifest.xml" align="center" alignV="center" x="#view_width/4*3" y="#view_height/4" w="#view_width/2-100" h="#view_height/2-100"/>
+<WidgetView scriptPath="theme-widget/2x2/widget3/manifest.xml" align="center" alignV="center" x="#view_width/4" y="#view_height/4*3" w="#view_width/2-100" h="#view_height/2-100"/>
+<WidgetView scriptPath="theme-widget/2x2/widget4/manifest.xml" align="center" alignV="center" x="#view_width/4*3" y="#view_height/4*3" w="#view_width/2-100" h="#view_height/2-100"/>
+</StereoGroup>
+<StereoGroup>
+<WidgetView scriptPath="theme-widget/4x4/widget3/manifest.xml" w="#view_width" h="#view_height"/>
+</StereoGroup>
+<StereoGroup>
+<WidgetView scriptPath="theme-widget/4x4/widget4/manifest.xml" w="#view_width" h="#view_height"/>
+</StereoGroup>
+</StereoView>
+</Widget>
+示例资源包：
+[LINK https://openfs.oppomobile.com/open/oop/202503/26/b6e0a2bf71f71c9fd109cb980ca5ecc5.zip] 组合卡片测试小组件资源包.zip
+主题卡：物理碰撞（CollisionWorld）
+功能概述
+基于物理引擎创造一个刚体世界，设置刚体世界的大小、重力等参数，并给需要运动的素材赋予刚体属性（重力、密度、初始力、初始速度等），模拟真实世界的运动和碰撞效果。
+<!-- 刚体世界-->
+<CollisionWorld vecX="" vecY="" x="" y=""  width="" height="" worldImgSrc="" worldImgType="" defBourderLine="" minShake="" shakeCoef="" accCoef="" >
+<!-- 内部刚体-->
+<CollBody id="" type="" shape="" imgsrc="" x="0" y="" width="" height= ""  friction="" restitution="" density="" isActive="" statevar=""/>
+<CollBody id="" type="" shape="" imgsrc="" x="" y="" width="" height= ""  friction="" restitution="" density="" isActive="" />
+</CollisionWorld>
+支持范围
+仅支持ColorOS 14.1及以上的主题卡，不支持插件卡
+标签设计
+【CollisionWorld】
+物理世界，主要用于设置物理世界的属性。
+参数
+类型
+注释
+vecX
+数值
+物理世界x方向的重力数值，支持表达式，默认值为0。该值大于0物体向右移动，小于0物体向左移动，为0时无x轴位移效果。
+vecY
+数值
+物理世界y方向的重力数值，支持表达式，默认值为0。该值大于0物体向下移动，小于0物体向上移动，为0时无y轴位移效果。
+x
+数值
+物理世界左上角的x坐标，默认值为0。
+y
+数值
+物理世界左上角的y坐标，默认值为0。
+width
+数值
+物理世界的宽度。
+height
+数值
+物理世界的高度。
+worldImgSrc
+字符串
+物理世界的背景图。
+worldImgType
+字符串
+物理世界背景图的适配方式，默认填满view的为fit_xy，居中截取为center_crop。
+defBourderLine
+数值
+物理世界四周是否添加不可见边界刚体线，默认为0不添加，非零则添加，不设置时刚体可能会运动出刚体世界
+accCoef
+float 数值
+手机重力感应力系数，默认为0不受重力感应。刚体受力为重力感应力与accCoef的乘积，
+建议取值范围【-10000000——10000000】，负值表示受力方向相反。
+minShake
+int 数值
+触发摇一摇感应力的最小值，值越大越难触发摇一摇，默认无限大即不触发摇一摇，建议取值【18-50】。
+注意,vecX、vecY的重力方向是人为设定的，accCoef取正值时，刚体受到的重力方向与地球真实的重力方向一致。在同一个刚体世界中，建议vecX、vecY不要与accCoef同时使用。
+[CollBody]
+世界中的刚体，用来实现碰撞、振动、反弹、滑动等特效。刚体数量不能超过5.
+参数
+类型
+注释
+id
+字符串
+区分不同刚体的身份id，该值的唯一要求是不能重复，即不同的CollBody不能用同一个id值。
+type
+数值
+刚体类型：1为静态刚体，2为动态刚体
+说明
+动态刚体：受力会运动，可以设置运动速度。
+静态刚体：静止不动，质量无穷大的刚体。
+shape
+数值
+刚体的形状，1是圆形，2为方形。
+为圆形的时候，需要同步设置radius。
+为方形时需要设置width和height。
+imgsrc
+字符串
+刚体的背景图。
+x
+数值
+刚体的初始坐标x。
+此初始坐标x，以刚体世界左上角为原点（0,0）计算，而不是以手机屏幕左上角为原点计算。
+y
+数值
+刚体的初始坐标y。
+说明
+计算方式同x。
+width
+数值
+刚体的宽度，方形刚体生效。
+height
+数值
+刚体的高度，方形刚体生效。
+radius
+数值
+刚体的半径，圆形刚体生效。
+friction
+float 数值
+刚体的摩擦力系数，默认0.5。建议取值【0-1】
+restitution
+float 数值
+刚体的恢复系数（碰撞后反弹系数），默认0.5。建议取值【0-1】
+density
+float 数值
+需要大于0，默认为0.5，（参考真实世界物理密度，泡沐塑料0.01~0.03，地球已知最大密度的物质22.59）
+forceX
+float 数值
+刚体创建时x方向的初始受力值，默认0，建议取值范围【-10000000——10000000】，正负值表示方向相反。
+forceY
+float 数值
+刚体创建时y方向的初始受力值，默认0，建议取值范围【-10000000——10000000】，正负值表示方向相反。
+vx
+float 数值
+刚体创建时x方向的初始速度，默认0，建议取值范围【-10000000——10000000】，正负值表示方向相反。
+vy
+float 数值
+刚体创建时y方向的初始速度，默认0，建议取值范围【-10000000——10000000】，正负值表示方向相反。
+isActive
+int 数值
+刚体属性，0为非刚体，其他值及默认值1为刚体。
+说明
+刚体不能被穿过，碰撞时反弹。非刚体可被穿过。
+statevar
+字符串
+刚体碰撞状态监变量，该刚体碰撞时此变量取值为1，碰撞前和碰撞后取值为0。
+给statevar设置任意且唯一的变量名，如statevar="“body_1_state”"，则通过#body_1_state即可获取该刚体的碰撞状态值。
+clickable
+数字
+是否支持点击执行初始受力值和初始速，默认值为0不支持，1为支持。
+模板示例
+<?xml version="1.0" encoding="utf-8"?>
+<Lockscreen version="1" frameRate="30" screenWidth="1080" >
+<!-- 浅色的刚体世界-->
+<CollisionWorld vecX="0" vecY="0" width="1080" height="#screen_height" worldImgSrc="bg.png" defBourderLine="1" minShake="30" shakeCoef="100" accCoef="2" x="10" y="30">
+<CollBody x="0" y="0" shape="1" imgsrc="cat_n1.png" statevar="body_1_state" radius="100" friction="0.5" restitution="0.5" density="100" clickable="1" forceX="100" forceY="" vx="0" vy="5" isActive="1" type="2" id="body_1"/>
+<CollBody x="0" y="200" shape="1" imgsrc="cat_n2.png" radius="100" friction="0.5" restitution="0.6" density="100" clickable="1" forceX="0" forceY="100" vx="0" vy="5" isActive="1" type="2" id="body_2"/>
+<CollBody x="0" y="500" shape="1" imgsrc="cat_3.png" radius="100" friction="0.5" restitution="0.6" density="100" forceX="0" forceY="0" vx="0" vy="0" isActive="1" type="2" id="body_3"/>
+<CollBody x="580" y="0" shape="1" imgsrc="cat_4.png" radius="100" friction="0.5" restitution="0.6" density="100" forceX="0" forceY="0" vx="0" vy="0" isActive="1" type="2" id="body_4"/>
+<CollBody x="0" y="1000" shape="1" imgsrc="cat_5.png" radius="100" friction="0.5" restitution="0.6" density="100" forceX="0" forceY="0" vx="0" vy="0" isActive="1" type="2" id="body_5"/>
+<CollBody x="580" y="500" shape="1" imgsrc="cat_6.png" radius="100" friction="0.5" restitution="0.6" density="100" forceX="0" forceY="0" vx="0" vy="0" isActive="1" type="2" id="body_6"/>
+<CollBody x="0" y="1500" shape="1" imgsrc="cat_7.png" radius="100" friction="0.5" restitution="0.6" density="100" forceX="0" forceY="0" vx="0" vy="0" isActive="1" type="2" id="body_7"/>
+<CollBody x="580" y="1000" shape="2" imgsrc="cat_8.png" width="200" height="200" friction="0.5" restitution="0.6" density="100" forceX="0" forceY="0" vx="0" vy="0" isActive="1" type="2" id="body_8"/>
+<CollBody x="0" y="2000" shape="1" imgsrc="cat_9.png" radius="100" friction="0.5" restitution="0.6" density="100" forceX="0" forceY="0" vx="0" vy="0" isActive="1" type="2" id="body_9"/>
+<CollBody x="580" y="1500" shape="2" imgsrc="cat_10.png" width="200" height="200" friction="0.5" restitution="0.6" density="100" forceX="0" forceY="0" vx="0" vy="0" isActive="1" type="2" id="body_10"/>
+</CollisionWorld>
+<Text x="20" y="1800"  alignV="top"  color="#ff0000" size="40" format="碰撞状态b1:%s" width="1000" autoLineFeed="true" paras="#body_1_state"/>
+<Unlocker name="unlocker" bounceInitSpeed="2000" bounceAcceleration="3000" >
+<StartPoint x="0" y="0" w="1080" h="#screen_height">
+</StartPoint>
+<EndPoint x="0" y="-420" w="1080" h="200">
+<Path x="0" y="0" w="1080" h="#screen_height">
+<Position x="0" y="0"/>
+<Position x="0" y="-250"/>
+</Path>
+</EndPoint>
+</Unlocker>
+</Lockscreen>
+示例视频
+[LINK https://openfs.oppomobile.com/open/oop/202503/26/2c766e039394c8dfdaac20fa1fd4d5fe.zip] 示例视频VID_20221116150115.zip
+主题卡：流体动效（FluidsView）
+功能概述
+模拟流体流动效果，可以设置流体的颜色，数量以及区域等，目前仅支持应用在锁屏上。
+支持范围
+仅支持ColorOS 14.1及以上的主题卡，不支持插件卡
+标签设计
+[FluidsView标签]
+参数
+类型
+描述
+name
+字符串
+当前FluidsView的名称，唯一标识，名称不可重复，必填。
+bgSrc
+字符串表达式
+设置流体世界背景图
+bgColor
+字符串表达式
+设置流体世界背景色，如果设置了背景图，则背景图会遮挡背景色
+color
+字符串表达式
+设置液体的颜色
+gravityRatio
+数字表达式
+设置液体的重力系数，取值范围为0-1
+customGravity
+true或false
+是否支持自定义重力，默认为false。
+如果设置为false，将默认监听重力加速度来控制流体重力；如果设置为true，则需要配合gravityX和gravityY使用，分别自定义横向和纵向的重力
+gravityX
+数字表达式
+自定义横向重力，只有当customGravity为true时生效，当gravityX的值小于0时，横向重力方向向左，当gravityX的值大于0时，横向重力方向向右。当自定义重力时，建议配合gravity类型的SensorBinder使用。
+gravityY
+数字表达式
+自定义纵向重力，只有当customGravity为true时生效，当gravityY的值小于0时，纵向重力方向向下，当gravityY的值大于0时，纵向重力方向向上。当自定义重力时，建议配合gravity类型的SensorBinder使用。
+viscosity
+数字表达式
+设置液体的粘滞系数，取值范围为0-1
+waterAlpha
+数字表达式
+设置液体的透明度，取值范围为0-1。注意，当取值为0时，液体将透明。
+waterAlphaThreshold
+数字表达式
+设置流体混合的透明度阈值，即液体混合后的透明度大于该阈值时才会显示液体，否则透明。该参数的取值范围为0-1。注意，当取值为1时，液体将透明。
+scaleType
+字符串
+流体世界背景图的缩放模式，支持四种模式，默认为center_crop。
+四种模式分别为：
+1、center_crop: 按照图片原始宽高比例进行缩放，使图片充满整个屏幕，并居中对齐，多余部分不显示。
+2、fill: 填充满屏幕，若图片比例与屏幕不匹配会导致图片拉伸。
+3、fill_center: 居中显示，并等比例缩放大小，直到宽或高充满区域的宽或高。
+4、no_scale: 无缩放，图片原始大小，可能导致图片不能填充满屏幕。
+weightScale
+控制流体粒子的权重，取值范围为0-1，默认值为0.05。配合weightRangeShift和weightCutoff参数可以控制流体的阴影。
+weightRangeShift
+控制流体粒子的权重范围，取值范围为0-1，默认值为0.8。配合weightScale和weightCutoff参数可以控制流体的阴影。
+weightCutoff
+控制流体粒子的权重阈值，取值范围为0-1，默认值为0.7。配合weightScale和weightRangeShift参数可以控制流体的阴影。
+mixColor
+true或false
+是否混合不同颜色的流体。默认为true。
+refreshRate
+数字表达式
+流体的刷新率（帧率），取值范围为30-90，默认为60。刷新率越高，主题的功耗也越高，不建议设置刷新率大于70。
+debug
+true或false
+是否以调试模式显示流体，当处于调试模式下，透明的固体会以某种颜色显示出来，方便调试。注意，主题正式包中该属性需要设置为false。
+【子元素CircleShape标签】
+圆形形状子标签，定义圆形区域的流体
+参数
+类型
+描述
+type
+字符串
+设置流体类型，默认为water类型。支持设置四种类型：
+1、water：液体
+2、solid：透明固体
+3、staticBody：静态物体，支持设置图片
+4、dynamicBody：动态物体，支持设置图片
+xPosition
+数字表达式
+圆心的x轴坐标，取值范围为（0-3）。固定将实际屏幕的宽映射为3，故xPosition取值范围为（0-3）
+yPosition
+数字表达式
+圆心的Y轴坐标，与xPosition取值的映射关系保持一致，同时与实际屏幕的宽高比保持一致，所以yPosition最大值为#screen_height / #screen_width * 3。
+radius
+数字表达式
+圆形流体的半径，与xPosition取值的映射关系保持一致，决定圆形流体的范围大小。
+density
+数字表达式
+密度，仅当type为solid、staticBody或dynamicBody时生效
+src
+字符串表达式
+给该形状绑定图片资源，仅当type为staticBody或dynamicBody时生效
+【子元素PolygonShape标签】
+方形形状子标签，定义方形区域的流体
+参数
+类型
+描述
+type
+字符串
+设置流体类型，默认为water类型。支持设置四种类型：
+1、water：液体
+2、solid：透明固体
+3、staticBody：静态物体，支持设置图片
+4、dynamicBody：动态物体，支持设置图片
+xPosition
+数字表达式
+圆心的x轴坐标，取值范围为（0-3）。固定将实际屏幕的宽映射为3，故xPosition取值范围为（0-3）
+yPosition
+数字表达式
+圆心的Y轴坐标，与xPosition取值的映射关系保持一致，同时与实际屏幕的宽高比保持一致，所以yPosition最大值为#screen_height / #screen_width * 3。
+hx
+数字表达式
+方形流体的半宽，与xPosition取值的映射关系保持一致，决定方形流体的范围大小
+hy
+数字表达式
+方形流体的半高，与xPosition取值的映射关系保持一致，决定方形流体的范围大小
+angle
+数字表达式
+方形流体旋转的角度（0-360），围绕中心点进行旋转，顺时针计算角度
+density
+数字表达式
+密度，仅当type为solid、staticBody或dynamicBody时生效
+src
+字符串表达式
+给该形状绑定图片资源，仅当type为staticBody或dynamicBody时生效
+【ParticleCommand命令标签】
+配合CircleShape和PolygonShape实现动态增加或减少流体
+参数
+类型
+描述
+target
+字符串
+目标FluidsView。和需要操作的FluidsView标签的name属性一致，必填。
+type
+字符串
+命令类型，默认为add，支持以下三种类型。
+1、add：添加流体、固体或其它物体，当设置该类型时必须配置至少一个CircleShape或PolygonShape子元素，否则无效。
+2、delete：移除一定数量的流体，使用该类型需要配置deleteNum属性。
+3、reset：重置，将移除所有添加的流体、固体或其它物体。
+color
+字符串
+新增流体的颜色值，当type为add时可以选填该属性。
+condition
+数字
+条件判断，支持表达式。当condition里的条件判断为非0时，该命令执行，为0则不执行。
+deleteNum
+数字
+需要删除的流体数量，默认100，最高为10000，支持表达式。当type为delete时需要填写。
+CircleShape
+子元素
+圆形形状子元素，当type为add时，与PolygonShape选择一个填写。
+PolygonShape
+子元素
+方形形状子元素，当type为add时，与CircleShape选择一个填写。
+模板示例
+[LINK https://openfs.oppomobile.com/open/oop/202503/27/d03c376291dec9ae338f7a0d9c1ab136.zip] 流体特效测试小组件资源包.zip
+参考锁屏上的流体特效的脚本语法
+<?xml version="1.0" encoding="utf-8"?>
+<Widget displayDesktop="true" frameRate="30" id="201711038143" screenWidth="1080" version="1">
+<Image isBackground="true" src="bj.jpg"/>
+<VariableBinders>
+<!-- 监听重力传感器，自定义重力 -->
+<SensorBinder type="gravity">
+<Variable name="gravity_x" index="0" />
+<Variable name="gravity_y" index="1" />
+</SensorBinder>
+</VariableBinders>
+<Var name="water_viscosity" expression="0.1"/>
+<Var name="water_alpha" expression="0.8"/>
+<Var name="threshold" expression="0.7"/>
+<Var name="gravity" expression="1"/>
+<Var name="bg_color" expression="0"/>
+<Var name="bg_res" expression="0"/>
+<Var name="water_color" expression="0"/>
+<Var name="button_visible" expression="0"/>
+<Var name="weight_scale" expression="0.05"/>
+<Var name="weight_range_shift" expression="0.8"/>
+<Var name="weight_cutoff" expression="0.7"/>
+<Var name="refresh_rate" expression="30"/>
+<Var name="debug_mode" expression="0"/>
+<FluidsView name="fluids_view" x="0" y="0" w="#screen_width" h="#screen_height"
+color="ifelse(eq(#water_color, 0), '#00aaff', eq(#water_color, 1), '#cccccc', '#800080')"
+bgColor="ifelse(eq(#bg_color, 0), '#000000', eq(#bg_color, 1), '#FF0000', eq(#bg_color, 2),  '#00FF00', '#0000FF')"
+bgSrc="ifelse(eq(#bg_res, 0), 'bg1.png', eq(#bg_res, 1), 'bg2.png', eq(#bg_res, 2), 'bg3.png', '')"
+waterAlpha="#water_alpha" waterAlphaThreshold="#threshold" gravityRatio="#gravity" viscosity="#water_viscosity"
+weightScale="#weight_scale" weightRangeShift="#weight_range_shift" weightCutoff="#weight_cutoff"
+debug="#debug_mode" refreshRate="refresh_rate" customGravity="true" gravityX="-#gravity_x" gravityY="-#gravity_y">
+<CircleShape radius="1.5" xPosition="0.7" yPosition="1.5"/>
+<PolygonShape type="solid" hx="1.6" hy="0.6" xPosition="1.5" yPosition="6"/>
+</FluidsView>
+</Widget>
+主题卡：公转和自转效果
+功能概述
+通过脚本实现公转动画和自转动画效果
+[LINK https://openfs.oppomobile.com/open/oop/202503/27/d99fbea65a778ad084d88c81db409ce0.zip] 公转自转动画效果示例Record_2024-09-25-18-18-02.zip
+支持范围
+仅支持ColorOS 14.1及以上的主题卡，不支持插件卡
+模板示例和资源包
+自动播放公转和自转动画主题卡示例demo
+[LINK https://openfs.oppomobile.com/open/oop/202503/27/332271ecfc7d5635345104afd5941933.zip] 公转和自转小组件资源包-自动播放.zip
+点击触发公转和自转动画主题卡示例demo
+[LINK https://openfs.oppomobile.com/open/oop/202503/27/178b9a0a69d7e7702b1526c07cc8ac34.zip] 公转和自转小组件资源包-点击触发.zip
+1、自转动画
+1、实现一个0-360范围改变的变量动画，该变量即为旋转的角度angle，然后通过该变量计算旋转角度
+2、实现两张图片的显示，一张为背景图，旋转角度为#angle+180，一张为前景图，旋转角度为#angle。
+3、计算旋转角度angle的弧度值angleRadians，计算该弧度的余弦值cos(#angleRadians)，当该余弦值大于等于0时，显示前景图；当该余弦值小于0时，显示背景图。
+自动播放动画脚本示例
+<?xml version='1.0' encoding='utf-8'?>
+<Widget frameRate="60" screenWidth="1080" version="1">
+<!--背景需要透明，设置一个不存在的背景图，规避上架校验-->
+<Image isBackground="true" src="xxx.png" x="#view_width/2" y="#view_height/2" align="center" alignV="center" />
+<Var name="PI" expression="3.14159"/>
+<Var name="angle" expression="0">
+<VariableAnimation>
+<AniFrame value="0" time="0"/>
+<AniFrame value="360" time="2000"/>
+</VariableAnimation>
+</Var>
+<Var name="angleRadians" expression="#angle*#PI/180"/>
+<Var name="visible" expression="ge(cos(#angleRadians),0)"/>
+<Var name="card_size" expression="min(#view_width,#view_height)*0.9"/>
+<Var name="center" expression="#card_size/2"/>
+<!--背景图-->
+<Image x="#view_width/2-#center" y="#view_height/2-#center" w="#card_size" h="#card_size" src="qq.png"
+pivotX="#center" pivotY="#center" visibility="1-#visible" rotationY="#angle+180"/>
+<!--前景图-->
+<Image x="#view_width/2-#center" y="#view_height/2-#center" w="#card_size" h="#card_size" src="wechat.png"
+pivotX="#center" pivotY="#center" visibility="#visible" rotationY="#angle"/>
+</Widget>
+点击触发动画脚本示例
+<?xml version='1.0' encoding='utf-8'?>
+<Widget frameRate="60" screenWidth="1080" version="1">
+<Image isBackground="true" src="xxx.png"  visibility="0" x="#view_width/2" y="#view_height/2" align="center" alignV="center" />
+<Var name="play" expression="0"/>
+<Var name="lastTime" expression="0"/>
+<Var name="endTime" expression="0"/>
+<!--通过计算时间变化更新angle角度-->
+<Var name="angle" expression="ifelse(#play,(#time_sys-#lastTime)/2000*360,0)">
+<Trigger>
+<!--当前时间大于结束时间时，说明动画播放结束-->
+<VariableCommand name="play" expression="0" type="number" condition="ge(#time_sys,#endTime)"/>
+</Trigger>
+</Var>
+<Var name="PI" expression="3.14159"/>
+<Var name="angleRadians" expression="#angle*#PI/180"/>
+<Var name="visible" expression="ge(cos(#angleRadians),0)"/>
+<Var name="card_size" expression="min(#view_width,#view_height)*0.9"/>
+<Var name="center" expression="#card_size/2"/>
+<!--背景图-->
+<Image x="#view_width/2-#center" y="#view_height/2-#center" w="#card_size" h="#card_size" src="qq.png"
+pivotX="#center" pivotY="#center" visibility="1-#visible" rotationY="#angle+180"/>
+<!--前景图-->
+<Image x="#view_width/2-#center" y="#view_height/2-#center" w="#card_size" h="#card_size" src="wechat.png"
+pivotX="#center" pivotY="#center" visibility="#visible" rotationY="#angle"/>
+<Button w="#view_width" h="#view_height">
+<Trigger action="click">
+<!--点击执行一次动画-->
+<VariableCommand name="lastTime" expression="#time_sys" type="number" condition="1-#play"/>
+<VariableCommand name="endTime" expression="#lastTime+2000" type="number" condition="1-#play"/>
+<VariableCommand name="play" expression="1" type="number" condition="1-#play"/>
+</Trigger>
+</Button>
+</Widget>
+2、公转动画
+1、图片旋转动画的实现同自转动画
+2、实现公转的关键是图片在旋转过程，需要施加一个横向的位移，要求旋转0度或者180度时横向位移为0；旋转到90度时，横向位移为最大；旋转到270度时，横向位移为最小。示例中通过表达式100*sin(#angleRadians)计算旋转过程中的横向位移，最大位移100，最小位移-100
+3、为了使公转效果更真实，需要给图片添加缩放效果scale，实现公转过程中图片近大远小。近大远小需要实现图片在旋转180度的缩放到最小，旋转0度或者360度时缩放到最大。示例中通过表达式1-0.2*sin(#angleRadians/2)计算近大远小的缩放比例，最大缩放比例为1，最小缩放比例为0.8
+自动播放动画脚本示例
+<?xml version='1.0' encoding='utf-8'?>
+<Widget frameRate="60" screenWidth="1080" version="1">
+<Image isBackground="true" src="xxx.png" x="#view_width/2" y="#view_height/2" align="center" alignV="center" />
+<Var name="PI" expression="3.14159"/>
+<Var name="angle" expression="0">
+<VariableAnimation>
+<AniFrame value="0" time="0"/>
+<AniFrame value="360" time="2000"/>
+</VariableAnimation>
+</Var>
+<Var name="angleRadians" expression="#angle*#PI/180"/>
+<Var name="tx" expression="100*sin(#angleRadians)"/>
+<Var name="visible" expression="ge(cos(#angleRadians),0)"/>
+<Var name="scale" expression="1-0.2*sin(#angleRadians/2)"/>
+<Var name="card_size" expression="min(#view_width,#view_height)*0.9"/>
+<Var name="center" expression="#card_size/2"/>
+<Image x="#view_width/2+#tx-#center" y="#view_height/2-#center" w="#card_size" h="#card_size" src="qq.png"
+pivotX="#center" pivotY="#center" visibility="1-#visible" rotationY="#angle+180" scale="#scale"/>
+<Image x="#view_width/2+#tx-#center" y="#view_height/2-#center" w="#card_size" h="#card_size" src="wechat.png"
+pivotX="#center" pivotY="#center" visibility="#visible" rotationY="#angle" scale="#scale"/>
+</Widget>
+点击触发动画脚本示例
+<?xml version='1.0' encoding='utf-8'?>
+<Widget frameRate="60" screenWidth="1080" version="1">
+<Image isBackground="true" src="xxx.png"  visibility="0" x="#view_width/2" y="#view_height/2" align="center" alignV="center" />
+<Var name="play" expression="0"/>
+<Var name="lastTime" expression="0"/>
+<Var name="endTime" expression="0"/>
+<!--通过计算时间变化更新angle角度-->
+<Var name="angle" expression="ifelse(#play,(#time_sys-#lastTime)/2000*360,0)">
+<Trigger>
+<!--当前时间大于结束时间时，说明动画播放结束-->
+<VariableCommand name="play" expression="0" type="number" condition="ge(#time_sys,#endTime)"/>
+</Trigger>
+</Var>
+<Var name="PI" expression="3.14159"/>
+<Var name="angleRadians" expression="#angle*#PI/180"/>
+<Var name="tx" expression="100*sin(#angleRadians)"/>
+<Var name="visible" expression="ge(cos(#angleRadians),0)"/>
+<Var name="scale" expression="1-0.2*sin(#angleRadians/2)"/>
+<Var name="card_size" expression="min(#view_width,#view_height)*0.9"/>
+<Var name="center" expression="#card_size/2"/>
+<Image x="#view_width/2+#tx-#center" y="#view_height/2-#center" w="#card_size" h="#card_size" src="qq.png"
+pivotX="#center" pivotY="#center" visibility="1-#visible" rotationY="#angle+180" scale="#scale"/>
+<Image x="#view_width/2+#tx-#center" y="#view_height/2-#center" w="#card_size" h="#card_size" src="wechat.png"
+pivotX="#center" pivotY="#center" visibility="#visible" rotationY="#angle" scale="#scale"/>
+<Button w="#view_width" h="#view_height">
+<Trigger action="click">
+<!--点击执行一次动画-->
+<VariableCommand name="lastTime" expression="#time_sys" type="number" condition="1-#play"/>
+<VariableCommand name="endTime" expression="#lastTime+2000" type="number" condition="1-#play"/>
+<VariableCommand name="play" expression="1" type="number" condition="1-#play"/>
+</Trigger>
+</Button>
+</Widget>
+主题卡：Lottie动画
+功能概述
+在锁屏或桌面主题卡场景中支持lottie动画播放
+支持范围
+仅支持ColorOS 14.1及以上的主题卡，不支持插件卡
+标签设计
+提供Lottie标签展示Lottie动画
+标签属性
+参数
+类型
+描述
+src
+字符串
+lottie动画文件路径。
+name
+字符串
+标签名称，需要确保名称在整个脚本中唯一，非必填。
+注：如果需要通过Command命令控制webp动图的播放或切换播放资源，name属性必填
+loopCount
+数字
+动画循环播放次数。当值小于等于0时，为循环播放。默认为循环播放
+loopMode
+字符串
+动画循环播放模式。支持restart和reverse两种模式，默认restart模式。
+restart模式：从动画开始位置重新播放
+reverse模式：从动画结束位置反向播放
+play
+数字
+是否允许播放动画。默认为1允许播放，0表示不允许播放动画
+progress
+数字
+当前lottie动画播放进度，取值范围0-1。
+minProgress
+数字
+lottie动画最小播放进度，取值范围0-1
+maxProgress
+数字
+lottie动画最大播放进度，取值范围0-1
+w或width
+数字
+宽度
+h或height
+数字
+高度
+x
+数字
+横向坐标
+y
+数字
+纵向坐标
+内置变量
+1）播放状态获取
+脚本中获取当前Lottie的播放状态。首先需求给Lottie设置组件名称，假设name为xxx，则可以通过变量#xxx.state获取当前状态。状态变量取值说明：
+取值
+描述
+0
+IDLE未播放状态
+1
+PLAY播放状态
+2
+PAUSE暂停状态
+3
+END播放完成状态
+4
+CANCEL播放取消状态
+2）判断是否正在播放
+脚本中获取当前lottie的播放状态。首先需求给Lottie设置组件名称，假设name为xxx，则可以通过变量#xxx.isPlaying判断是否正在播放。当变量#xxx.isPlaying取值为1时，表示正常播放；当#xxx.isPlaying取值为0时，表示没有播放。
+<Lottie name="xxx" src="animation.json" w="500" h="500"/>
+<!-- 显示lottie动画播放状态 -->
+<Text textExp="ifelse(#xxx.isPlaying,'正在播放','没有播放')"/>
+内置操作
+假设有name属性值为xxx的Lottie标签
+<Lottie name="xxx" src="animation.json" w="500" h="500"/>
+1）控制lottie动画播放
+如果需要通过Command控制webp的播放暂停，假设Lottie组件名称为xxx，则Command中target取值为“xxx.play”，当value为1时表示播放lottie动画；当value为0时表示暂停播放。
+<!-- 播放webp -->
+<Command target="xxx.play" value="1"/>
+<!-- 暂停播放webp -->
+<Command target="xxx.play" value="0"/>
+2）切换lottie动画资源
+方法一：src属性值使用变量和表达式
+<!-- 定义lottie动画文件路径变量 -->
+<Var name="lottie_src" expression="animation.json" type="string"/>
+<!-- src属性引用资源路径变量 -->
+<Lottie name="xxx" src="@lottie_src" w="500" h="500"/>
+<!-- 通过变量命令修改lottie_src变量值，实现切换lottie动画文件路径 -->
+<VariableCommand name="lottie_src" expression="animation2.json" type="string"/>
+方法二：通过Command切换播放资源
+如果需要通过Command切换播放资源，假设Lottie组件名称为xxx，则Command中target取值为“xxx.setSrc”，当value为1时表示播放lottie动画；当value为0时表示暂停播放。
+<!-- 通过命令切换webp资源路径 -->
+<Command target="xxx.setSrc" value="animation2.json"/>
+3）更改循环播放次数
+方法一：通过变量控制
+<!-- 定义lottie动画循环播放次数变量 -->
+<Var name="loop_count" expression="0"/>
+<!-- loopCount属性引用变量 -->
+<Lottie name="xxx" src="animation.json" loopCount="#loop_count" w="500" h="500"/>
+<!-- 通过变量命令修改loop_count变量值，实现更改循环播放次数 -->
+<VariableCommand name="loop_count" expression="10"/>
+方法二：通过命令修改
+如果需要通过Command修改lottie动画循环播放次数，假设Lottie组件名称为xxx，则Command中target取值为“xxx.loopCount”，当value小于等于0时表示循环播放；当value大于0时表示播放一定的次数后暂停。
+<!-- 通过命令修改循环播放次数 -->
+<Command target="xxx.loopCount" value="10"/>
+4）切换循环播放模式
+方法一：通过变量控制
+<!-- 定义循环播放模式变量 -->
+<Var name="loop_mode" expression="restart" type="string"/>
+<!-- loopCount属性引用变量 -->
+<Lottie name="xxx" src="animation.json" loopCount="0" loopMode="#loop_mode" w="500" h="500"/>
+<!-- 通过变量命令修改loop_mode变量值，实现更改循环播放模式 -->
+<VariableCommand name="loop_mode" expression="reverse" type="string"/>
+方法二：通过命令修改
+如果需要通过Command修改lottie动画循环播放模式，假设Lottie组件名称为xxx，则Command中target取值为“xxx.loopMode”，value设置为restart或者reverse修改播放模式。
+<!-- 通过命令修改循环播放模式 -->
+<Command target="xxx.loopMode" value="reverse"/>
+5)修改动画播放进度
+1.修改当前进度
+假设Lottie组件名称为xxx，则Command中target取值为“xxx.progress”，通过value属性设置当前进度值。
+<!-- 设置当前播放进度为0.5 -->
+<Command target="xxx.progress" value="0.5"/>
+2.修改最小进度
+假设Lottie组件名称为xxx，则Command中target取值为“xxx.minProgress”，通过value属性设置最小播放进度。
+<!-- 设置最小播放进度为0.5 -->
+<Command target="xxx.minProgress" value="0.5"/>
+3.修改最大进度
+假设Lottie组件名称为xxx，则Command中target取值为“xxx.maxProgress”，通过value属性设置最大播放进度。
+<!-- 设置最大播放进度为0.5 -->
+<Command target="xxx.maxProgress" value="0.5"/>
+4.设置最小和最大进度
+假设Lottie组件名称为xxx，则Command中target取值为“xxx.setMinAndMaxProgress”，通过min属性设置最小播放进度，通过max属性设置最大播放进度。
+<!-- 设置最小播放进度为0.5，最大播放进度为1 -->
+<Command target="xxx.setMinAndMaxProgress" min="0.5" max="1"/>
+模板示例和资源包
+锁屏资源包demo
+[LINK https://openfs.oppomobile.com/open/oop/202503/27/9413d24b0e26780637f33de1465634bc.zip] Lottie动画主题锁屏资源包demo.zip
+主题卡资源包demo
+[LINK https://openfs.oppomobile.com/open/oop/202503/27/af5be114604cf7365b9f678285b34ebc.zip] Lottie动画主题卡资源包demo.zip
+以下示例脚本实现Lottie动画的播放暂停、修改最小最大进度实现播放前后半段动画、切换循环播放和非循环播放
+<?xml version="1.0" encoding="utf-8"?>
+<Widget displayDesktop="true" frameRate="30" id="201711038143" screenWidth="1080" version="1">
+<Wallpaper src="bg.webp"/>
+<Var name="isLoop" expression="0"/>
+<Lottie name="lottie_test" src="MirrorUniverse.json" w="#view_width" h="#view_height"/>
+<Text textExp="ifelse(#lottie_test.isPlaying,'暂停','播放')+':'+#lottie_test.state" x="100" y="200" w="200" h="100" size="40" color="#ffffff" align="center" alignV="center"/>
+<Button x="100" y="200" w="200" h="100" align="center" alignV="center">
+<Trigger action="click">
+<Command target="lottie_test.play" value="1-#lottie_test.isPlaying"/>
+</Trigger>
+</Button>
+<Text text="播放前半段" x="100" y="400" w="200" h="100" size="40" color="#ffffff" align="center" alignV="center"/>
+<Button x="100" y="400" w="200" h="100" align="center" alignV="center">
+<Trigger action="click">
+<Command target="lottie_test.setMinAndMaxProgress" min="0" max="0.5"/>
+<Command target="lottie_test.play" value="1"/>
+</Trigger>
+</Button>
+<Text text="播放后半段" x="400" y="400" w="200" h="100" size="40" color="#ffffff" align="center" alignV="center"/>
+<Button x="400" y="400" w="200" h="100" align="center" alignV="center">
+<Trigger action="click">
+<Command target="lottie_test.minProgress" value="0.5"/>
+<Command target="lottie_test.maxProgress" value="1"/>
+<Command target="lottie_test.play" value="1"/>
+</Trigger>
+</Button>
+<Text textExp="'循环播放:'+#isLoop" x="100" y="600" w="200" h="100" size="40" color="#ffffff" align="center" alignV="center"/>
+<Button x="100" y="600" w="200" h="100" align="center" alignV="center">
+<Trigger action="click">
+<VariableCommand name="isLoop" expression="1-#isLoop"/>
+<Command target="lottie_test.loopCount" value="1-#isLoop"/>
+</Trigger>
+</Button>
+</Widget>
+主题卡：Webp动图
+功能概述
+在锁屏或桌面主题卡场景中支持webp动图的播放
+支持范围
+仅支持ColorOS 14.1及以上的主题卡，不支持插件卡
+标签设计
+提供WebpImage标签展示webp动图
+标签属性
+参数
+类型
+描述
+src
+字符串
+webp图片的文件路径。必填
+name
+字符串
+标签名称，需要确保名称在整个脚本中唯一，非必填。
+注：如果需要通过Command命令控制webp动图的播放或切换播放资源，name属性必填
+loopCount
+数字
+动画循环播放次数。当值小于等于0时，为循环播放。默认为循环播放
+play
+数字
+是否播放动画。默认为1播放动画，0表示暂停播放动画
+w或width
+数字
+图片宽度
+h或height
+数字
+图片高度
+x
+数字
+图片横向坐标
+y
+数字
+图片纵向坐标
+内置变量
+播放状态获取
+脚本中获取当前Webp的播放状态。首先需求给WebpImage设置组件名称，假设name为xxx，则可以通过变量#xxx.state获取当前状态。状态变量取值说明：
+取值
+描述
+0
+IDLE未播放状态
+1
+PLAY播放状态
+2
+PAUSE暂停状态
+3
+END播放完成状态
+<WebpImage name="xxx" src="res.webp" w="500" h="500"/>
+<!-- 显示webp播放状态 -->
+<Text textExp="'当前webp状态:'+#xxx.state"/>
+判断是否正在播放
+脚本中获取当前Webp的播放状态。首先需求给WebpImage设置组件名称，假设name为xxx，则可以通过变量#xxx.isPlaying判断是否正在播放。当变量#xxx.isPlaying取值为1时，表示正常播放；当#xxx.isPlaying取值为0时，表示没有播放
+<WebpImage name="xxx" src="res.webp" w="500" h="500"/>
+<!-- 显示webp播放状态 -->
+<Text textExp="ifelse(#xxx.isPlaying,'正在播放','没有播放')"/>
+内置操作
+假设有name属性值为xxx的WebpImage标签
+<WebpImage name="xxx" src="res.webp" w="500" h="500"/>
+控制webp播放
+如果需要通过Command控制webp的播放暂停，假设WebpImage组件名称为xxx，则Command中target取值为“xxx.play”，当value为1时表示播放webp；当value为0时表示暂停播放。
+<!-- 播放webp -->
+<Command target="xxx.play" value="1"/>
+<!-- 暂停播放webp -->
+<Command target="xxx.play" value="0"/>
+切换webp资源
+方法一：src属性值使用变量和表达式
+<!-- 定义webp资源路径变量 -->
+<Var name="webp_src" expression="res.webp" type="string"/>
+<!-- src属性引用资源路径变量 -->
+<WebpImage name="xxx" src="@webp_src" w="500" h="500"/>
+<!-- 通过变量命令修改变量值，实现切换webp资源路径 -->
+<VariableCommand name="webp_src" expression="res2.webp" type="string"/>
+方法二：通过Command切换播放资源
+如果需要通过Command切换播放资源，假设WebpImage组件名称为xxx，则Command中target取值为“xxx.setSrc”，当value为1时表示播放webp；当value为0时表示暂停播放。
+<!-- 通过命令切换webp资源路径 -->
+<Command target="xxx.setSrc" value="res2.webp"/>
+修改循环播放次数
+方法一：通过变量控制
+<!-- 定义循环播放次数变量 -->
+<Var name="loop_count" expression="0"/>
+<!-- loopCount属性引用变量 -->
+<WebpImage src="res.webp" loopCount="#loop_count" w="500" h="500"/>
+<!-- 通过变量命令修改loop_count变量值，实现更改循环播放次数 -->
+<VariableCommand name="loop_count" expression="10"/>
+方法二：通过命令修改
+如果需要通过Command修改webp循环播放次数，假设WebpImage组件名称为xxx，则Command中target取值为“xxx.loopCount”，当value小于等于0时表示循环播放；当value大于0时表示播放一定的次数后暂停。
+<!-- 通过命令修改循环播放次数 -->
+<Command target="xxx.loopCount" value="10"/>
+模板示例和资源包
+锁屏示例资源包
+[LINK https://openfs.oppomobile.com/open/oop/202503/27/e77cd19c3bfffd835e4d680b4c64bccf.zip] Webp动图测试主题资源包demo.zip
+主题卡示例资源包
+[LINK https://openfs.oppomobile.com/open/oop/202503/27/63defbf1d9f5d2fd0cfc8bc7486df4ec.zip] Webp主题卡资源包demo.zip
+实现一个展示webp动图的功能，支持通过按钮控制webp的播放暂停、资源切换以及循环播放
+<?xml version="1.0" encoding="utf-8"?>
+<Widget displayDesktop="true" frameRate="30" id="201711038143" screenWidth="1080" version="1">
+<Var name="isLoop" expression="1"/>
+<WebpImage name="webp_test" src="run.webp" w="500" h="500" x="#view_width/2" y="#view_height/2" align="center" alignV="center"/>
+<Text textExp="ifelse(#webp_test.isPlaying,'暂停','播放')+':'+#webp_test.state" x="100" y="200" w="200" h="100" size="40" color="#ffffff" align="center" alignV="center"/>
+<Button x="100" y="200" w="200" h="100" align="center" alignV="center">
+<Trigger action="click">
+<!--切换播放或者暂停-->
+<Command target="webp_test.play" value="1-#webp_test.isPlaying"/>
+</Trigger>
+</Button>
+<Text textExp="切换资源" x="400" y="200" w="200" h="100" size="40" color="#ffffff" align="center" alignV="center"/>
+<Button x="400" y="200" w="200" h="100" align="center" alignV="center">
+<Trigger action="click">
+<!--切换播放资源-->
+<Command target="webp_test.setSrc" value="run2.webp"/>
+</Trigger>
+</Button>
+<Text textExp="'循环播放:'+#isLoop" x="100" y="600" w="200" h="100" size="40" color="#ffffff" align="center" alignV="center"/>
+<Button x="100" y="600" w="200" h="100" align="center" alignV="center">
+<Trigger action="click">
+<!--切换循环播放模式-->
+<VariableCommand name="isLoop" expression="1-#isLoop"/>
+<!--isLoop为0时，不循环播放，loopCount设置为1；isLoop为1时，循环播放，loopCount设置为0-->
+<Command target="webp_test.loopCount" value="1-#isLoop"/>
+<Command target="webp_test.play" value="1"/>
+</Trigger>
+</Button>
+</Widget>
+（20250327更新至9.27主题卡：Webp动画）
+主题卡：缓动函数
+功能概述
+在原有动画基础上增加缓动函数以实现动画的变换支持函数变化；
+支持范围
+支持百变锁屏和主题卡（仅支持ColorOS 14.1及以上的主题卡，不支持插件卡）
+标签设计
+支持标签
+标签
+描述
+PositionAnimation
+位移动画
+SizeAnimation
+缩放动画
+RotationAnimation
+旋转动画
+AlphaAnimation
+透明度动画
+VariableAnimation
+变量动画
+详情参考：https://open.oppomobile.com/new/developmentDoc/info?id=11134
+新增属性
+属性
+描述
+easeExp
+内置缓动函数或自定义函数。
+例：
+easeExp="“SineEaseIn”"
+1.BackEase、ElasticEase支持参数
+a.BackEase支持携带1个参数，overshot。例：BackEaseIn(1.7)
+b.ElasticEase支持携带2个参数，period和amplitude。例：ElasticEaseIn(3,1)
+2.支持表达式，引用内置变量#__ratio，可自定义函数，内置变量#__ratio为浮点数，取值范围为[0.0, 1.0]，例：easeExp=“BackEaseIn"可用 easeExp=”#__ratio*#__ratio*((1.70158+1)*#__ratio-1.70158)"
+内置函数
+函数
+描述
+SineEaseIn
+缓入 正弦曲线缓动
+SineEaseOut
+缓出 正弦曲线缓动
+SineEaseInOut
+缓入缓出 正弦曲线缓动
+QuadEaseIn
+缓入 二次方缓动
+QuadEaseOut
+缓出 二次方缓动
+QuadEaseInOut
+缓入缓出 二次方缓动
+CubicEaseIn
+缓入 三次方缓动
+CubicEaseOut
+缓出 三次方缓动
+CubicEaseInOut
+缓入缓出 三次方缓动
+QuartEaseIn
+缓入 四次方缓动
+QuartEaseOut
+缓出 四次方缓动
+QuartEaseInOut
+缓入缓出 四次方缓动
+QuintEaseIn
+缓入 五次方缓动
+QuintEaseOut
+缓出 五次方缓动
+QuintEaseInOut
+缓入缓出 五次方缓动
+ExpoEaseIn
+缓入 指数曲线缓动
+ExpoEaseOut
+缓出 指数曲线缓动
+ExpoEaseInOut
+缓入缓出 指数曲线缓动
+CircEaseIn
+缓入 圆形曲线缓动
+CircEaseOut
+缓出 圆形曲线缓动
+CircEaseInOut
+缓入缓出 圆形曲线缓动
+BackEaseIn
+缓入 超过范围的三次方缓动
+BackEaseOut
+缓出 超过范围的三次方缓动
+BackEaseInOut
+缓入缓出 超过范围的三次方缓动
+ElasticEaseIn
+缓入 指数衰减的正弦曲线缓动
+ElasticEaseOut
+缓出 指数衰减的正弦曲线缓动
+ElasticEaseInOut
+缓入缓出 指数衰减的正弦曲线缓动
+BounceEaseIn
+缓入 指数衰减的反弹缓动
+BounceEaseOut
+缓出 指数衰减的反弹缓动
+BounceEaseInOut
+缓入缓出 指数衰减的反弹缓动
+内置函数变化图示：
+[IMAGE https://openfs.oppomobile.com/open/oop/202504/02/6a6df0b073980e3759c9f9a9459f0257.png]
+动画参考：https://easings.net/zh-cn#
+模板示例和资源包
+位移动画
+<Var name="max_size" expression="600" type="number" />
+<Image w="#max_size" h="#max_size" src="icon.png" >
+<PositionAnimation>
+<Position x="0" y="0" time="0" easeExp="BounceEaseOut" />
+<Position x="-#max_size" y="0" time="2000" easeExp="BounceEaseOut" />
+<Position x="-#max_size" y="0" time="4000" easeExp="BounceEaseOut" />
+</PositionAnimation>
+</Image>
+缩放动画
+<Var name="max_size" expression="600" type="number" />
+<Image visibility="#isScale" src="icon.png" y="#max_size+100">
+<SizeAnimation>
+<Size w="#max_size" h="#max_size" time="0" easeExp="BounceEaseOut" />
+<Size w="50" h="50" time="2000" easeExp="BounceEaseOut" />
+<Size w="50" h="50" time="4000" easeExp="BounceEaseOut" />
+</SizeAnimation>
+</Image>
+旋转动画
+<Var name="max_size" expression="600" type="number" />
+<Image w="#max_size/2" h="#max_size/2" src="icon.png" y="#max_size+100">
+<RotationAnimation>
+<Rotation angle="0" time="0" easeExp="BounceEaseOut" />
+<Rotation angle="360" time="2000" easeExp="BounceEaseOut" />
+<Rotation angle="360" time="4000" easeExp="BounceEaseOut" />
+</RotationAnimation>
+</Image>
+透明度动画
+<Var name="max_size" expression="600" type="number" />
+<Image w="#max_size" h="#max_size" src="icon.png">
+<AlphaAnimation>
+<Alpha a="0" time="0" easeExp="BounceEaseOut" />
+<Alpha a="255" time="2000" easeExp="BounceEaseOut" />
+<Alpha a="255" time="4000" easeExp="BounceEaseOut" />
+</AlphaAnimation>
+</Image>
+变量动画
+<Var name="max_size" expression="600" type="number" />
+<Var name="func" expression="BounceEaseOut" type="string" />
+<Group x="(#view_width-#max_size)/2" y="100">
+<Var name="vw">
+<VariableAnimation>
+<AniFrame value="50" time="0" easeExp="@func" />
+<AniFrame value="#max_size" time="2000" easeExp="@func" />
+<AniFrame value="50" time="4000" easeExp="@func" />
+</VariableAnimation>
+</Var>
+<Var name="vh">
+<VariableAnimation>
+<AniFrame value="50" time="0" easeExp="@func" />
+<AniFrame value="#max_size" time="2000" easeExp="@func" />
+<AniFrame value="50" time="4000" easeExp="@func" />
+</VariableAnimation>
+</Var>
+<Image src="icon.png" w="#vw" h="#vh" y="#max_size+100" />
+</Group>
+自定义函数，例：QuadEaseIn --缩放
+<PositionAnimation>
+<Position x="0" y="0" time="0" easeExp="#__ratio*#__ratio" />
+<Position x="-#max_size" y="0" time="2000" easeExp="#__ratio*#__ratio" />
+<Position x="-#max_size" y="0" time="4000" easeExp="#__ratio*#__ratio" />
+</PositionAnimation>
+示例脚本
+缓动函数执行弹性动画
+[LINK https://openfs.oppomobile.com/open/oop/202504/02/70f23c7cf17dfc2e9ab35708602fdf9b.zip] 缓动函数测试脚本Demo.zip
+缓动函数–函数变化示例
+[LINK https://openfs.oppomobile.com/open/oop/202504/02/a272e44bf134423d05746057849e3ada.zip] 缓动函数–函数变化示例.zip
+(20250402更新至9.28主题卡：缓动函数)

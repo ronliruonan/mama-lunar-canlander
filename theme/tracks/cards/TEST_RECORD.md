@@ -84,3 +84,11 @@ USB 包路径 `/sdcard/Android/data/com.heytap.colorfulengine/files/widget/稻�
 用户明确指定“用 ADB 关闭”。尝试 `appops set --uid com.heytap.themestore MANAGE_EXTERNAL_STORAGE deny` 时，系统以缺少 MANAGE_APP_OPS_MODES 拒绝，故该命令不能记录为成功。随后通过标准 `android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` Intent 请求打开此应用的专用设置页，未提升权限、关闭安全监控或使用 root。截图黑屏且设备 Dozing，未盲点开关。
 
 最终两次只读 `appops get com.heytap.themestore MANAGE_EXTERNAL_STORAGE` 均显示 `Uid mode: MANAGE_EXTERNAL_STORAGE: deny`，其操作条目为 default。确认当前访问已撤销；具体触发关闭的操作未观察到，不能归因于被拒绝的 appops 写命令。手机不需为核对再次解锁，未要求新增权限。
+
+## 2026-10-16 重新研读与对照测试
+
+基线HEAD为314d0ee，cards已由用户提交；另有未跟踪AOD文件，本轮未触碰。七份官方正文重新获取，与上轮相同；下载的示例仅在临时目录学习，未使用其身份／素材交付。详见RESEARCH_2026-10-16.md和当天evidence。
+
+本机6.1编辑器原工程重新GUI导出、三脚本与6.0原包一致；另新增四卡诊断工程并GUI导出。基础Text显示正常；原始数值探针输出中文月日、闰月空值；原数组显示正月初一；字符串拼接含空格出现0，改用format／paras后显示九月初八。当天香港天文台日期为九月初七，故模拟器准确性未通过，手机亦未验收。
+
+手机只读核对14.0.0／13.0.83／所有文件访问deny；APK哈希与10月13日相同。AOD开关／农历／模式设置为1／1／2；当前locale=en-US，global low_power=0，与旧中文状态不同，本轮未更改。Android Studio镜像输入未稳定生效；用户实体打开普通小部件列表并明确授权ADB仅滑动／截图。逐屏核对从Clock到闲鱼，没有主题商店或组件引擎分组。顶部下滑收起面板后由用户重开，随后完成末尾检查；未添加／移动卡片。过程、范围和三张代表截图见evidence/2026-10-16/picker-check.json。当前普通列表没有入口不等于基础组件不受支持；收尾文件权限仍deny。没有推送本轮包、安装APK、开启权限、试用或应用主题。

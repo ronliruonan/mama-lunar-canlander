@@ -1,0 +1,62 @@
+[
+  {
+    "direction": "left",
+    "y": 700,
+    "keyguard_showing": true,
+    "occluded": false,
+    "focus": [
+      "mCurrentFocus=null",
+      "mCurrentFocus=Window{cfc9270 u0 NotificationShade}"
+    ]
+  },
+  {
+    "direction": "right",
+    "y": 700,
+    "keyguard_showing": true,
+    "occluded": false,
+    "focus": [
+      "mCurrentFocus=null",
+      "mCurrentFocus=Window{cfc9270 u0 NotificationShade}"
+    ]
+  },
+  {
+    "direction": "left",
+    "y": 1200,
+    "keyguard_showing": true,
+    "occluded": false,
+    "focus": [
+      "mCurrentFocus=null",
+      "mCurrentFocus=Window{cfc9270 u0 NotificationShade}"
+    ]
+  },
+  {
+    "direction": "right",
+    "y": 1200,
+    "keyguard_showing": true,
+    "occluded": false,
+    "focus": [
+      "mCurrentFocus=null",
+      "mCurrentFocus=Window{cfc9270 u0 NotificationShade}"
+    ]
+  },
+  {
+    "direction": "left",
+    "y": 1740,
+    "keyguard_showing": true,
+    "occluded": false,
+    "focus": [
+      "mCurrentFocus=null",
+      "mCurrentFocus=Window{cfc9270 u0 NotificationShade}"
+    ]
+  },
+  {
+    "direction": "right",
+    "y": 1740,
+    "keyguard_showing": true,
+    "occluded": false,
+    "focus": [
+      "mCurrentFocus=null",
+      "mCurrentFocus=Window{cfc9270 u0 NotificationShade}"
+    ]
+  }
+]
