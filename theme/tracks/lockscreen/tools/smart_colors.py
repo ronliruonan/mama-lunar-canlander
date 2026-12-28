@@ -1,6 +1,6 @@
 """Offline photo analysis for the 1080-design-pixel lockscreen, after cropping."""
 import numpy as np
-from PIL import Image, ImageColor, ImageFilter
+from PIL import Image, ImageChops, ImageColor, ImageFilter
 
 DARK = "#0D1823"
 LIGHT = "#FFFFFF"
@@ -37,6 +37,26 @@ def contrast(image, role, ink):
     return (np.maximum(fg, bg) + .05) / (np.minimum(fg, bg) + .05)
 
 
+def protect_dark_text(image, decoded, inks):
+    """Restore only small spots where JPEG rounding lost the contrast margin."""
+    changed = False
+    for role, ink in inks.items():
+        if ink != DARK:
+            continue
+        ratio = contrast(decoded, role, ink)
+        if ratio.min() >= 4.5:
+            continue
+        # Pad around the affected pixels and fade the correction into the photo.
+        # Leave other rows and the rest of the image unchanged.
+        box = bounds(image.size, role)
+        amount = np.where(ratio < 4.5, np.clip((4.85-ratio)*18, 5, 20), 0)
+        mask = Image.fromarray(amount.astype("uint8"))
+        mask = mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2))
+        image.paste((255,)*3, box, mask)
+        changed = True
+    return changed
+
+
 def choose(luma):
     # Estimate how far each pixel must move in perceptual brightness.
     # A split background should not win just because its average looks good.
@@ -50,7 +70,7 @@ def choose(luma):
     return LIGHT, limit_light
 
 
-def _adjust(image, role, ink, limit):
+def _adjust(image, role, ink, limit, soft_white=False, faint_white=False):
     # Apply the minimum required veil only behind problematic parts of a row.
     # Feather outwards; never blur the source pixels or paint text into the photo.
     x0, y0, x1, y1 = bounds(image.size, role)
@@ -61,6 +81,13 @@ def _adjust(image, role, ink, limit):
     patch = image.crop(box)
     pixels = np.asarray(patch, dtype=np.float32)
     target = 255 if ink == DARK else 0
+    reduced = (soft_white or faint_white) and ink == DARK
+    if reduced:
+        # Keep v3 ink selection, but use less headroom above the 4.5 audit
+        # threshold. Only the minimum needed for dark lettering is protected.
+        margin = 4.65 if faint_white else 4.9
+        limit = margin * (luminance(ImageColor.getrgb(DARK)) + .05) - .05
+
     def fails(data):
         bg = luminance(data)
         return bg < limit if ink == DARK else bg > limit
@@ -80,7 +107,10 @@ def _adjust(image, role, ink, limit):
     mask = Image.fromarray(np.ceil(hi*255).astype("uint8"))
     small = mask.resize((max(1, patch.width//6), max(1, patch.height//6)), Image.Resampling.BOX)
     smooth = small.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2))
-    alpha = np.maximum(np.asarray(mask), np.asarray(smooth.resize(patch.size)))
+    spread = np.asarray(smooth.resize(patch.size))
+    if reduced:
+        spread = spread * (.30 if faint_white else .60)
+    alpha = np.maximum(np.asarray(mask), spread)
     x, y = np.arange(box[0], box[2]), np.arange(box[1], box[3])
     distance = np.hypot(np.maximum(0, np.maximum(x0-x, x-x1)),
                         np.maximum(0, np.maximum(y0-y, y-y1))[:, None])
@@ -96,11 +126,18 @@ def _adjust(image, role, ink, limit):
         gap = np.hypot(np.maximum(0, np.maximum(left-x, x-right)),
                        np.maximum(0, np.maximum(top-y, y-bottom))[:, None])
         t = np.minimum(t, gap / np.maximum(1, distance + gap))
+    if reduced:
+        # Reduce the halo outside the row without cutting the fade abruptly.
+        if faint_white:
+            # Smooth falloff with zero slope at both ends.
+            alpha = alpha * (.30 + .70*t*t*(3-2*t))
+        else:
+            alpha = alpha * (.60 + .40*t)
     mask = Image.fromarray(np.rint(alpha*t*t*(3-2*t)).astype("uint8"))
     image.paste((target,)*3, box, mask)
 
 
-def colorize(crop):
+def colorize(crop, *, soft_white=False, faint_white=False):
     """Return a local copy and the ink for each row; keep the original intact."""
     image = crop.copy()
     colors = {}
@@ -118,6 +155,13 @@ def colorize(crop):
             mask = Image.new("L", crop.size)
             mask.paste(255, (left, top-margin, right, bottom+margin))
             mask = mask.filter(ImageFilter.GaussianBlur(radius))
-            image.paste(crop.filter(ImageFilter.GaussianBlur(radius)), (0, 0), mask)
-        _adjust(image, role, ink, limit)
+            blurred = crop.filter(ImageFilter.GaussianBlur(radius))
+            if (soft_white or faint_white) and ink == DARK:
+                # Printed details can turn into pale patches under the date.
+                # Reduce only the brightening component of this blur.
+                lift = ImageChops.subtract(blurred, crop)
+                reduction = .52 if faint_white else .25
+                blurred = ImageChops.subtract(blurred, lift.point(lambda x: x * reduction))
+            image.paste(blurred, (0, 0), mask)
+        _adjust(image, role, ink, limit, soft_white, faint_white)
     return image, colors

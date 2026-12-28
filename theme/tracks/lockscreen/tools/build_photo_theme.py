@@ -220,11 +220,21 @@ def rewrite(source, transform, additions=()):
     return data.getvalue()
 
 
-def build(photo, title, folder, others=(), *, only_20x9=False, smart_colors=False, natural=False):
+def build(photo, title, folder, others=(), *, only_20x9=False, smart_colors=None, natural=False,
+          soft_white=False, faint_white=False):
     if hashlib.sha256(TEMPLATE.read_bytes()).hexdigest() != TEMPLATE_SHA:
         raise ValueError("Expected the repository's original v4 export")
     photos = (photo, *others)
     album = len(photos) > 1
+    if soft_white and faint_white:
+        raise ValueError("Select one white shading strength")
+    # Unspecified album style uses the phone-tested faint white preset.
+    # Explicit True keeps the original v3 palette, False selects v2.
+    if smart_colors is None and album and not natural:
+        smart_colors = True
+        faint_white = not soft_white
+    if (soft_white or faint_white) and (not smart_colors or natural):
+        raise ValueError("Reduced white shading requires --smart-colors")
     smart_colors = smart_colors or natural
     if smart_colors and not album:
         raise ValueError("Per-photo colors require multiple photos")
@@ -247,7 +257,20 @@ def build(photo, title, folder, others=(), *, only_20x9=False, smart_colors=Fals
             crop.save(data, fmt, quality=92, optimize=True)
             with Image.open(BytesIO(data.getvalue())) as decoded:
                 return data.getvalue(), plan(decoded)
-        image, inks = colorize(crop)
+        image, inks = colorize(crop, soft_white=soft_white, faint_white=faint_white)
+        if faint_white and fmt == "JPEG":
+            from smart_colors import protect_dark_text
+            # Keep JPEG quantization fixed across passes. Changing it after
+            # correction can reintroduce contrast loss at saturated edges.
+            for _ in range(3):
+                data = BytesIO()
+                image.save(data, fmt, quality=94, subsampling=0, optimize=True)
+                with Image.open(BytesIO(data.getvalue())) as decoded:
+                    if not protect_dark_text(image, decoded, inks):
+                        if all(contrast(decoded, role, ink).min() >= 4.5 for role, ink in inks.items()):
+                            return data.getvalue(), inks
+                        break
+            return encoded(image, fmt), inks
         data = BytesIO()
         image.save(data, fmt, quality=92, optimize=True)
         # Chroma subsampling can lower contrast at fine saturated edges.
@@ -364,19 +387,30 @@ def build(photo, title, folder, others=(), *, only_20x9=False, smart_colors=Fals
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     epilog="Albums default to --smart-colors --faint-white (NumPy).")
     parser.add_argument("photos", nargs="+", type=Path, help="One portrait or photos in wake order")
     parser.add_argument("--title")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--natural", action="store_true",
                        help="Fit photos unchanged and adapt live text, shadow and outline (NumPy)")
-    modes.add_argument("--smart-colors", action="store_true",
-                        help="Analyze each album photo and text region offline (requires NumPy)")
+    modes.add_argument("--smart-colors", action="store_true", default=None,
+                       help="Use original v3 shading unless a white shading option is given")
+    modes.add_argument("--legacy-album", dest="smart_colors", action="store_false", default=None,
+                       help="Use the v2 album with fixed text colors and broad gradients")
+    white = parser.add_mutually_exclusive_group()
+    white.add_argument("--soft-white", action="store_true",
+                       help="Reduce white shading behind dark text in --smart-colors mode")
+    white.add_argument("--faint-white", action="store_true",
+                       help="Further reduce white shading and feather its edges in --smart-colors mode")
     parser.add_argument("--only-20x9", action="store_true",
                         help="Diagnostic album for 1080x2400 only, sharing one set of images")
     args = parser.parse_args()
-    if (args.smart_colors or args.natural) and len(args.photos) < 2:
-        parser.error("Per-photo colors require an album")
+    shading = args.soft_white or args.faint_white
+    if shading and (args.natural or args.smart_colors is False):
+        parser.error("White shading is incompatible with --natural and --legacy-album")
+    if (args.smart_colors is not None or args.natural or shading) and len(args.photos) < 2:
+        parser.error("Album options require at least two photos")
     if args.only_20x9 and len(args.photos) < 2:
         parser.error("--only-20x9 requires at least two photos")
     title = args.title.strip() if args.title is not None else (
@@ -391,7 +425,8 @@ def main():
     output.mkdir(mode=0o700, exist_ok=True)
     folder = Path(tempfile.mkdtemp(prefix=title + "-", dir=output))
     build(photos[0], title, folder, photos[1:], only_20x9=args.only_20x9,
-          smart_colors=args.smart_colors, natural=args.natural)
+          smart_colors=args.smart_colors, natural=args.natural, soft_white=args.soft_white,
+          faint_white=args.faint_white)
     print(folder / (title + "_6.theme"))
 
 

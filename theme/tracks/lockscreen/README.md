@@ -4,14 +4,16 @@
 
 用户在 OnePlus MT2110（ColorOS 14.0）上确认「三景轮换二版」每次亮屏按 **屋檐 → 砂轮片 → 拌面 → 屋檐** 循环切换，农历显示正常。后续多图主题沿用二版的固定底图和分层显示方式。自然跨日、重启后的表现及长期授权仍待验证。
 
-在仓库根目录运行。沿用下方照片实验包的环境和母包。传一张图保留人像模式，传多张图按参数顺序生成同一个相册主题。多图模式采用满屏居中裁切，顶部和下部做渐变，时间和农历保持原有位置。
+**两张及以上照片默认生成三版微白**，这是用户在 MT2110 上试用后选定的方案。照片按输入顺序轮换，满屏居中裁切。时间、公历、序号、农历标题和月日保持固定位置，按每张照片分别选色。深色字后只做轻微提亮和边缘过渡。单张照片仍使用原人像模式。
+
+在仓库根目录运行，沿用下方照片实验包的环境和母包，多图默认模式另需 NumPy。用生成命令打印的实际路径替换示例路径，检查时保留 `--smart-colors`。
 
 ```sh
-python3 theme/tracks/lockscreen/tools/build_photo_theme.py 1.jpg 2.jpg 3.jpg --title 三景轮换二版
-python3 theme/tracks/lockscreen/tools/audit_export.py "/path/to/三景轮换二版_6.theme" --interaction --album-count 3
+python3 theme/tracks/lockscreen/tools/build_photo_theme.py 1.jpg 2.jpg 3.jpg --title 三景三版微白
+python3 theme/tracks/lockscreen/tools/audit_export.py "/path/to/三景三版微白_6.theme" --interaction --album-count 3 --smart-colors
 ```
 
-首版「三景农历」在测试机上显示农历，但没有显示照片或切换。当前多图模式默认生成二版，第一张使用单图版的固定底图，其余图片逐层控制可见性。输出目录有合并预览 `preview.jpg` 及编号单图。预览中的日期是示例。
+输出目录有合并预览 `preview.jpg` 及编号单图。预览中的日期是示例。若需复现二版的固定字色和大范围渐变，生成时加 `--legacy-album`，检查时去掉 `--smart-colors`。
 
 手机混搭仅选新主题的锁屏，连续熄屏、亮屏至少四次，记录公历下方的序号和照片顺序，再试一次解锁后重新锁屏。`– / 3` 表示初始值，序号不变时检查亮屏事件和计数保存，序号变但图片不变时检查图片层加载。见[本轮记录](TEST_RECORD.md#三张照片亮屏轮换)。
 
@@ -38,6 +40,8 @@ python3 theme/tracks/lockscreen/tools/audit_export.py "/path/to/三景智能配�
 ```
 
 检查会解码包内的照片，估算各行文字区域的最低对比度，低于 4.5∶1 时报告失败。真机字体、缩放和通知遮挡仍需实测。
+
+多图不指定风格等同于 `--smart-colors --faint-white`（微白）。对照时可用 `--smart-colors --soft-white`（轻白），或只加 `--smart-colors`（原三版）。轻白和微白均保留三版的字色、位置及深色遮罩。微白进一步减淡边缘，对压缩后深色字下方对比度不足的小块区域局部补光。不同版本请使用不同主题名。
 
 ## 照片实验包（2026-12-24）
 
