@@ -11,9 +11,33 @@ python3 theme/tracks/lockscreen/tools/build_photo_theme.py 1.jpg 2.jpg 3.jpg --t
 python3 theme/tracks/lockscreen/tools/audit_export.py "/path/to/三景轮换二版_6.theme" --interaction --album-count 3
 ```
 
-首版「三景农历」在测试机上显示农历，但没有显示照片或切换。当前脚本生成二版，第一张使用单图版的固定底图，其余图片逐层控制可见性。输出目录有合并预览 `preview.jpg` 及编号单图。预览中的日期是示例。
+首版「三景农历」在测试机上显示农历，但没有显示照片或切换。当前多图模式默认生成二版，第一张使用单图版的固定底图，其余图片逐层控制可见性。输出目录有合并预览 `preview.jpg` 及编号单图。预览中的日期是示例。
 
 手机混搭仅选新主题的锁屏，连续熄屏、亮屏至少四次，记录公历下方的序号和照片顺序，再试一次解锁后重新锁屏。`– / 3` 表示初始值，序号不变时检查亮屏事件和计数保存，序号变但图片不变时检查图片层加载。见[本轮记录](TEST_RECORD.md#三张照片亮屏轮换)。
+
+### 原色四版
+
+多图模式可加 `--natural`，需要 Pillow 和 NumPy。按每张照片的实际裁切区域，分别为时间、公历、序号、「农历」和月日选择深浅字色和纵向位置。背景仅做方向校正、居中裁切、缩放和重新编码。保留原片。四版与三版的选项互斥。
+
+```sh
+python3 theme/tracks/lockscreen/tools/build_photo_theme.py 1.jpg 2.jpg 3.jpg --title 三景原色四版 --natural
+python3 theme/tracks/lockscreen/tools/audit_export.py "/path/to/三景原色四版_6.theme" --interaction --album-count 3 --natural
+```
+
+[OPPO 文本说明](https://open.oppomobile.com/documentation/page/info?id=13518)列出 `shadow` 投影。[日期说明](https://open.oppomobile.com/documentation/page/info?id=13524)未单列投影，[官方农历教程](https://open.oppomobile.com/bbs/forum.php?mod=viewthread&tid=2527)说明日期沿用普通文本属性。本版尝试给两类文字都加投影。以上文档未列出独立描边属性，复杂背景下用四份偏移 1 或 2 个设计像素的动态文字模拟细边。主字、轮廓和照片共用可见条件。投影和轮廓的实际效果需真机确认。
+
+生成后先看 `preview.jpg`。选位依据亮度、纹理及距原位的距离，无法自动判断脸部、店名等主体的重要程度。模拟图的字形和阴影与手机可能不同。检查重点是主体遮挡、跨明暗处可读性、轮换时的重影以及通知和指纹区域。
+
+### 智能配色三版
+
+多图模式可加 `--smart-colors`，需要 Pillow 和 NumPy。每张照片按屏幕比例居中裁切后，脚本分别为时间、公历、序号、「农历」标题和农历月日选择深色或白色。保留原图文件，取消二版的大范围渐变，只在文字附近局部调亮或压暗，公历背后的复杂纹理会适当柔化。选色在打包时完成，文字和照片共用同一个亮屏序号，日期仍由手机动态显示。
+
+```sh
+python3 theme/tracks/lockscreen/tools/build_photo_theme.py 1.jpg 2.jpg 3.jpg --title 三景智能配色三版 --smart-colors
+python3 theme/tracks/lockscreen/tools/audit_export.py "/path/to/三景智能配色三版_6.theme" --interaction --album-count 3 --smart-colors
+```
+
+检查会解码包内的照片，估算各行文字区域的最低对比度，低于 4.5∶1 时报告失败。真机字体、缩放和通知遮挡仍需实测。
 
 ## 照片实验包（2026-12-24）
 
