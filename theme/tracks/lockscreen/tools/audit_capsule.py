@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Check the three-photo preset and simulate its display conditions without a device."""
+
+import argparse
+import ast
+import operator
+import xml.etree.ElementTree as ET
+from functools import lru_cache
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZipFile
+
+from build_capsule_theme import FONTS, INK
+from build_photo_theme import LOCK
+from PIL import Image
+
+
+def case(*a):
+    return next((a[i + 1] for i in range(0, len(a) - 1, 2) if a[i]), a[-1])
+
+
+ops = {
+    "eq": operator.eq,
+    "lt": operator.lt,
+    "ge": operator.ge,
+    "le": operator.le,
+    "ifelse": case,
+    "round": lambda n: int(n + 0.5),
+    "max": max,
+}
+
+
+@lru_cache(None)
+def expr(src):
+    """Interpret only the small set of operations used by this preset."""
+
+    def tree(n):
+        if isinstance(n, ast.Constant):
+            return lambda ctx: n.value
+        if isinstance(n, ast.Name):
+            return lambda ctx: ctx[n.id]
+        if isinstance(n, ast.BinOp):
+            f = {ast.Mult: operator.mul, ast.Add: operator.add}[type(n.op)]
+            left, right = tree(n.left), tree(n.right)
+            return lambda ctx: f(left(ctx), right(ctx))
+        if isinstance(n, ast.Call):
+            f = ops[n.func.id]
+            args = [tree(a) for a in n.args]
+            return lambda ctx: f(*(a(ctx) for a in args))
+        raise AssertionError(n)
+
+    return tree(ast.parse(src.replace("#", ""), mode="eval").body)
+
+
+def audit(out):
+    nchecks = 0
+    with ZipFile(out) as z, ZipFile(BytesIO(z.read(LOCK))) as lock:
+        assert len(set(lock.namelist())) == len(lock.namelist())
+        assert all(lock.getinfo("advance/" + name).file_size > 0 for name in FONTS)
+        names = [n for n in lock.namelist() if n.endswith("manifest.xml")]
+        assert len(names) == 12
+        for file in names:
+            root = ET.fromstring(lock.read(file))
+            assert b"shadow" not in lock.read(file)
+            assert root.find("Image[@src='lc_grain.png']") is not None
+            assert [n.get("format") for n in root.findall("DateTime")] == [
+                "HH:mm",
+                "hh:mm",
+                "EEEE",
+                "yyyy年M月d日",
+            ]
+            ratio = file.split("/")[-2] if file.count("/") > 1 else "20x9"
+            h, w = map(int, ratio.split("x"))
+            for n in root:
+                for attr in ("src", "typeface"):
+                    if attr in n.attrib:
+                        assert "advance/" + n.get(attr) in lock.namelist()
+            frames = [root.find("Wallpaper").get("src")] + [
+                v.get("src") for v in root.findall("Image") if v.get("src").startswith("lcphoto")
+            ]
+            assert len(frames) == 3
+            for f in frames:
+                raw = lock.read("advance/" + f)
+                with Image.open(BytesIO(raw)) as im:
+                    assert im.size == (1080, round(1080 * h / w))
+                    im.verify()
+            context = {"lc_album": 0}
+            nxt = expr(
+                root.find("ExternalCommands/Trigger[@action='resume']/VariableCommand").get(
+                    "expression"
+                )
+            )
+            for idx in [1, 2, 3, 1]:
+                context["lc_album"] = nxt(context)
+                assert context["lc_album"] == idx
+                show = [
+                    v.get("src")
+                    for v in root.findall("Image")
+                    if v.get("src").startswith("lcphoto") and expr(v.get("visibility"))(context)
+                ]
+                assert show == ([] if idx == 1 else [frames[idx - 1]])
+                for leap in (0, 1):
+                    context["month_lunar_leap"] = leap
+                    dates = [
+                        n
+                        for n in root.findall("Text")
+                        if "@lc_month_text" in n.get("textExp", "")
+                        and expr(n.get("visibility"))(context)
+                    ]
+                    assert len(dates) == 1 and dates[0].get("color") == (
+                        INK if idx == 3 else "#FFFFFF"
+                    )
+            power = expr(root.find("Var[@name='lc_power']").get("expression"))
+            layers = [
+                (n, expr(n.get("visibility")))
+                for n in root
+                if "#battery_level" in n.get("visibility", "")
+            ]
+            for state in range(4):
+                for level in range(0, 102):
+                    c = dict(battery_state=state, battery_level=level)
+                    c["lc_power"] = power(c)
+                    active = [n for n, f in layers if f(c)]
+                    if not 1 <= level <= 100:
+                        assert not active
+                        continue
+                    mode = 3 if state == 3 else 2 if state == 1 else 1 if level < 20 else 0
+                    assert c["lc_power"] == mode
+                    assert len(active) == (4 if mode else 3)
+                    bg, fill, *markers, t = active
+                    assert bg.get("src").startswith("lc_b" + str(mode) + "w")
+                    assert fill.get("src") == "lc_fill%d.png" % mode
+                    assert expr(fill.get("w"))(c) == max(1, round(level * 0.6))
+                    if mode:
+                        assert markers[0].get("src") == "lc_mark%d.png" % mode
+                    assert t.tag == "Text" and t.get("textExp") == "int(#battery_level)+'%'"
+                    assert int(t.get("size")) == round(68 * min(1, round(1080 * h / w) / 2400))
+                    nchecks += 1
+    print(
+        len(names),
+        "layouts,",
+        nchecks,
+        "power combinations passed. All album, font, image references and leap branches passed.",
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("theme", type=Path)
+    if not __debug__:
+        parser.error("Run without -O so assertions are enabled")
+    audit(parser.parse_args().theme)

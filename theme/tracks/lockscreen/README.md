@@ -1,5 +1,25 @@
 # ColorOS 动态农历锁屏独立路线
 
+## 三景稻穗电量（2026-12-28）
+
+用户在 OnePlus MT2110 上确认三张照片能循环切换，农历和电量正常显示。此版使用无描边粗体，左侧红色星期、右侧公历，下方为电量胶囊，农历标题两侧配稻穗。1080×2400 布局的电量百分比字号为 68。详见[实测记录](TEST_RECORD.md#三景稻穗电量)。
+
+这是独立的三图预设，沿用仓库中的版本 4 母包。**按屋檐、砂轮片、拌面的顺序调过色**，前两张农历月日为白色，第三张为深色。局部遮罩随背景明暗调整，换图时字色仍按顺序固定。若需要按任意照片自动选色，可使用下方的微白版。
+
+在 macOS 上准备 Command Line Tools、Python 3.10+ 和 Pillow 9.1+。将思源黑体简体中文的 [Bold 和 Heavy 原始字体](https://github.com/adobe-fonts/source-han-sans/tree/release/SubsetOTF/CN)和[许可文本](https://github.com/adobe-fonts/source-han-sans/blob/release/LICENSE.txt)放到同一目录，文件名分别为 `SourceHanSansCN-Bold.otf`、`SourceHanSansCN-Heavy.otf` 和 `LICENSE-SourceHanSans.txt`。生成时字体与许可一并打包。
+
+在仓库根目录运行，替换字体目录与三张原片路径。不同作品用 `--title` 指定不同标题。
+
+```sh
+tools=theme/tracks/lockscreen/tools
+theme=$(python3 "$tools/build_capsule_theme.py" --fonts /path/to/fonts 1.jpg 2.jpg 3.jpg)
+python3 "$tools/audit_export.py" "$theme" --interaction
+python3 "$tools/audit_capsule.py" "$theme"
+echo "$theme"
+```
+
+输出位于本机 `local-builds/` 的新目录。预览图仅模拟第一张，时间、日期和 78% 电量是示例。混搭时只选锁屏，连续亮屏四次核对照片顺序和文字可读性。本版不显示轮换序号。
+
 ## 亮屏轮换实验包（2026-12-28）
 
 用户在 OnePlus MT2110（ColorOS 14.0）上确认「三景轮换二版」每次亮屏按 **屋檐 → 砂轮片 → 拌面 → 屋檐** 循环切换，农历显示正常。后续多图主题沿用二版的固定底图和分层显示方式。自然跨日、重启后的表现及长期授权仍待验证。
