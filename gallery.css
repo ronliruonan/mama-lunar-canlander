@@ -9,6 +9,8 @@
   --gutter: clamp(16px, 3.15vw, 60px);
 }
 * { box-sizing: border-box }
+[hidden] { display: none !important }
+.touch-tip { display: none }
 html { color: var(--ink); background: var(--paper); font: 100%/1.5 var(--sans) }
 body, h1, h2, p { margin: 0 }
 body:has(dialog[open]) { overflow: hidden }
@@ -65,21 +67,24 @@ dialog { border: none; border-radius: 24px; background: var(--paper); color: var
 dialog::backdrop { background: #141612bb; backdrop-filter: blur(7px) }
 .viewer { position: relative; padding: clamp(15px, 2vw, 30px); display: flex; align-items: center; gap: clamp(18px, 3vw, 50px) }
 .closer { position: absolute; right: 10px; top: 10px; width: 44px; border-radius: 50%; z-index: 1; background: #e6e6dd }
-#big { width: min(38vh,42vw); width: min(38dvh,42vw); flex: none; cursor: zoom-in }
-.details { width: clamp(270px, 25vw, 320px); padding-block: 46px 16px }
+#big { width: min(38vh,42vw); width: min(38dvh,42vw); flex: none; cursor: zoom-in; touch-action: pan-y pinch-zoom; user-select: none }
+.details { width: clamp(270px, 25vw, 320px); padding-block: 44px 12px }
 #no { font-size: .875rem; letter-spacing: .12em; color: var(--accent) }
-h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
+h2 { font: 900 clamp(1.85rem, 2.75vw, 2.5rem)/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
 #desc { color: var(--sub); min-height: 60px; line-height: 1.8 }
-.choice { gap: 8px; margin: 14px 0 24px }
-.choice button { width: 32%; min-width: 0; border: 3px solid var(--paper); border-radius: 12px }
-.choice img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px }
-.choice button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink) }
+.detail-heading { position: relative }
+#source { position: absolute; top: -12px; right: 0; font-size: .84rem; color: var(--accent); min-width: 72px; text-decoration: underline; text-underline-offset: 4px }
+.choice { gap: 12px; margin: 20px 0 22px; justify-content: space-between }
+.choice button { min-width: 0; flex: 1; flex-direction: column; gap: 8px; color: var(--sub); font-size: .875rem; line-height: 1.5 }
+.choice img { width: 100%; height: auto; aspect-ratio: 9 / 20; border-radius: 12% / 5.4%; background: #d9dbd1 }
+.choice button[aria-pressed="true"] { color: var(--accent); font-weight: 650 }
+.choice button[aria-pressed="true"] img { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent) }
 .arrows { border-top: 1px solid var(--line); padding-top: 10px; gap: 4px; font-size: .94rem }
 .arrows button { gap: 5px }
 #prev svg { transform: rotate(180deg) }
 .arrows a { color: var(--accent); line-height: 44px; font-weight: 550 }
 @media (hover:hover) {
-  .card:hover .screen { transform: translateY(-4px) }
+  :is(.card,.muse-card):hover .screen { transform: translateY(-4px) }
   .action:hover, .switches button:hover { background: #e6e6de }
   .arrows button:hover { color: var(--accent) }
 }
@@ -95,16 +100,34 @@ h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
   .switches { gap: 2px }
   .switches button, .action { font-size: .875rem; padding: 0 12px; gap: 6px }
 }
-@media (max-width: 699px), (max-height: 500px) and (max-width: 570px) {
-  .viewer { flex-direction: column; padding: 14px; gap: 10px }
-  #big { width: min(26vh,63vw); width: min(26dvh,63vw) }
-  .details { padding: 0; display: grid; gap: 6px; align-items: center; grid-template-columns: 1fr 1.55fr; width: min(81vw, 350px) }
-  .choice { margin: 0; gap: 4px }
+@media (max-height: 650px) and (min-width: 700px), (max-height: 490px) and (min-width: 520px) {
+  #desc { display: none }
+  .viewer { padding: 10px 16px }
+  .details { padding-block: 30px 0 }
+  .choice { margin: 8px 0; justify-content: flex-start; gap: 16px }
+  .choice button { flex: 0 0 clamp(44px, 13dvh, 74px); gap: 6px }
+  h2 { font-size: 1.45rem; margin: 0 }
+  .arrows { padding-top: 3px }
+  .closer { top: 3px; right: 3px }
+  #source { right: 46px }
+}
+@media (max-width: 699px) and (min-height: 491px), (max-width: 519px) {
+  .viewer { flex-direction: column; padding: 13px; gap: 12px }
+  #big { width: min(26vh,61vw); width: min(27dvh,61vw,calc((96dvh - 115px - clamp(102px,13dvh,144px)) * .45)) }
+  .details { padding: 0; display: grid; gap: 7px 6px; align-items: center; grid-template-columns: 1fr auto; width: min(86vw, 380px) }
+  .choice { margin: 0 4px; gap: 10px }
+  .choice button { flex: 0 0 auto; width: clamp(44px,5.8dvh,62px); font-size: .73rem; gap: 5px }
   #desc { display: none }
   #no { font-size: .76rem; letter-spacing: 0 }
-  h2 { font-size: 1.5rem; margin: 0 }
+  h2 { font-size: clamp(1.05rem, 5vw, 1.55rem); margin: 2px 0 0; letter-spacing: .015em }
+  #source { position: static; justify-content: flex-start; font-size: .8rem; min-height: 44px }
   .arrows { grid-column: 1/-1; padding-top: 3px; font-size: .875rem }
   .note { display: none }
+}
+@media (max-width: 374px) {
+  .choice { gap: 8px }
+  .choice button { width: 44px }
+  .viewer { padding-inline: 10px }
 }
 @media (max-width: 500px) {
   .switches button { padding: 0 8px }
@@ -129,6 +152,7 @@ h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
 #overview:hover { text-decoration: underline }
 @media (pointer: coarse), (max-width: 699px) {
   .keyboard-tip { display: none }
+  .touch-tip { display: inline }
 }
 @media (max-width: 1020px) {
   footer { justify-content: flex-start; align-items: flex-start; flex-direction: column; gap: 3px }
@@ -136,9 +160,9 @@ h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
 }
 #pair { scroll-margin-block-start: 100px }
 
-/* The original Muse sheet stays intact. Only the viewport moves. */
+/* Muse photo studies and an optional view of the original sheet. */
 .exhibits, #muse-link, .muse-head, #muse-heading, #muse-original, .muse-label,
-.muse-end, .muse-end a, .muse-toolbar {
+.muse-end, .muse-end a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -155,16 +179,22 @@ h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
   color: #20263a;
 }
 #muse:focus { outline: none }
-.muse-head, .muse-end, .muse-toolbar { justify-content: space-between; flex-wrap: wrap }
+.muse-head, .muse-end { justify-content: space-between; flex-wrap: wrap }
 #muse-heading { letter-spacing: -.035em; font: italic 500 clamp(40px, 4vw, 64px)/1.1 Georgia, var(--serif) }
 #muse-heading span { font: 550 clamp(15px, 1.35vw, 21px)/1.35 var(--sans); letter-spacing: .04em; margin: 5px 0 0 6px }
 .muse-head p { color: var(--sub); font-size: .94rem; margin-top: 10px }
 #muse-original { border-color: #b9b8b0 }
 #muse-original svg { transform: rotate(-45deg) }
+#muse-switches { display: flex; justify-content: center; margin: 22px 0 0 }
+#muse-switches .switches { width: auto }
+.muse-card .screen, #big[data-design="E"] .screen, #big[data-design="F"] .screen,
+#big[data-design="G"] .screen, #big[data-design="H"] .screen { border-radius: 8% / 3.6% }
+[data-design="E"] .sim { color: #362818bf }
+.muse-label strong { font-weight: 600 }
 .muse-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-width: clamp(840px, 127vh, 1400px);
+  max-width: min(100%,clamp(810px, 110vh, 1400px));
   gap: clamp(20px, 2.4vw, 46px);
   margin: clamp(20px, 2.5vw, 40px) auto;
 }
@@ -176,7 +206,7 @@ h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
 .muse-frame {
   display: block;
   position: relative;
-  aspect-ratio: 573 / 1302;
+  aspect-ratio: 9 / 20;
   overflow: hidden;
   border-radius: 8% / 3.52%;
   box-shadow: 0 10px 20px -10px #4231184a;
@@ -186,7 +216,7 @@ h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
 .muse-frame img {
   position: absolute;
   width: calc(100% * 2560 / 573);
-  height: auto;
+  height: calc(100% * 1600 / 1302);
   left: calc(-100% * var(--left) / 573);
   top: calc(-100% * 105 / 1302);
 }
@@ -195,12 +225,6 @@ h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
 .muse-end { border-top: 1px solid var(--line); font-size: .86rem; color: var(--sub); padding-top: 12px }
 .muse-end a { color: var(--accent); gap: 6px }
 .muse-end a svg { transform: rotate(-90deg) }
-#muse-viewer { border-radius: 18px }
-.muse-zoom { width: clamp(278px, 38vh, min(94vw, 596px)); width: min(94vw, max(278px, min(38dvh, 596px))); padding: 6px 15px }
-.muse-toolbar h3 { font-size: 1.08rem; margin: 0; color: var(--tone) }
-#muse-close { width: 44px; margin-right: -8px }
-.muse-zoom .arrows { margin-top: 10px; padding-top: 0; font-size: .875rem }
-#muse-prev svg { transform: rotate(180deg) }
 @media (hover: hover) {
   #muse-link:hover { background: #40465b }
   .muse-card:hover { color: var(--tone) }
@@ -209,6 +233,7 @@ h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
   .muse-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px 14px; max-width: 540px }
   .muse-label { font-size: .97rem; margin-top: 12px; gap: 7px }
   .muse-head p { font-size: .875rem }
+  #muse-switches .switches { width: 100%; max-width: 440px }
 }
 @media (max-width: 550px) {
   .exhibits { width: 100% }
