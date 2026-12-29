@@ -1,4 +1,4 @@
-"""Build the centered three-photo lockscreen with a live battery capsule on macOS."""
+"""Build photo lock screens with a live lunar calendar and battery on macOS."""
 
 import argparse
 import hashlib
@@ -11,6 +11,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import build_photo_theme as base
+from capsule_layout import CLASSIC_INKS, INK, make_layout
+from capsule_styles import STYLES
 from PIL import Image, ImageOps
 
 FONTS = {
@@ -18,116 +20,6 @@ FONTS = {
     "lc_heavy.otf": "SourceHanSansCN-Heavy.otf",
     "OFL.txt": "LICENSE-SourceHanSans.txt",
 }
-INK = "#101D27"
-HEAVY = "lc_heavy.otf"
-BOLD = "lc_bold.otf"
-
-
-def header_shift(height):
-    # The face indicator ends near y=235 on MT2110. Keep the top of the
-    # numerals around y=270, even on shorter 1080-wide layout variants.
-    return max(120, 270 - height // 16)
-
-
-def make_layout(ratio, avoid_lock_icon=False):
-    r = ET.fromstring(base.layout(3, ratio))
-    if ratio != "20x9":
-        r.find("Wallpaper").set("src", f"default_lock_wallpaper_{ratio}.png")
-    lunar = next(
-        n.get("textExp") for n in r.findall("Text") if "@lc_month_text" in n.get("textExp", "")
-    )
-    for n in list(r):
-        if n.tag in ("DateTime", "Text"):
-            r.remove(n)
-    last = r.find("SupportPictorialButton")
-    r.remove(last)
-    height = round(1080 * int(ratio.split("x")[0]) / int(ratio.split("x")[1]))
-    scale = min(1, height / 2400)
-    shift = header_shift(height) * 2400 / height if avoid_lock_icon else 0
-    date_shift = shift + 10 * 2400 / height if avoid_lock_icon else 0
-
-    def cy(y):
-        return f"#screen_height*{y / 2400:.8f}"
-
-    def txt(x, y, size, color=INK, align="center", font=HEAVY, show=None, fmt=None, expr=None):
-        a = {
-            "x": str(x),
-            "y": cy(y),
-            "size": str(round(size * scale)),
-            "align": align,
-            "alignV": "center",
-            "color": color,
-            "typeface": font,
-        }
-        if show:
-            a["visibility"] = show
-        if fmt:
-            a["format"] = fmt
-        else:
-            a["textExp"] = expr
-        return ET.SubElement(r, "DateTime" if fmt else "Text", a)
-
-    def img(name, x, y, w, h, show=None):
-        a = {
-            "src": "lc_" + name + ".png",
-            "x": str(x),
-            "y": cy(y) + "-" + str(h // 2),
-            "w": str(w),
-            "h": str(h),
-        }
-        if show:
-            a["visibility"] = show
-        ET.SubElement(r, "Image", a)
-
-    # Give localized weekday names their own full-width row.
-    txt(540, 246 + shift, 256, show="#time_format", fmt="HH:mm")
-    txt(540, 246 + shift, 256, show="not(#time_format)", fmt="hh:mm")
-    txt(969, 293 + shift, 44, show="not(#time_format)", expr="ifelse(#ampm,'下午','上午')")
-    txt(540, 411 + shift, 104, "#A3201B", fmt="EEEE")
-    txt(540, 510 + date_shift, 68, font=BOLD, fmt="yyyy年M月d日")
-    img("grain", 270, 1640, 540, 100)
-    for visible, color in [("le(#lc_album,2)", "#FFFFFF"), ("eq(#lc_album,3)", INK)]:
-        for leap, size in [(0, 220), (1, 184)]:
-            txt(540, 1888, size, color, show=f"{visible}*eq(#month_lunar_leap,{leap})", expr=lunar)
-    # Local style numbers: 0 normal, 1 low, 2 charging, 3 full.
-    # Prefer OS charging/full states even at <20%. Ignore unavailable data.
-    ET.SubElement(
-        r,
-        "Var",
-        name="lc_power",
-        type="number",
-        expression="ifelse(eq(#battery_state,3),3,eq(#battery_state,1),2,lt(#battery_level,20),1,0)",
-    )
-    battery_y = 618 + date_shift
-    for st, w, variant in [
-        (0, 298, "lt"),
-        (0, 338, "eq"),
-        (1, 458, None),
-        (2, 458, "lt"),
-        (2, 498, "eq"),
-        (3, 498, None),
-    ]:
-        show = f"ge(#battery_level,1)*le(#battery_level,100)*eq(#lc_power,{st})"
-        if variant:
-            show += f"*{variant}(#battery_level,100)"
-        x = (1080 - w) // 2
-        img(f"b{st}w{w}", x, battery_y, w, 100, show)
-        img(f"fill{st}", x + 36, battery_y, "max(1,round(#battery_level*0.6))", 28, show)
-        if st:
-            img(f"mark{st}", x + 28, battery_y, 84, 44, show)
-        txt(
-            671 if st else 591,
-            battery_y,
-            68,
-            "#FFFFFF",
-            "center",
-            BOLD,
-            show,
-            expr="int(#battery_level)+'%'",
-        )
-    r.append(last)
-    ET.indent(r)
-    return base.xml(r)
 
 
 def scaled_name(raw, preview):
@@ -137,7 +29,7 @@ def scaled_name(raw, preview):
         return f"{int(preview)}-{im.width}x{im.height}"
 
 
-def prepare(work, paths, fonts, avoid_lock_icon=False):
+def prepare(work, paths, fonts):
     """Recreate the unshaded album crops used in the original design study."""
     frames = work / "frames"
     frames.mkdir()
@@ -197,18 +89,18 @@ def prepare(work, paths, fonts, avoid_lock_icon=False):
         check=True,
         cwd=work,
     )
-    subprocess.run(
-        [work / "render", str(int(avoid_lock_icon)), *sorted(sizes)], check=True, cwd=work
-    )
+    return sorted(sizes)
 
 
-def package(work, title, avoid_lock_icon=False):
+def package(work, title, avoid_lock_icon=False, style="S", inks=CLASSIC_INKS):
     art = work / "art"
 
     def replace_lock(name, raw):
         if name.endswith("/manifest.xml"):
             ratio = Path(name).parent.name
-            return make_layout("20x9" if ratio == "advance" else ratio, avoid_lock_icon)
+            return make_layout(
+                "20x9" if ratio == "advance" else ratio, avoid_lock_icon, style, inks
+            )
         if name == "advance/lockInfo.xml":
             root = ET.fromstring(raw)
             root.find("name").text = title
@@ -232,10 +124,15 @@ def package(work, title, avoid_lock_icon=False):
 
     def outer(name, raw):
         if name == "themeInfo.xml":
-            root = ET.fromstring(base.metadata(raw, title, 3))
+            root = ET.fromstring(base.metadata(raw, title, len(inks)))
             root.find(
                 "Description"
             ).text = "三张照片亮屏轮换，大字农历与电量胶囊。仅混搭锁屏，上滑解锁。个人实测包。"
+            if len(inks) != 3:
+                summary = "单张照片" if len(inks) == 1 else f"{len(inks)} 张照片亮屏轮换"
+                root.find("Description").text = (
+                    summary + "，大字农历与电量胶囊。仅混搭锁屏，上滑解锁。个人实测包。"
+                )
             return base.xml(root)
         if name == base.LOCK:
             return base.rewrite(BytesIO(raw), replace_lock, extra())
@@ -248,9 +145,25 @@ def package(work, title, avoid_lock_icon=False):
     return base.rewrite(base.TEMPLATE, outer)
 
 
+def frame_path(index):
+    return "default_lock_wallpaper.png" if index == 1 else base.frame_name("20x9", index)
+
+
+def album_inks(work, count):
+    """Pick lunar ink from the actual crop, keeping it stable across screen ratios."""
+    from PIL import ImageStat
+
+    inks = []
+    for idx in range(1, count + 1):
+        with Image.open(work / "frames" / frame_path(idx)) as im:
+            light = ImageStat.Stat(im.crop((76, 1780, 1004, 1996)).convert("L")).mean[0]
+            inks.append(INK if light >= 130 else "#FFFFFF")
+    return tuple(inks)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("photos", nargs=3, type=Path, help="Three photos in wake order")
+    parser.add_argument("photos", nargs="+", type=Path, help="Photos in wake order")
     parser.add_argument(
         "--fonts",
         type=Path,
@@ -263,8 +176,14 @@ def main():
         help="Reserve space for the MT2110 lock and face indicators",
     )
     parser.add_argument("--title")
+    parser.add_argument("--style", choices=list(STYLES), help="Choose a layout with icon clearance")
     args = parser.parse_args()
-    default_title = "三景稻穗留顶" if args.avoid_lock_icon else "三景稻穗居中"
+    if not args.style and len(args.photos) != 3:
+        parser.error("Use --style S for a different album size")
+    style = args.style or "S"
+    avoid = bool(args.style or args.avoid_lock_icon)
+    prefix = "三景" if len(args.photos) == 3 else f"{len(args.photos)}景"
+    default_title = prefix + STYLES[style].TITLE if avoid else "三景稻穗居中"
     title = default_title if args.title is None else args.title.strip()
     if not title or "/" in title or "\\" in title or not title.isprintable():
         parser.error("Provide a printable theme title without path separators")
@@ -277,8 +196,11 @@ def main():
     output.mkdir(mode=0o700, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         work = Path(tmp)
-        prepare(work, args.photos, args.fonts, args.avoid_lock_icon)
-        data = package(work, title, args.avoid_lock_icon)
+        sizes = prepare(work, args.photos, args.fonts)
+        inks = album_inks(work, len(args.photos)) if args.style else CLASSIC_INKS
+        flags = "".join("1" if ink == INK else "0" for ink in inks)
+        subprocess.run([work / "render", str(int(avoid)), flags, *sizes], check=True, cwd=work)
+        data = package(work, title, avoid, style, inks)
         with ZipFile(BytesIO(data)) as theme:
             if theme.testzip():
                 raise ValueError("Invalid theme archive")

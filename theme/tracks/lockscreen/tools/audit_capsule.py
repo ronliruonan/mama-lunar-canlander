@@ -1,4 +1,4 @@
-"""Check the three-photo preset and simulate its display conditions without a device."""
+"""Check a capsule theme and simulate its display conditions without a device."""
 
 import argparse
 import ast
@@ -9,8 +9,10 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 
-from build_capsule_theme import FONTS, INK
+from build_capsule_theme import FONTS
 from build_photo_theme import LOCK
+from capsule_layout import INK
+from capsule_styles import STYLES
 from PIL import Image
 
 
@@ -74,7 +76,8 @@ def check_centered(root, height, avoid_lock_icon):
             assert node.get("y") == top
 
 
-def audit(out, legacy_row=False, avoid_lock_icon=False):
+def audit(out, legacy_row=False, avoid_lock_icon=False, style=None, count=3):
+    assert count >= 1
     nchecks = 0
     with ZipFile(out) as z, ZipFile(BytesIO(z.read(LOCK))) as lock:
         assert len(set(lock.namelist())) == len(lock.namelist())
@@ -94,7 +97,7 @@ def audit(out, legacy_row=False, avoid_lock_icon=False):
             ratio = file.split("/")[-2] if file.count("/") > 1 else "20x9"
             h, w = map(int, ratio.split("x"))
             if not legacy_row:
-                check_centered(root, round(1080 * h / w), avoid_lock_icon)
+                check_centered(root, round(1080 * h / w), avoid_lock_icon or style == "S")
             for n in root:
                 for attr in ("src", "typeface"):
                     if attr in n.attrib:
@@ -102,27 +105,27 @@ def audit(out, legacy_row=False, avoid_lock_icon=False):
             frames = [root.find("Wallpaper").get("src")] + [
                 v.get("src") for v in root.findall("Image") if v.get("src").startswith("lcphoto")
             ]
-            assert len(frames) == 3
+            assert len(frames) == len(set(frames)) == count
             for f in frames:
                 raw = lock.read("advance/" + f)
                 with Image.open(BytesIO(raw)) as im:
                     assert im.size == (1080, round(1080 * h / w))
                     im.verify()
             context = {"lc_album": 0}
-            nxt = expr(
-                root.find("ExternalCommands/Trigger[@action='resume']/VariableCommand").get(
-                    "expression"
-                )
-            )
-            for idx in [1, 2, 3, 1]:
-                context["lc_album"] = nxt(context)
-                assert context["lc_album"] == idx
+            wake = root.find("ExternalCommands/Trigger[@action='resume']/VariableCommand")
+            assert (wake is not None) == (count > 1)
+            if wake is not None:
+                nxt = expr(wake.get("expression"))
+            for idx in [0, *range(1, count + 1), 1]:
+                if idx and wake is not None:
+                    context["lc_album"] = nxt(context)
+                    assert context["lc_album"] == idx
                 show = [
                     v.get("src")
                     for v in root.findall("Image")
                     if v.get("src").startswith("lcphoto") and expr(v.get("visibility"))(context)
                 ]
-                assert show == ([] if idx == 1 else [frames[idx - 1]])
+                assert show == ([] if idx <= 1 else [frames[idx - 1]])
                 for leap in (0, 1):
                     context["month_lunar_leap"] = leap
                     dates = [
@@ -131,9 +134,16 @@ def audit(out, legacy_row=False, avoid_lock_icon=False):
                         if "@lc_month_text" in n.get("textExp", "")
                         and expr(n.get("visibility"))(context)
                     ]
-                    assert len(dates) == 1 and dates[0].get("color") == (
-                        INK if idx == 3 else "#FFFFFF"
+                    assert len(dates) == 1
+                    if not style:
+                        assert dates[0].get("color") == (INK if idx == 3 else "#FFFFFF")
+                    size = int(dates[0].get("size"))
+                    width = size * (4 + leap)
+                    x = int(dates[0].get("x"))
+                    left = (
+                        x - {"left": 0, "center": width / 2, "right": width}[dates[0].get("align")]
                     )
+                    assert 0 <= left and left + width <= 1080
             power = expr(root.find("Var[@name='lc_power']").get("expression"))
             layers = [
                 (n, expr(n.get("visibility")))
@@ -152,6 +162,10 @@ def audit(out, legacy_row=False, avoid_lock_icon=False):
                     assert c["lc_power"] == mode
                     assert len(active) == (4 if mode else 3)
                     bg, fill, *markers, t = active
+                    assert 0 <= int(bg.get("x")) <= 1080 - int(bg.get("w"))
+                    assert int(t.get("x")) == int(bg.get("x")) + int(bg.get("w")) // 2 + (
+                        131 if mode else 51
+                    )
                     assert bg.get("src").startswith("lc_b" + str(mode) + "w")
                     assert fill.get("src") == f"lc_fill{mode}.png"
                     assert expr(fill.get("w"))(c) == max(1, round(level * 0.6))
@@ -171,7 +185,9 @@ def audit(out, legacy_row=False, avoid_lock_icon=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("theme", type=Path)
+    parser.add_argument("--count", type=int, default=3)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--style", choices=list(STYLES))
     mode.add_argument(
         "--avoid-lock-icon", action="store_true", help="Check the MT2110 icon clearance preset"
     )
@@ -183,4 +199,4 @@ if __name__ == "__main__":
     if not __debug__:
         parser.error("Run without -O so assertions are enabled")
     args = parser.parse_args()
-    audit(args.theme, args.legacy_row, args.avoid_lock_icon)
+    audit(args.theme, args.legacy_row, args.avoid_lock_icon, args.style, args.count)

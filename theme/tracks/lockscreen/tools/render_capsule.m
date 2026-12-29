@@ -275,14 +275,15 @@ void icons(int s) {
 
     savePNG(b, F(@"lc_mark%d", s));
 }
-// Tuned for the tested order. The second date straddles the sky and the dark disc.
-void frame(NSString *file, BOOL avoidLock) {
+// The XML uses the same per-photo ink decision as this local contrast pass.
+void frame(NSString *file, BOOL avoidLock, NSString *inks) {
     NSString *src = F(@"frames/%@", file);
     NSImage *im = [[NSImage alloc] initWithContentsOfFile:src];
     height = [im.representations.firstObject pixelsHigh];
     NSBitmapImageRep *b = start(1080, height);
     photo(src, 0, 0, 1080, height, 0);
-    int p = [file hasPrefix:@"lcphoto2"] ? 1 : ([file hasPrefix:@"lcphoto3"] ? 2 : 0);
+    int index = [file hasPrefix:@"lcphoto"] ? [[file substringFromIndex:7] intValue] : 1;
+    BOOL darkInk = [inks characterAtIndex:index - 1] == '1';
     double factor = height / 2400.;
     int shift = avoidLock ? MAX(120, 270 - (int)height / 16) : 0;
     int dateShift = avoidLock ? shift + 10 : 0;
@@ -290,16 +291,16 @@ void frame(NSString *file, BOOL avoidLock) {
     if (avoidLock) {
         veil(b, 215, 865, round(356 * factor) + shift, round(464 * factor) + shift, YES);
         veil(b, 265, 815, round(469 * factor) + dateShift, round(549 * factor) + dateShift, YES);
-    } else if (p == 1) {
+    } else if (index == 2) {
         // A single feathered pass on the date instead of the mockup's two passes.
         veil(b, 265, 815, round(469 * factor), round(549 * factor), YES);
     } else {
         veil(b, 51, 1030, round(389 * factor), round(558 * factor), YES);
-        if (p == 2)
+        if (darkInk)
             veil(b, 332, 760, round(370 * factor), round(534 * factor), YES);
     }
     veil(b, 284, 796, round(1598 * factor), round(1682 * factor), NO);
-    if (p == 2)
+    if (darkInk)
         veil(b, 300, 715, round(1780 * factor), round(1930 * factor), YES);
     else
         veil(b, 76, 1004, round(1780 * factor), round(1996 * factor), NO);
@@ -312,7 +313,7 @@ void frame(NSString *file, BOOL avoidLock) {
         finish(b, F(@"art/%@", file));
 }
 // Store thumbnail only. Static samples never go into a runtime wallpaper.
-void preview(BOOL avoidLock) {
+void preview(BOOL avoidLock, BOOL darkInk) {
     height = 2400;
     NSBitmapImageRep *b = start(1080, height);
     photo(@"art/default_lock_wallpaper.png", 0, 0, 1080, height, 0);
@@ -322,7 +323,7 @@ void preview(BOOL avoidLock) {
     type(@"农历", HEAVY, 84, 540, 1640, .5, 10, 0xffedc0);
     sprig(413, 1640, -1, 0xffedc0);
     sprig(667, 1640, 1, 0xffedc0);
-    type(@"九月二十", HEAVY, 220, 540, 1888, .5, 4, WHITE);
+    type(@"九月二十", HEAVY, 220, 540, 1888, .5, 4, darkInk ? INK : WHITE);
     int left = 391, x = left + 28, y = avoidLock ? 748 : 618, width = 298;
     box(left, y - 50, width, 100, 50, 0x141414, .60);
     NSBezierPath *border =
@@ -357,7 +358,7 @@ void scaled(NSString *spec) {
 }
 int main(int argc, const char **argv) {
     @autoreleasepool {
-        if (argc < 2)
+        if (argc < 3)
             return 1;
         BOOL avoidLock = atoi(argv[1]) != 0;
         for (NSString *weight in @[ @"Bold", @"Heavy" ]) {
@@ -386,11 +387,11 @@ int main(int argc, const char **argv) {
         for (NSString *file in [NSFileManager.defaultManager contentsOfDirectoryAtPath:@"frames"
                                                                                  error:nil]) {
             @autoreleasepool {
-                frame(file, avoidLock);
+                frame(file, avoidLock, [NSString stringWithUTF8String:argv[2]]);
             }
         }
-        preview(avoidLock);
-        for (int i = 2; i < argc; i++) {
+        preview(avoidLock, argv[2][0] == '1');
+        for (int i = 3; i < argc; i++) {
             @autoreleasepool {
                 scaled([NSString stringWithUTF8String:argv[i]]);
             }
