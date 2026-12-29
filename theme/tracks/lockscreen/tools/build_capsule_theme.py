@@ -23,7 +23,13 @@ HEAVY = "lc_heavy.otf"
 BOLD = "lc_bold.otf"
 
 
-def make_layout(ratio):
+def header_shift(height):
+    # The face indicator ends near y=235 on MT2110. Keep the top of the
+    # numerals around y=270, even on shorter 1080-wide layout variants.
+    return max(120, 270 - height // 16)
+
+
+def make_layout(ratio, avoid_lock_icon=False):
     r = ET.fromstring(base.layout(3, ratio))
     if ratio != "20x9":
         r.find("Wallpaper").set("src", f"default_lock_wallpaper_{ratio}.png")
@@ -37,6 +43,8 @@ def make_layout(ratio):
     r.remove(last)
     height = round(1080 * int(ratio.split("x")[0]) / int(ratio.split("x")[1]))
     scale = min(1, height / 2400)
+    shift = header_shift(height) * 2400 / height if avoid_lock_icon else 0
+    date_shift = shift + 10 * 2400 / height if avoid_lock_icon else 0
 
     def cy(y):
         return f"#screen_height*{y / 2400:.8f}"
@@ -72,11 +80,11 @@ def make_layout(ratio):
         ET.SubElement(r, "Image", a)
 
     # Give localized weekday names their own full-width row.
-    txt(540, 246, 256, show="#time_format", fmt="HH:mm")
-    txt(540, 246, 256, show="not(#time_format)", fmt="hh:mm")
-    txt(969, 293, 44, show="not(#time_format)", expr="ifelse(#ampm,'下午','上午')")
-    txt(540, 411, 104, "#A3201B", fmt="EEEE")
-    txt(540, 510, 68, font=BOLD, fmt="yyyy年M月d日")
+    txt(540, 246 + shift, 256, show="#time_format", fmt="HH:mm")
+    txt(540, 246 + shift, 256, show="not(#time_format)", fmt="hh:mm")
+    txt(969, 293 + shift, 44, show="not(#time_format)", expr="ifelse(#ampm,'下午','上午')")
+    txt(540, 411 + shift, 104, "#A3201B", fmt="EEEE")
+    txt(540, 510 + date_shift, 68, font=BOLD, fmt="yyyy年M月d日")
     img("grain", 270, 1640, 540, 100)
     for visible, color in [("le(#lc_album,2)", "#FFFFFF"), ("eq(#lc_album,3)", INK)]:
         for leap, size in [(0, 220), (1, 184)]:
@@ -90,7 +98,7 @@ def make_layout(ratio):
         type="number",
         expression="ifelse(eq(#battery_state,3),3,eq(#battery_state,1),2,lt(#battery_level,20),1,0)",
     )
-    battery_y = 618
+    battery_y = 618 + date_shift
     for st, w, variant in [
         (0, 298, "lt"),
         (0, 338, "eq"),
@@ -129,7 +137,7 @@ def scaled_name(raw, preview):
         return f"{int(preview)}-{im.width}x{im.height}"
 
 
-def prepare(work, paths, fonts):
+def prepare(work, paths, fonts, avoid_lock_icon=False):
     """Recreate the unshaded album crops used in the original design study."""
     frames = work / "frames"
     frames.mkdir()
@@ -189,16 +197,18 @@ def prepare(work, paths, fonts):
         check=True,
         cwd=work,
     )
-    subprocess.run([work / "render", *sorted(sizes)], check=True, cwd=work)
+    subprocess.run(
+        [work / "render", str(int(avoid_lock_icon)), *sorted(sizes)], check=True, cwd=work
+    )
 
 
-def package(work, title):
+def package(work, title, avoid_lock_icon=False):
     art = work / "art"
 
     def replace_lock(name, raw):
         if name.endswith("/manifest.xml"):
             ratio = Path(name).parent.name
-            return make_layout("20x9" if ratio == "advance" else ratio)
+            return make_layout("20x9" if ratio == "advance" else ratio, avoid_lock_icon)
         if name == "advance/lockInfo.xml":
             root = ET.fromstring(raw)
             root.find("name").text = title
@@ -247,9 +257,15 @@ def main():
         required=True,
         help="Source Han Sans CN Bold, Heavy and license directory",
     )
-    parser.add_argument("--title", default="三景稻穗居中")
+    parser.add_argument(
+        "--avoid-lock-icon",
+        action="store_true",
+        help="Reserve space for the MT2110 lock and face indicators",
+    )
+    parser.add_argument("--title")
     args = parser.parse_args()
-    title = args.title.strip()
+    default_title = "三景稻穗留顶" if args.avoid_lock_icon else "三景稻穗居中"
+    title = default_title if args.title is None else args.title.strip()
     if not title or "/" in title or "\\" in title or not title.isprintable():
         parser.error("Provide a printable theme title without path separators")
     if hashlib.sha256(base.TEMPLATE.read_bytes()).hexdigest() != base.TEMPLATE_SHA:
@@ -261,8 +277,8 @@ def main():
     output.mkdir(mode=0o700, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         work = Path(tmp)
-        prepare(work, args.photos, args.fonts)
-        data = package(work, title)
+        prepare(work, args.photos, args.fonts, args.avoid_lock_icon)
+        data = package(work, title, args.avoid_lock_icon)
         with ZipFile(BytesIO(data)) as theme:
             if theme.testzip():
                 raise ValueError("Invalid theme archive")

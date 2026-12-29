@@ -51,24 +51,30 @@ def expr(src):
     return tree(ast.parse(src.replace("#", ""), mode="eval").body)
 
 
-def check_centered(root, height):
+def check_centered(root, height, avoid_lock_icon):
     scale = min(1, height / 2400)
+    offset = max(120, 270 - height // 16) if avoid_lock_icon else 0
+    date_offset = offset + 10 if avoid_lock_icon else 0
     assert root.find("Image[@src='lc_bar.png']") is None
     for node, (cy, size) in zip(
         root.findall("DateTime"), [(246, 256), (246, 256), (411, 104), (510, 68)]
     ):
         assert node.get("align") == node.get("alignV") == "center"
         assert node.get("x") == "540" and int(node.get("size")) == round(size * scale)
-        assert node.get("y") == f"#screen_height*{cy / 2400:.8f}"
+        extra = date_offset if cy == 510 else offset
+        assert node.get("y") == f"#screen_height*{cy / 2400 + extra / height:.8f}"
+        if avoid_lock_icon and cy == 246:
+            # Measured icon envelope ends around y=235; allow for taller digits.
+            assert cy * height / 2400 + extra - int(node.get("size")) * 0.4 >= 260
     for node in root:
         if "#battery_level" in node.get("visibility", ""):
-            top = f"#screen_height*{618 / 2400:.8f}"
+            top = f"#screen_height*{618 / 2400 + date_offset / height:.8f}"
             if node.tag == "Image":
                 top += f"-{int(node.get('h')) // 2}"
             assert node.get("y") == top
 
 
-def audit(out, legacy_row=False):
+def audit(out, legacy_row=False, avoid_lock_icon=False):
     nchecks = 0
     with ZipFile(out) as z, ZipFile(BytesIO(z.read(LOCK))) as lock:
         assert len(set(lock.namelist())) == len(lock.namelist())
@@ -88,7 +94,7 @@ def audit(out, legacy_row=False):
             ratio = file.split("/")[-2] if file.count("/") > 1 else "20x9"
             h, w = map(int, ratio.split("x"))
             if not legacy_row:
-                check_centered(root, round(1080 * h / w))
+                check_centered(root, round(1080 * h / w), avoid_lock_icon)
             for n in root:
                 for attr in ("src", "typeface"):
                     if attr in n.attrib:
@@ -165,7 +171,11 @@ def audit(out, legacy_row=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("theme", type=Path)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--avoid-lock-icon", action="store_true", help="Check the MT2110 icon clearance preset"
+    )
+    mode.add_argument(
         "--legacy-row",
         action="store_true",
         help="Skip centered layout checks for the original side-by-side preset",
@@ -173,4 +183,4 @@ if __name__ == "__main__":
     if not __debug__:
         parser.error("Run without -O so assertions are enabled")
     args = parser.parse_args()
-    audit(args.theme, args.legacy_row)
+    audit(args.theme, args.legacy_row, args.avoid_lock_icon)

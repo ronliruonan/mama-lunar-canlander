@@ -276,7 +276,7 @@ void icons(int s) {
     savePNG(b, F(@"lc_mark%d", s));
 }
 // Tuned for the tested order. The second date straddles the sky and the dark disc.
-void frame(NSString *file) {
+void frame(NSString *file, BOOL avoidLock) {
     NSString *src = F(@"frames/%@", file);
     NSImage *im = [[NSImage alloc] initWithContentsOfFile:src];
     height = [im.representations.firstObject pixelsHigh];
@@ -284,8 +284,13 @@ void frame(NSString *file) {
     photo(src, 0, 0, 1080, height, 0);
     int p = [file hasPrefix:@"lcphoto2"] ? 1 : ([file hasPrefix:@"lcphoto3"] ? 2 : 0);
     double factor = height / 2400.;
-    veil(b, 130, 950, round(144 * factor), round(371 * factor), YES);
-    if (p == 1) {
+    int shift = avoidLock ? MAX(120, 270 - (int)height / 16) : 0;
+    int dateShift = avoidLock ? shift + 10 : 0;
+    veil(b, 130, 950, round(144 * factor) + shift, round(371 * factor) + shift, YES);
+    if (avoidLock) {
+        veil(b, 215, 865, round(356 * factor) + shift, round(464 * factor) + shift, YES);
+        veil(b, 265, 815, round(469 * factor) + dateShift, round(549 * factor) + dateShift, YES);
+    } else if (p == 1) {
         // A single feathered pass on the date instead of the mockup's two passes.
         veil(b, 265, 815, round(469 * factor), round(549 * factor), YES);
     } else {
@@ -298,7 +303,7 @@ void frame(NSString *file) {
         veil(b, 300, 715, round(1780 * factor), round(1930 * factor), YES);
     else
         veil(b, 76, 1004, round(1780 * factor), round(1996 * factor), NO);
-    blurUnder(b, NSMakeRect(391, height - round(618 * factor) - 50, 298, 100));
+    blurUnder(b, NSMakeRect(391, height - round(618 * factor) - dateShift - 50, 298, 100));
 
     // The sample is rendered separately. Real date, time and level stay live.
     if ([file isEqualToString:@"default_lock_wallpaper.png"])
@@ -307,18 +312,18 @@ void frame(NSString *file) {
         finish(b, F(@"art/%@", file));
 }
 // Store thumbnail only. Static samples never go into a runtime wallpaper.
-void preview(void) {
+void preview(BOOL avoidLock) {
     height = 2400;
     NSBitmapImageRep *b = start(1080, height);
     photo(@"art/default_lock_wallpaper.png", 0, 0, 1080, height, 0);
-    type(@"10:30", HEAVY, 256, 540, 246, .5, -6, INK);
-    type(@"星期四", HEAVY, 104, 540, 411, .5, 0, 0xa3201b);
-    type(@"2026年10月29日", THICK, 68, 540, 510, .5, 0, INK);
+    type(@"10:30", HEAVY, 256, 540, avoidLock ? 366 : 246, .5, -6, INK);
+    type(@"星期四", HEAVY, 104, 540, avoidLock ? 531 : 411, .5, 0, 0xa3201b);
+    type(@"2026年10月29日", THICK, 68, 540, avoidLock ? 640 : 510, .5, 0, INK);
     type(@"农历", HEAVY, 84, 540, 1640, .5, 10, 0xffedc0);
     sprig(413, 1640, -1, 0xffedc0);
     sprig(667, 1640, 1, 0xffedc0);
     type(@"九月二十", HEAVY, 220, 540, 1888, .5, 4, WHITE);
-    int left = 391, x = left + 28, y = 618, width = 298;
+    int left = 391, x = left + 28, y = avoidLock ? 748 : 618, width = 298;
     box(left, y - 50, width, 100, 50, 0x141414, .60);
     NSBezierPath *border =
         [NSBezierPath bezierPathWithRoundedRect:NSMakeRect(left + .5, height - y - 49.5, width - 1, 99)
@@ -352,6 +357,9 @@ void scaled(NSString *spec) {
 }
 int main(int argc, const char **argv) {
     @autoreleasepool {
+        if (argc < 2)
+            return 1;
+        BOOL avoidLock = atoi(argv[1]) != 0;
         for (NSString *weight in @[ @"Bold", @"Heavy" ]) {
             NSString *name = F(@"SourceHanSansCN-%@", weight);
             NSURL *u = [NSURL fileURLWithPath:[[NSFileManager.defaultManager currentDirectoryPath]
@@ -378,11 +386,11 @@ int main(int argc, const char **argv) {
         for (NSString *file in [NSFileManager.defaultManager contentsOfDirectoryAtPath:@"frames"
                                                                                  error:nil]) {
             @autoreleasepool {
-                frame(file);
+                frame(file, avoidLock);
             }
         }
-        preview();
-        for (int i = 1; i < argc; i++) {
+        preview(avoidLock);
+        for (int i = 2; i < argc; i++) {
             @autoreleasepool {
                 scaled([NSString stringWithUTF8String:argv[i]]);
             }
