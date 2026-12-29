@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f5ef">
-  <meta name="description" content="六款大字农历锁屏的静态设计展。切换三张生活照片，看不同排版如何呈现时间与农历。">
+  <meta name="description" content="朝夕六款大字农历锁屏与 Muse 四款静态概念设计。换图对比，点开看细节。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="朝夕 · 六款农历锁屏设计">
-  <meta property="og:description" content="从天光到雾窗，换一张照片，看看你喜欢哪种排版。">
+  <meta property="og:title" content="朝夕 · 农历锁屏设计展｜含 Muse 四款概念设计">
+  <meta property="og:description" content="对比朝夕六款锁屏，或走进 Muse 展区，看四种新的设计构想。">
   <meta property="og:image" content="https://ronliruonan.github.io/mama-lunar-canlander/overview.jpg">
   <meta property="og:image:alt" content="天光、月白、暗房、长卷、雾窗和晴天六款农历锁屏效果图">
-  <title>朝夕 · 六款农历锁屏设计</title>
+  <title>朝夕 · 农历锁屏设计展｜含 Muse 四款概念设计</title>
   <link rel="icon" href="sun.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gallery.css">
   <script src="gallery.js" defer></script>
 </head>
-<body>
+<body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="compare" viewBox="0 0 24 24">
       <rect x="2" y="3" width="8" height="18" rx="2"/><rect x="14" y="3" width="8" height="18" rx="2"/>
@@ -41,12 +41,15 @@
       </g>
     </symbol>
   </svg>
-  <div class="wrap">
+  <main class="wrap">
     <header>
       <h1><img width="54" height="46" src="sun.svg" alt="">朝夕<span>农历锁屏设计展</span></h1>
-      <button id="pair" class="action" aria-pressed="false" aria-controls="collection">
-        <svg class="icon" aria-hidden="true"><use href="#compare"/></svg><span>对比精选</span>
-      </button>
+      <nav class="exhibits" aria-label="展区导航">
+        <a id="muse-link" class="action" href="#muse">Muse 展区<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button id="pair" class="action" aria-pressed="false" aria-controls="collection">
+          <svg class="icon" aria-hidden="true"><use href="#compare"/></svg><span>对比精选</span>
+        </button>
+      </nav>
     </header>
 
     <section class="controls" aria-label="预览设置">
@@ -66,7 +69,7 @@
       </div>
     </section>
 
-    <main class="grid" id="collection" aria-label="锁屏款式">
+    <section class="grid" id="collection" aria-label="朝夕六款锁屏">
       <a class="card" href="img/1-1.jpg" data-style="1">
         <span class="screen"><img src="thumb/1-1.jpg" width="540" height="1200" alt="天光 · 屋檐"></span>
         <span class="caption"><small>01</small><strong>天光</strong><em><svg class="icon" aria-hidden="true"><use href="#star"/></svg>精选</em></span>
@@ -97,17 +100,49 @@
         <span class="caption"><small>06</small><strong>晴天</strong></span>
         <span class="note">方格纸上的拍立得</span>
       </a>
-    </main>
+    </section>
 
-    <footer>
+    <footer class="overview-info">
       <span>点选款式放大<span class="keyboard-tip">，使用方向键切换款式和照片</span>。</span>
       <a id="overview" href="overview.jpg" download="朝夕-六款锁屏总览.jpg">保存六款总览 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></a>
       <span>静态效果图　·　1080 × 2400　·　图标位置为模拟</span>
     </footer>
     <noscript>开启 JavaScript 后可以切换照片和对比款式。</noscript>
-  </div>
 
-  <dialog aria-labelledby="name">
+    <section id="muse" aria-labelledby="muse-heading" tabindex="-1">
+      <div class="muse-head">
+        <div>
+          <h2 id="muse-heading">Muse <span>四款静态概念图</span></h2>
+          <p>点选一款放大，看看纸张、月相、几何与玻璃如何衬托农历。</p>
+        </div>
+        <a id="muse-original" class="action" href="muse.png" target="_blank" rel="noopener">查看完整原稿<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="muse-grid">
+        <a class="muse-card" href="muse.png" data-design="E">
+          <span class="muse-frame"><img src="muse.png" loading="lazy" decoding="async" width="2560" height="1600" alt="旧式挂历的纸页上竖排朱红色大字"></span>
+          <span class="muse-label"><b>E</b>撕历巨字</span>
+        </a>
+        <a class="muse-card" href="muse.png" data-design="F">
+          <span class="muse-frame"><img src="muse.png" loading="lazy" decoding="async" width="2560" height="1600" alt="金色满月托起时钟，右侧竖排农历"></span>
+          <span class="muse-label"><b>F</b>月相夜幕</span>
+        </a>
+        <a class="muse-card" href="muse.png" data-design="G">
+          <span class="muse-frame"><img src="muse.png" loading="lazy" decoding="async" width="2560" height="1600" alt="倾斜时钟与红黄蓝几何色块"></span>
+          <span class="muse-label"><b>G</b>包豪斯撞色</span>
+        </a>
+        <a class="muse-card" href="muse.png" data-design="H">
+          <span class="muse-frame"><img src="muse.png" loading="lazy" decoding="async" width="2560" height="1600" alt="照片下方的半透明面板上呈现时间与农历"></span>
+          <span class="muse-label"><b>H</b>照片毛玻璃</span>
+        </a>
+      </div>
+      <div class="muse-end">
+        <span>Muse 原稿　·　2560 × 1600</span>
+        <a href="#top">返回朝夕六款<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="style-viewer" aria-labelledby="name">
     <div class="viewer">
       <button class="closer" aria-label="关闭预览" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
       <a id="big" target="_blank" rel="noopener" title="打开高清效果图"><span class="screen"><img width="1080" height="2400" alt=""></span></a>
@@ -127,6 +162,20 @@
           <a id="full" target="_blank" rel="noopener">查看原图</a>
           <button id="next">下一款<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="muse-viewer" aria-labelledby="muse-name">
+    <div class="muse-zoom">
+      <div class="muse-toolbar">
+        <h3 id="muse-name" aria-live="polite"></h3>
+        <button id="muse-close" aria-label="关闭概念图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <span class="muse-frame"><img width="2560" height="1600" alt=""></span>
+      <div class="arrows">
+        <button id="muse-prev"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>上一款</button>
+        <a href="muse.png" target="_blank" rel="noopener">完整原稿</a>
+        <button id="muse-next">下一款<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </div>
   </dialog>

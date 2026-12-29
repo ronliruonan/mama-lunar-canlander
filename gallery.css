@@ -135,3 +135,83 @@ h2 { font: 900 2.5rem/1.4 var(--serif); letter-spacing: .06em; margin: 6px 0 }
   #overview { order: -1 }
 }
 #pair { scroll-margin-block-start: 100px }
+
+/* The original Muse sheet stays intact. Only the viewport moves. */
+.exhibits, #muse-link, .muse-head, #muse-heading, #muse-original, .muse-label,
+.muse-end, .muse-end a, .muse-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.exhibits { flex-wrap: wrap }
+#muse-link, #muse-original, .muse-end a { min-height: 44px; justify-content: center }
+#muse-link { background: #262b3c; border-color: transparent; color: white }
+#muse-link svg { transform: rotate(90deg) }
+#muse {
+  margin: clamp(18px, 2.4vw, 46px) calc(-1 * var(--gutter)) 0;
+  padding: clamp(25px, 3vw, 55px) var(--gutter) 0;
+  background: linear-gradient(#eeeadf, var(--paper));
+  border-top: 1px solid #dbd7cc;
+  color: #20263a;
+}
+#muse:focus { outline: none }
+.muse-head, .muse-end, .muse-toolbar { justify-content: space-between; flex-wrap: wrap }
+#muse-heading { letter-spacing: -.035em; font: italic 500 clamp(40px, 4vw, 64px)/1.1 Georgia, var(--serif) }
+#muse-heading span { font: 550 clamp(15px, 1.35vw, 21px)/1.35 var(--sans); letter-spacing: .04em; margin: 5px 0 0 6px }
+.muse-head p { color: var(--sub); font-size: .94rem; margin-top: 10px }
+#muse-original { border-color: #b9b8b0 }
+#muse-original svg { transform: rotate(-45deg) }
+.muse-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: clamp(840px, 127vh, 1400px);
+  gap: clamp(20px, 2.4vw, 46px);
+  margin: clamp(20px, 2.5vw, 40px) auto;
+}
+.muse-card { cursor: zoom-in; border-radius: 12px }
+[data-design="E"] { --left: 50; --tone: #b73817 }
+[data-design="F"] { --left: 679; --tone: #0c2853 }
+[data-design="G"] { --left: 1308; --tone: #005cc6 }
+[data-design="H"] { --left: 1937; --tone: #9f5010 }
+.muse-frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 573 / 1302;
+  overflow: hidden;
+  border-radius: 8% / 3.52%;
+  box-shadow: 0 10px 20px -10px #4231184a;
+  background: #e4ded3;
+}
+/* Four 573 × 1302 viewports inside a single 2560 × 1600 artwork. */
+.muse-frame img {
+  position: absolute;
+  width: calc(100% * 2560 / 573);
+  height: auto;
+  left: calc(-100% * var(--left) / 573);
+  top: calc(-100% * 105 / 1302);
+}
+.muse-label { font-weight: 600; font-size: clamp(1rem, 1.4vw, 1.35rem); margin-top: 16px; letter-spacing: .045em }
+.muse-label b { width: 1.55em; line-height: 1.55; text-align: center; border-radius: .38em; font-size: .9em; background: var(--tone); color: white }
+.muse-end { border-top: 1px solid var(--line); font-size: .86rem; color: var(--sub); padding-top: 12px }
+.muse-end a { color: var(--accent); gap: 6px }
+.muse-end a svg { transform: rotate(-90deg) }
+#muse-viewer { border-radius: 18px }
+.muse-zoom { width: clamp(278px, 38vh, min(94vw, 596px)); width: min(94vw, max(278px, min(38dvh, 596px))); padding: 6px 15px }
+.muse-toolbar h3 { font-size: 1.08rem; margin: 0; color: var(--tone) }
+#muse-close { width: 44px; margin-right: -8px }
+.muse-zoom .arrows { margin-top: 10px; padding-top: 0; font-size: .875rem }
+#muse-prev svg { transform: rotate(180deg) }
+@media (hover: hover) {
+  #muse-link:hover { background: #40465b }
+  .muse-card:hover { color: var(--tone) }
+}
+@media (max-width: 759px) {
+  .muse-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px 14px; max-width: 540px }
+  .muse-label { font-size: .97rem; margin-top: 12px; gap: 7px }
+  .muse-head p { font-size: .875rem }
+}
+@media (max-width: 550px) {
+  .exhibits { width: 100% }
+  .exhibits .action { flex: 1 }
+  .muse-end { font-size: .78rem; gap: 4px }
+}

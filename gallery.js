@@ -5,7 +5,7 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const cards = all('.card');
 const tabs = all('.switches button');
 const choices = all('.choice button');
-const modal = $('dialog');
+const modal = $('#style-viewer');
 const scenes = tabs.map(button => button.textContent.trim());
 const styles = cards.map(card => ({
   id: Number(card.dataset.style),
@@ -139,13 +139,53 @@ modal.onclick = event => {
   if (event.target === modal) modal.close();
 };
 
+// The four Muse concepts are frames of a single sheet, independent of photo selection.
+const museModal = $('#muse-viewer');
+const museCards = all('.muse-card');
+let activeMuse = 0;
+
+function showMuse(index) {
+  stop();
+  activeMuse = (index + museCards.length) % museCards.length;
+  const card = museCards[activeMuse];
+  const img = museModal.querySelector('img');
+  const design = card.dataset.design;
+  museModal.dataset.design = design;
+  img.src = card.href;
+  img.alt = card.querySelector('img').alt;
+  const title = card.querySelector('.muse-label').textContent.slice(1);
+  $('#muse-name').textContent = 'Muse　' + design + ' · ' + title;
+  if (!museModal.open) museModal.showModal();
+}
+
+museCards.forEach((card, i) => {
+  card.onclick = event => {
+    if (!museModal.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showMuse(i);
+  };
+});
+$('#muse-prev').onclick = () => showMuse(activeMuse - 1);
+$('#muse-next').onclick = () => showMuse(activeMuse + 1);
+$('#muse-close').onclick = () => museModal.close();
+museModal.onclick = event => {
+  if (event.target === museModal) museModal.close();
+};
+
 document.addEventListener('keydown', event => {
   if (!event.key.startsWith('Arrow') || event.altKey || event.metaKey || event.ctrlKey) return;
   const horizontal = ['ArrowLeft', 'ArrowRight'].includes(event.key);
   const direction = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1;
-  if (modal.open) {
+  if (museModal.open) {
+    if (!horizontal) return;
+    showMuse(activeMuse + direction);
+  } else if (modal.open) {
     if (horizontal) changeStyle(direction);
     else detail(activeStyle, (activePhoto + direction + 2) % 3 + 1);
+  } else if (event.target.closest('#muse')) {
+    if (!horizontal) return;
+    const i = museCards.indexOf(event.target.closest('.muse-card'));
+    museCards[i === -1 ? 0 : (i + direction + museCards.length) % museCards.length].focus();
   } else if (horizontal) {
     stop();
     const total = paired ? 3 : 4;
@@ -158,6 +198,8 @@ document.addEventListener('keydown', event => {
 function fromUrl() {
   stop();
   if (modal.open) modal.close();
+  if (museModal.open) museModal.close();
+  if (location.hash === '#muse') return;
   const match = location.hash.match(/^#(pair|scene)(?:\/([1-3]))?$/);
   compare(match?.[1] === 'pair');
   select(match ? Number(match[2] || 1) : 0, false);
