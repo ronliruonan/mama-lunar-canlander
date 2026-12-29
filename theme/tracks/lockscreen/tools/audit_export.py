@@ -173,6 +173,33 @@ def audit_album(lock, names, count, only_20x9=False, smart=False, natural=False)
             "resume_on_device": "not tested by this script"}
 
 
+def lunar_values(root):
+    """Read normal month/day labels or the vertical calendar and its day stamp."""
+    arrays = root.findall("VarArray")
+    assert len(arrays) in (2, 3)
+    variables = [a.find("Vars/Var") for a in arrays]
+    assert variables[0].get("index") == "#month_lunar-1"
+    assert all(var.get("index") == "#date_lunar-1" for var in variables[1:])
+    values = [[n.get("value") for n in a.findall("Items/Item")] for a in arrays]
+    assert len(values[0]) == 12 and all(len(row) == 30 for row in values[1:])
+    if len(arrays) == 2:
+        date = next(n for n in root.findall("Text") if "@lc_month_text" in n.get("textExp", ""))
+        assert date.get("textExp") == "ifelse(#month_lunar_leap,'闰','')+@lc_month_text+@lc_day_text"
+        return values[0], values[1]
+
+    assert [v.get("name") for v in variables] == ["lc_mon", "lc_ten", "lc_unit"]
+    chars = ["@lc_mon", "月", "@lc_ten", "@lc_unit"]
+    column = root.findall("Text[@x='540']")
+    for leap in (0, 1):
+        row = [n.get("textExp") or n.get("text") for n in column
+               if n.get("visibility") == f"eq(#month_lunar_leap,{leap})"]
+        assert row == (["闰"] if leap else []) + chars
+    stamp = root.findall("Text[@x='879']")
+    assert [n.get("textExp") for n in stamp] == chars[-2:]
+    assert all(n.get("visibility") is None for n in stamp)
+    return [m + "月" for m in values[0]], [a + b for a, b in zip(values[1], values[2])]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path)
@@ -204,15 +231,7 @@ def main():
                 xml = lock.read(name)
                 root = ET.fromstring(xml)
                 assert b"NNNN" not in xml
-                arrays = root.findall("VarArray")
-                assert len(arrays) == 2
-                months = [n.get("value") for n in arrays[0].findall("Items/Item")]
-                days = [n.get("value") for n in arrays[1].findall("Items/Item")]
-                assert len(months) == 12 and len(days) == 30
-                assert arrays[0].find("Vars/Var").get("index") == "#month_lunar-1"
-                assert arrays[1].find("Vars/Var").get("index") == "#date_lunar-1"
-                date = next(n for n in root.findall("Text") if "@lc_month_text" in n.get("textExp", ""))
-                assert date.get("textExp") == "ifelse(#month_lunar_leap,'闰','')+@lc_month_text+@lc_day_text"
+                months, days = lunar_values(root)
                 if not (args.smart_colors or args.natural):
                     clocks = {n.get("format"): n.get("visibility") for n in root.findall("DateTime")}
                     if "mm" in clocks:

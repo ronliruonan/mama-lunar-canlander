@@ -67,13 +67,8 @@ def smart_center(photo, target):
     return (offset, 0.5) if horizontal else (0.5, offset)
 
 
-def prepare(work, paths, fonts, smart=False, preview_only=False):
-    """Recreate the unshaded album crops used in the original design study."""
-    frames = work / "frames"
-    frames.mkdir()
-    (work / "art").mkdir()
-    for filename in FONTS.values():
-        shutil.copyfile(fonts / filename, work / filename)
+def template_sizes(preview_only):
+    """Read the display ratios and preview sizes shared by both renderers."""
     with (
         ZipFile(base.TEMPLATE) as template,
         ZipFile(BytesIO(template.read(base.LOCK))) as lock,
@@ -94,10 +89,21 @@ def prepare(work, paths, fonts, smart=False, preview_only=False):
     if preview_only:
         ratios = {"20x9"}
         sizes = set()
+    return sorted(ratios), sorted(sizes)
+
+
+def prepare(work, paths, fonts, smart=False, preview_only=False):
+    """Recreate the unshaded album crops used in the original design study."""
+    frames = work / "frames"
+    frames.mkdir()
+    (work / "art").mkdir()
+    for filename in FONTS.values():
+        shutil.copyfile(fonts / filename, work / filename)
+    ratios, sizes = template_sizes(preview_only)
     for index, path in enumerate(paths, 1):
         with Image.open(path) as src:
             photo = ImageOps.exif_transpose(src).convert("RGB")
-        for ratio in sorted(ratios):
+        for ratio in ratios:
             h, w = map(int, ratio.split("x"))
             size = (1080, round(1080 * h / w))
             center = smart_center(photo, size) if smart else (0.5, 0.5)
@@ -132,18 +138,21 @@ def prepare(work, paths, fonts, smart=False, preview_only=False):
         check=True,
         cwd=work,
     )
-    return sorted(sizes)
+    return sizes
 
 
-def package(work, title, avoid_lock_icon=False, style="S", inks=CLASSIC_INKS):
+def package(
+    work, title, avoid_lock_icon=False, style="S", inks=CLASSIC_INKS, *, layouts=None
+):
     art = work / "art"
 
     def replace_lock(name, raw):
         if name.endswith("/manifest.xml"):
             ratio = Path(name).parent.name
-            return make_layout(
-                "20x9" if ratio == "advance" else ratio, avoid_lock_icon, style, inks
-            )
+            ratio = "20x9" if ratio == "advance" else ratio
+            if layouts is not None:
+                return layouts[ratio]
+            return make_layout(ratio, avoid_lock_icon, style, inks)
         if name == "advance/lockInfo.xml":
             root = ET.fromstring(raw)
             root.find("name").text = title
@@ -171,7 +180,11 @@ def package(work, title, avoid_lock_icon=False, style="S", inks=CLASSIC_INKS):
             root.find(
                 "Description"
             ).text = "三张照片亮屏轮换，大字农历与电量胶囊。仅混搭锁屏，上滑解锁。个人实测包。"
-            if len(inks) != 3:
+            if layouts is not None:
+                root.find("Description").text = (
+                    "三张照片亮屏轮换，动态时间、农历与电量。仅混搭锁屏，上滑解锁。个人测试版。"
+                )
+            elif len(inks) != 3:
                 summary = "单张照片" if len(inks) == 1 else f"{len(inks)} 张照片亮屏轮换"
                 root.find("Description").text = (
                     summary + "，大字农历与电量胶囊。仅混搭锁屏，上滑解锁。个人实测包。"
@@ -288,8 +301,8 @@ def render_style(work, folder, style, avoid, inks, sizes):
         shutil.copyfile(work / spec["file"], folder / spec["file"])
 
 
-def write_theme(work, out, title, avoid, style, inks):
-    data = package(work, title, avoid, style, inks)
+def write_theme(work, out, title, avoid, style, inks, *, layouts=None):
+    data = package(work, title, avoid, style, inks, layouts=layouts)
     with ZipFile(BytesIO(data)) as theme:
         if theme.testzip():
             raise ValueError("Invalid theme archive")
