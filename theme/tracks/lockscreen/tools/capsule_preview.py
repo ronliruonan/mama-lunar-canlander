@@ -46,7 +46,7 @@ def expr(src):
     return tree(ast.parse(src.replace("#", ""), mode="eval").body)
 
 
-def sample(manifest, idx, stress=False):
+def sample(manifest, idx, stress=False, height=2400):
     """Only the store preview and sidecars use fixture data."""
     root = ET.fromstring(manifest)
     ctx = {
@@ -55,7 +55,7 @@ def sample(manifest, idx, stress=False):
         "time_format": int(not stress),
         "battery_level": 100 if stress else 78,
         "battery_state": 3 if stress else 0,
-        "screen_height": 2400,
+        "screen_height": height,
         "screen_width": 1080,
     }
     ctx["lc_power"] = expr(root.find("Var[@name='lc_power']").get("expression"))(ctx)

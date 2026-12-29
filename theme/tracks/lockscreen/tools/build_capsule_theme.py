@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from io import BytesIO
@@ -12,10 +13,11 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import build_photo_theme as base
+from capsule_gallery import gallery
 from capsule_layout import CLASSIC_INKS, INK, make_layout
 from capsule_preview import sample
 from capsule_styles import STYLES
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps, ImageStat
 
 FONTS = {
     "lc_bold.otf": "SourceHanSansCN-Bold.otf",
@@ -31,7 +33,41 @@ def scaled_name(raw, preview):
         return f"{int(preview)}-{im.width}x{im.height}"
 
 
-def prepare(work, paths, fonts):
+def smart_center(photo, target):
+    """Favor detailed regions, with a center bias. No subject or face recognition."""
+    # Score a small grayscale copy. Only one axis will be cropped by fit().
+    gray = photo.convert("L")
+    gray.thumbnail((192, 192))
+    if min(gray.size) < 8:
+        return (0.5, 0.5)
+    edges = gray.filter(ImageFilter.FIND_EDGES)
+    horizontal = gray.width / gray.height > target[0] / target[1]
+    if not horizontal:
+        edges = edges.transpose(Image.Transpose.TRANSPOSE)
+    ratio = target[0] / target[1] if horizontal else target[1] / target[0]
+    span = round(edges.height * ratio)
+    free = edges.width - span
+    if free < 4 or span < 3:
+        return (0.5, 0.5)
+    # Ignore the artificial frame produced by the edge filter.
+    weights = (
+        edges.crop((1, 1, edges.width - 1, edges.height - 1))
+        .resize((edges.width, 1), Image.Resampling.BOX)
+        .tobytes()
+    )
+
+    if not any(weights):
+        return (0.5, 0.5)
+
+    def score(i):
+        region = weights[i : i + span]
+        return sum(region) * (1 - 0.22 * (2 * i / free - 1) ** 2) - 0.001 * abs(2 * i - free)
+
+    offset = max(range(free + 1), key=score) / free
+    return (offset, 0.5) if horizontal else (0.5, offset)
+
+
+def prepare(work, paths, fonts, smart=False, preview_only=False):
     """Recreate the unshaded album crops used in the original design study."""
     frames = work / "frames"
     frames.mkdir()
@@ -55,12 +91,17 @@ def prepare(work, paths, fonts):
             for n in wall.namelist()
             if n.endswith("/oppo_default_keyguard_wallpaper.png")
         )
+    if preview_only:
+        ratios = {"20x9"}
+        sizes = set()
     for index, path in enumerate(paths, 1):
         with Image.open(path) as src:
             photo = ImageOps.exif_transpose(src).convert("RGB")
         for ratio in sorted(ratios):
             h, w = map(int, ratio.split("x"))
-            crop = ImageOps.fit(photo, (1080, round(1080 * h / w)), Image.Resampling.LANCZOS)
+            size = (1080, round(1080 * h / w))
+            center = smart_center(photo, size) if smart else (0.5, 0.5)
+            crop = ImageOps.fit(photo, size, Image.Resampling.LANCZOS, centering=center)
             suffix = "" if ratio == "20x9" else "_" + ratio
             name = (
                 f"default_lock_wallpaper{suffix}.png"
@@ -153,7 +194,6 @@ def frame_path(index):
 
 def album_inks(work, count):
     """Pick lunar ink from the actual crop, keeping it stable across screen ratios."""
-    from PIL import ImageStat
 
     inks = []
     for idx in range(1, count + 1):
@@ -178,17 +218,30 @@ def main():
         help="Reserve space for the MT2110 lock and face indicators",
     )
     parser.add_argument("--title")
-    parser.add_argument("--style", choices=list(STYLES), help="Choose a layout with icon clearance")
+    parser.add_argument(
+        "--smart-crop", action="store_true", help="Favor detail-rich regions when cropping"
+    )
+    parser.add_argument(
+        "--preview-only", action="store_true", help="Render only the 1080 x 2400 comparison"
+    )
+    parser.add_argument(
+        "--style", choices=[*STYLES, "all"], help="Choose a layout with icon clearance"
+    )
     args = parser.parse_args()
     if not args.style and len(args.photos) != 3:
         parser.error("Use --style S for a different album size")
-    style = args.style or "S"
+    styles = list(STYLES) if args.style == "all" else [args.style or "S"]
     avoid = bool(args.style or args.avoid_lock_icon)
     prefix = "三景" if len(args.photos) == 3 else f"{len(args.photos)}景"
-    default_title = prefix + STYLES[style].TITLE if avoid else "三景稻穗居中"
-    title = default_title if args.title is None else args.title.strip()
+    title = args.title.strip() if args.title is not None else prefix
     if not title or "/" in title or "\\" in title or not title.isprintable():
         parser.error("Provide a printable theme title without path separators")
+    titles = {
+        key: title
+        if args.title is not None and len(styles) == 1
+        else title + (STYLES[key].TITLE if avoid else "稻穗居中")
+        for key in styles
+    }
     if hashlib.sha256(base.TEMPLATE.read_bytes()).hexdigest() != base.TEMPLATE_SHA:
         parser.error("Expected the original v4 theme export")
     for src in [*args.photos, *(args.fonts / file for file in FONTS.values())]:
@@ -198,35 +251,52 @@ def main():
     output.mkdir(mode=0o700, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         work = Path(tmp)
-        sizes = prepare(work, args.photos, args.fonts)
+        sizes = prepare(work, args.photos, args.fonts, args.smart_crop, args.preview_only)
         inks = album_inks(work, len(args.photos)) if args.style else CLASSIC_INKS
-        flags = "".join("1" if ink == INK else "0" for ink in inks)
-        manifest = make_layout("20x9", avoid, style, inks)
-        previews = [
-            {"src": frame_path(i), "file": f"photo-{i}.jpg", "layers": sample(manifest, i)}
-            for i in range(1, len(inks) + 1)
-        ]
-        previews.append(
-            {"src": frame_path(1), "file": "stress.jpg", "layers": sample(manifest, 1, True)}
+        batch = Path(
+            tempfile.mkdtemp(
+                prefix=(title if len(styles) > 1 else titles[styles[0]]) + "-", dir=output
+            )
         )
-        (work / "samples.json").write_text(json.dumps(previews))
-        subprocess.run(
-            [work / "render", str(int(avoid)), flags, style, *sizes], check=True, cwd=work
-        )
-        data = package(work, title, avoid, style, inks)
-        with ZipFile(BytesIO(data)) as theme:
-            if theme.testzip():
-                raise ValueError("Invalid theme archive")
-            with ZipFile(BytesIO(theme.read(base.LOCK))) as lock:
-                if lock.testzip() or len(lock.namelist()) != len(set(lock.namelist())):
-                    raise ValueError("Invalid lockstyle archive")
-        folder = Path(tempfile.mkdtemp(prefix=title + "-", dir=output))
-        out = folder / (title + "_6.theme")
-        shutil.copyfile(work / "preview.jpg", folder / "preview.jpg")
-        for spec in previews:
-            shutil.copyfile(work / spec["file"], folder / spec["file"])
-        out.write_bytes(data)
-        print(out)
+        for key, name in titles.items():
+            folder = batch / key if len(styles) > 1 else batch
+            folder.mkdir(exist_ok=True)
+            render_style(work, folder, key, avoid, inks, sizes)
+            if not args.preview_only:
+                out = folder / (name + "_6.theme")
+                write_theme(work, out, name, avoid, key, inks)
+                print(out, flush=True)
+        page = gallery(batch, titles, len(inks))
+        print(page, file=sys.stdout if args.preview_only else sys.stderr)
+
+
+def render_style(work, folder, style, avoid, inks, sizes):
+    flags = "".join("1" if ink == INK else "0" for ink in inks)
+    (work / "preview.jpg").unlink(missing_ok=True)
+    manifest = make_layout("20x9", avoid, style, inks)
+    previews = [
+        {"src": frame_path(i), "file": f"photo-{i}.jpg", "layers": sample(manifest, i)}
+        for i in range(1, len(inks) + 1)
+    ]
+    previews.append(
+        {"src": frame_path(1), "file": "stress.jpg", "layers": sample(manifest, 1, True)}
+    )
+    (work / "samples.json").write_text(json.dumps(previews))
+    subprocess.run([work / "render", str(int(avoid)), flags, style, *sizes], check=True, cwd=work)
+    shutil.copyfile(work / "preview.jpg", folder / "preview.jpg")
+    for spec in previews:
+        shutil.copyfile(work / spec["file"], folder / spec["file"])
+
+
+def write_theme(work, out, title, avoid, style, inks):
+    data = package(work, title, avoid, style, inks)
+    with ZipFile(BytesIO(data)) as theme:
+        if theme.testzip():
+            raise ValueError("Invalid theme archive")
+        with ZipFile(BytesIO(theme.read(base.LOCK))) as lock:
+            if lock.testzip() or len(lock.namelist()) != len(set(lock.namelist())):
+                raise ValueError("Invalid lockstyle archive")
+    out.write_bytes(data)
 
 
 if __name__ == "__main__":

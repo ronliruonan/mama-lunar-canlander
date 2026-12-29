@@ -9,9 +9,9 @@ from zipfile import ZipFile
 from build_capsule_theme import FONTS
 from build_photo_theme import LOCK
 from capsule_layout import INK
-from capsule_preview import expr
+from capsule_preview import expr, sample
 from capsule_styles import STYLES
-from PIL import Image
+from PIL import Image, ImageFont
 
 
 def check_centered(root, height, avoid_lock_icon):
@@ -37,12 +37,38 @@ def check_centered(root, height, avoid_lock_icon):
             assert node.get("y") == top
 
 
+def check_bounds(manifest, height, fonts):
+    """Check approximate glyph bounds, including long English weekday and 12 h marker."""
+    for stress in (False, True):
+        boxes = []
+        for item in sample(manifest, 1, stress, height):
+            x, y = item["x"], item["y"]
+            if "src" in item:
+                if not item["src"].startswith(("lc_grain", "lc_b")):
+                    continue
+                box = (x, y, x + item["w"], y + item["h"])
+            else:
+                if item["text"].endswith("%"):
+                    continue  # Contained within the capsule.
+                font = ImageFont.truetype(BytesIO(fonts[item["bold"]]), item["size"])
+                a, b, c, d = font.getbbox(item["text"])
+                left = x - item["anchor"] * (c - a)
+                box = (left, y - (d - b) / 2, left + (c - a), y + (d - b) / 2)
+            l, t, r, b = box
+            assert l >= 0 and r <= 1080 and t >= 250 and b <= height - 300, (height, item, box)
+            for x0, y0, x1, y1 in boxes:
+                assert r <= x0 or l >= x1 or b <= y0 or t >= y1, (height, item, box, boxes)
+            boxes.append(box)
+
+
 def audit(out, legacy_row=False, avoid_lock_icon=False, style=None, count=3):
     assert count >= 1
     nchecks = 0
     with ZipFile(out) as z, ZipFile(BytesIO(z.read(LOCK))) as lock:
         assert len(set(lock.namelist())) == len(lock.namelist())
         assert all(lock.getinfo("advance/" + name).file_size > 0 for name in FONTS)
+        if style:
+            fonts = [lock.read("advance/lc_heavy.otf"), lock.read("advance/lc_bold.otf")]
         names = [n for n in lock.namelist() if n.endswith("manifest.xml")]
         assert len(names) == 12
         for file in names:
@@ -56,6 +82,8 @@ def audit(out, legacy_row=False, avoid_lock_icon=False, style=None, count=3):
                 assert root.find("Image[@src='lc_grain.png']") is not None
             ratio = file.split("/")[-2] if file.count("/") > 1 else "20x9"
             h, w = map(int, ratio.split("x"))
+            if style:
+                check_bounds(lock.read(file), round(1080 * h / w), fonts)
             if style and style != "S":
                 for n in root.findall("DateTime"):
                     y = expr(n.get("y"))({"screen_height": round(1080 * h / w)})
