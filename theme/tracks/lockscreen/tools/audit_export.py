@@ -215,8 +215,14 @@ def main():
                 assert date.get("textExp") == "ifelse(#month_lunar_leap,'闰','')+@lc_month_text+@lc_day_text"
                 if not (args.smart_colors or args.natural):
                     clocks = {n.get("format"): n.get("visibility") for n in root.findall("DateTime")}
-                    assert clocks["HH:mm"] == "#time_format"
-                    assert clocks["hh:mm"] == "not(#time_format)"
+                    if "mm" in clocks:
+                        assert clocks["mm"] is None
+                        assert clocks["HH"] == "#time_format"
+                        assert clocks["hh"] == "not(#time_format)"
+                        assert "HH:mm" not in clocks and "hh:mm" not in clocks
+                    else:
+                        assert clocks["HH:mm"] == "#time_format"
+                        assert clocks["hh:mm"] == "not(#time_format)"
                 if args.interaction:
                     support = root.findall("SupportPictorialButton")
                     assert len(support) == 1 and support[0].get("visibility") == "0", name

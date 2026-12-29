@@ -275,36 +275,90 @@ void icons(int s) {
 
     savePNG(b, F(@"lc_mark%d", s));
 }
+static void fade(int top, int bottom, int ink, double a, double b) {
+    NSGradient *g = [[NSGradient alloc] initWithStartingColor:color(ink, a)
+                                                 endingColor:color(ink, b)];
+    [g drawInRect:NSMakeRect(0, height - bottom, 1080, bottom - top) angle:-90];
+}
+
+#import "capsule_styles/split.h"
+
+// Scale the decorative layer only. The photo is already cropped to the exact screen ratio.
+static void decorate(char style) {
+    double actual = height, factor = actual / 2400.;
+    [NSGraphicsContext saveGraphicsState];
+    NSAffineTransform *tr = [NSAffineTransform transform];
+    [tr scaleXBy:1 yBy:factor];
+    [tr concat];
+    height = 2400;
+    double shift = MAX(0, 260 / factor - 260);
+    switch (style) {
+    case 'B': splitArt(shift); break;
+    default: abort();
+    }
+    height = actual;
+    [NSGraphicsContext restoreGraphicsState];
+}
+
+static void samples(void) {
+    NSData *data = [NSData dataWithContentsOfFile:@"samples.json"];
+    NSArray *plans = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+    if (!plans.count)
+        abort();
+    for (NSDictionary *plan in plans) {
+        @autoreleasepool {
+            height = 2400;
+            NSBitmapImageRep *b = start(1080, height);
+            photo(F(@"art/%@", plan[@"src"]), 0, 0, 1080, height, 0);
+            for (NSDictionary *layer in plan[@"layers"]) {
+                double x = [layer[@"x"] doubleValue], y = [layer[@"y"] doubleValue];
+                if (layer[@"src"])
+                    photo(F(@"art/%@", layer[@"src"]), x, y, [layer[@"w"] doubleValue],
+                          [layer[@"h"] doubleValue], 0);
+                else
+                    type(layer[@"text"], [layer[@"bold"] boolValue] ? THICK : HEAVY,
+                         [layer[@"size"] doubleValue], x, y, [layer[@"anchor"] doubleValue], 0,
+                         [layer[@"ink"] intValue]);
+            }
+            finish(b, plan[@"file"]);
+        }
+    }
+}
+
 // The XML uses the same per-photo ink decision as this local contrast pass.
-void frame(NSString *file, BOOL avoidLock, NSString *inks) {
+void frame(NSString *file, BOOL avoidLock, NSString *inks, char style) {
     NSString *src = F(@"frames/%@", file);
     NSImage *im = [[NSImage alloc] initWithContentsOfFile:src];
     height = [im.representations.firstObject pixelsHigh];
     NSBitmapImageRep *b = start(1080, height);
     photo(src, 0, 0, 1080, height, 0);
-    int index = [file hasPrefix:@"lcphoto"] ? [[file substringFromIndex:7] intValue] : 1;
-    BOOL darkInk = [inks characterAtIndex:index - 1] == '1';
-    double factor = height / 2400.;
-    int shift = avoidLock ? MAX(120, 270 - (int)height / 16) : 0;
-    int dateShift = avoidLock ? shift + 10 : 0;
-    veil(b, 130, 950, round(144 * factor) + shift, round(371 * factor) + shift, YES);
-    if (avoidLock) {
-        veil(b, 215, 865, round(356 * factor) + shift, round(464 * factor) + shift, YES);
-        veil(b, 265, 815, round(469 * factor) + dateShift, round(549 * factor) + dateShift, YES);
-    } else if (index == 2) {
-        // A single feathered pass on the date instead of the mockup's two passes.
-        veil(b, 265, 815, round(469 * factor), round(549 * factor), YES);
+    if (style != 'S') {
+        decorate(style);
     } else {
-        veil(b, 51, 1030, round(389 * factor), round(558 * factor), YES);
+        int index = [file hasPrefix:@"lcphoto"] ? [[file substringFromIndex:7] intValue] : 1;
+        BOOL darkInk = [inks characterAtIndex:index - 1] == '1';
+        double factor = height / 2400.;
+        int shift = avoidLock ? MAX(120, 270 - (int)height / 16) : 0;
+        int dateShift = avoidLock ? shift + 10 : 0;
+        veil(b, 130, 950, round(144 * factor) + shift, round(371 * factor) + shift, YES);
+        if (avoidLock) {
+            veil(b, 215, 865, round(356 * factor) + shift, round(464 * factor) + shift, YES);
+            veil(b, 265, 815, round(469 * factor) + dateShift, round(549 * factor) + dateShift, YES);
+        } else if (index == 2) {
+            // A single feathered pass on the date instead of the mockup's two passes.
+            veil(b, 265, 815, round(469 * factor), round(549 * factor), YES);
+        } else {
+            veil(b, 51, 1030, round(389 * factor), round(558 * factor), YES);
+            if (darkInk)
+                veil(b, 332, 760, round(370 * factor), round(534 * factor), YES);
+        }
+        veil(b, 284, 796, round(1598 * factor), round(1682 * factor), NO);
         if (darkInk)
-            veil(b, 332, 760, round(370 * factor), round(534 * factor), YES);
+            veil(b, 300, 715, round(1780 * factor), round(1930 * factor), YES);
+        else
+            veil(b, 76, 1004, round(1780 * factor), round(1996 * factor), NO);
+        blurUnder(b, NSMakeRect(391, height - round(618 * factor) - dateShift - 50, 298, 100));
     }
-    veil(b, 284, 796, round(1598 * factor), round(1682 * factor), NO);
-    if (darkInk)
-        veil(b, 300, 715, round(1780 * factor), round(1930 * factor), YES);
-    else
-        veil(b, 76, 1004, round(1780 * factor), round(1996 * factor), NO);
-    blurUnder(b, NSMakeRect(391, height - round(618 * factor) - dateShift - 50, 298, 100));
 
     // The sample is rendered separately. Real date, time and level stay live.
     if ([file isEqualToString:@"default_lock_wallpaper.png"])
@@ -358,8 +412,9 @@ void scaled(NSString *spec) {
 }
 int main(int argc, const char **argv) {
     @autoreleasepool {
-        if (argc < 3)
+        if (argc < 4)
             return 1;
+        char style = argv[3][0];
         BOOL avoidLock = atoi(argv[1]) != 0;
         for (NSString *weight in @[ @"Bold", @"Heavy" ]) {
             NSString *name = F(@"SourceHanSansCN-%@", weight);
@@ -387,11 +442,16 @@ int main(int argc, const char **argv) {
         for (NSString *file in [NSFileManager.defaultManager contentsOfDirectoryAtPath:@"frames"
                                                                                  error:nil]) {
             @autoreleasepool {
-                frame(file, avoidLock, [NSString stringWithUTF8String:argv[2]]);
+                frame(file, avoidLock, [NSString stringWithUTF8String:argv[2]], style);
             }
         }
-        preview(avoidLock, argv[2][0] == '1');
-        for (int i = 3; i < argc; i++) {
+        samples();
+        if (style == 'S')
+            preview(avoidLock, argv[2][0] == '1');
+        else if (![NSFileManager.defaultManager copyItemAtPath:@"photo-1.jpg"
+                                                       toPath:@"preview.jpg" error:nil])
+            abort();
+        for (int i = 4; i < argc; i++) {
             @autoreleasepool {
                 scaled([NSString stringWithUTF8String:argv[i]]);
             }

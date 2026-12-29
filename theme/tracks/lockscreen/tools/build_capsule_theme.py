@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 import shutil
 import subprocess
 import tempfile
@@ -12,6 +13,7 @@ from zipfile import ZipFile
 
 import build_photo_theme as base
 from capsule_layout import CLASSIC_INKS, INK, make_layout
+from capsule_preview import sample
 from capsule_styles import STYLES
 from PIL import Image, ImageOps
 
@@ -199,7 +201,18 @@ def main():
         sizes = prepare(work, args.photos, args.fonts)
         inks = album_inks(work, len(args.photos)) if args.style else CLASSIC_INKS
         flags = "".join("1" if ink == INK else "0" for ink in inks)
-        subprocess.run([work / "render", str(int(avoid)), flags, *sizes], check=True, cwd=work)
+        manifest = make_layout("20x9", avoid, style, inks)
+        previews = [
+            {"src": frame_path(i), "file": f"photo-{i}.jpg", "layers": sample(manifest, i)}
+            for i in range(1, len(inks) + 1)
+        ]
+        previews.append(
+            {"src": frame_path(1), "file": "stress.jpg", "layers": sample(manifest, 1, True)}
+        )
+        (work / "samples.json").write_text(json.dumps(previews))
+        subprocess.run(
+            [work / "render", str(int(avoid)), flags, style, *sizes], check=True, cwd=work
+        )
         data = package(work, title, avoid, style, inks)
         with ZipFile(BytesIO(data)) as theme:
             if theme.testzip():
@@ -210,6 +223,8 @@ def main():
         folder = Path(tempfile.mkdtemp(prefix=title + "-", dir=output))
         out = folder / (title + "_6.theme")
         shutil.copyfile(work / "preview.jpg", folder / "preview.jpg")
+        for spec in previews:
+            shutil.copyfile(work / spec["file"], folder / spec["file"])
         out.write_bytes(data)
         print(out)
 

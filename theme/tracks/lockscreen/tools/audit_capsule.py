@@ -1,10 +1,7 @@
 """Check a capsule theme and simulate its display conditions without a device."""
 
 import argparse
-import ast
-import operator
 import xml.etree.ElementTree as ET
-from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
@@ -12,45 +9,9 @@ from zipfile import ZipFile
 from build_capsule_theme import FONTS
 from build_photo_theme import LOCK
 from capsule_layout import INK
+from capsule_preview import expr
 from capsule_styles import STYLES
 from PIL import Image
-
-
-def case(*a):
-    return next((a[i + 1] for i in range(0, len(a) - 1, 2) if a[i]), a[-1])
-
-
-ops = {
-    "eq": operator.eq,
-    "lt": operator.lt,
-    "ge": operator.ge,
-    "le": operator.le,
-    "ifelse": case,
-    "round": lambda n: int(n + 0.5),
-    "max": max,
-}
-
-
-@lru_cache(None)
-def expr(src):
-    """Interpret only the small set of operations used by this preset."""
-
-    def tree(n):
-        if isinstance(n, ast.Constant):
-            return lambda ctx: n.value
-        if isinstance(n, ast.Name):
-            return lambda ctx: ctx[n.id]
-        if isinstance(n, ast.BinOp):
-            f = {ast.Mult: operator.mul, ast.Add: operator.add}[type(n.op)]
-            left, right = tree(n.left), tree(n.right)
-            return lambda ctx: f(left(ctx), right(ctx))
-        if isinstance(n, ast.Call):
-            f = ops[n.func.id]
-            args = [tree(a) for a in n.args]
-            return lambda ctx: f(*(a(ctx) for a in args))
-        raise AssertionError(n)
-
-    return tree(ast.parse(src.replace("#", ""), mode="eval").body)
 
 
 def check_centered(root, height, avoid_lock_icon):
@@ -87,16 +48,21 @@ def audit(out, legacy_row=False, avoid_lock_icon=False, style=None, count=3):
         for file in names:
             root = ET.fromstring(lock.read(file))
             assert b"shadow" not in lock.read(file)
-            assert root.find("Image[@src='lc_grain.png']") is not None
+            formats = ["HH", "hh", "mm"] if style == "B" else ["HH:mm", "hh:mm"]
             assert [n.get("format") for n in root.findall("DateTime")] == [
-                "HH:mm",
-                "hh:mm",
+                *formats,
                 "EEEE",
                 "yyyy年M月d日",
             ]
+            if style in (None, "S"):
+                assert root.find("Image[@src='lc_grain.png']") is not None
             ratio = file.split("/")[-2] if file.count("/") > 1 else "20x9"
             h, w = map(int, ratio.split("x"))
-            if not legacy_row:
+            if style and style != "S":
+                for n in root.findall("DateTime"):
+                    y = expr(n.get("y"))({"screen_height": round(1080 * h / w)})
+                    assert y - int(n.get("size")) * 0.42 >= 255
+            elif not legacy_row:
                 check_centered(root, round(1080 * h / w), avoid_lock_icon or style == "S")
             for n in root:
                 for attr in ("src", "typeface"):

@@ -1,3 +1,3 @@
-from . import classic
+from . import classic, split
 
-STYLES = {"S": classic}
+STYLES = {"S": classic, "B": split}
