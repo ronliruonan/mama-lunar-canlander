@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check the three-photo preset and simulate its display conditions without a device."""
 
 import argparse
@@ -52,7 +51,24 @@ def expr(src):
     return tree(ast.parse(src.replace("#", ""), mode="eval").body)
 
 
-def audit(out):
+def check_centered(root, height):
+    scale = min(1, height / 2400)
+    assert root.find("Image[@src='lc_bar.png']") is None
+    for node, (cy, size) in zip(
+        root.findall("DateTime"), [(246, 256), (246, 256), (411, 104), (510, 68)]
+    ):
+        assert node.get("align") == node.get("alignV") == "center"
+        assert node.get("x") == "540" and int(node.get("size")) == round(size * scale)
+        assert node.get("y") == f"#screen_height*{cy / 2400:.8f}"
+    for node in root:
+        if "#battery_level" in node.get("visibility", ""):
+            top = f"#screen_height*{618 / 2400:.8f}"
+            if node.tag == "Image":
+                top += f"-{int(node.get('h')) // 2}"
+            assert node.get("y") == top
+
+
+def audit(out, legacy_row=False):
     nchecks = 0
     with ZipFile(out) as z, ZipFile(BytesIO(z.read(LOCK))) as lock:
         assert len(set(lock.namelist())) == len(lock.namelist())
@@ -71,6 +87,8 @@ def audit(out):
             ]
             ratio = file.split("/")[-2] if file.count("/") > 1 else "20x9"
             h, w = map(int, ratio.split("x"))
+            if not legacy_row:
+                check_centered(root, round(1080 * h / w))
             for n in root:
                 for attr in ("src", "typeface"):
                     if attr in n.attrib:
@@ -117,8 +135,8 @@ def audit(out):
                 if "#battery_level" in n.get("visibility", "")
             ]
             for state in range(4):
-                for level in range(0, 102):
-                    c = dict(battery_state=state, battery_level=level)
+                for level in range(102):
+                    c = {"battery_state": state, "battery_level": level}
                     c["lc_power"] = power(c)
                     active = [n for n, f in layers if f(c)]
                     if not 1 <= level <= 100:
@@ -129,10 +147,10 @@ def audit(out):
                     assert len(active) == (4 if mode else 3)
                     bg, fill, *markers, t = active
                     assert bg.get("src").startswith("lc_b" + str(mode) + "w")
-                    assert fill.get("src") == "lc_fill%d.png" % mode
+                    assert fill.get("src") == f"lc_fill{mode}.png"
                     assert expr(fill.get("w"))(c) == max(1, round(level * 0.6))
                     if mode:
-                        assert markers[0].get("src") == "lc_mark%d.png" % mode
+                        assert markers[0].get("src") == f"lc_mark{mode}.png"
                     assert t.tag == "Text" and t.get("textExp") == "int(#battery_level)+'%'"
                     assert int(t.get("size")) == round(68 * min(1, round(1080 * h / w) / 2400))
                     nchecks += 1
@@ -147,6 +165,12 @@ def audit(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("theme", type=Path)
+    parser.add_argument(
+        "--legacy-row",
+        action="store_true",
+        help="Skip centered layout checks for the original side-by-side preset",
+    )
     if not __debug__:
         parser.error("Run without -O so assertions are enabled")
-    audit(parser.parse_args().theme)
+    args = parser.parse_args()
+    audit(args.theme, args.legacy_row)

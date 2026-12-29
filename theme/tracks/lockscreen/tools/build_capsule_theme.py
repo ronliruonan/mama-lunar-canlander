@@ -1,4 +1,4 @@
-"""Rebuild the tested three-photo, 68px battery capsule variant on macOS."""
+"""Build the centered three-photo lockscreen with a live battery capsule on macOS."""
 
 import argparse
 import hashlib
@@ -42,15 +42,15 @@ def make_layout(ratio):
         return f"#screen_height*{y / 2400:.8f}"
 
     def txt(x, y, size, color=INK, align="center", font=HEAVY, show=None, fmt=None, expr=None):
-        a = dict(
-            x=str(x),
-            y=cy(y),
-            size=str(round(size * scale)),
-            align=align,
-            alignV="center",
-            color=color,
-            typeface=font,
-        )
+        a = {
+            "x": str(x),
+            "y": cy(y),
+            "size": str(round(size * scale)),
+            "align": align,
+            "alignV": "center",
+            "color": color,
+            "typeface": font,
+        }
         if show:
             a["visibility"] = show
         if fmt:
@@ -60,19 +60,23 @@ def make_layout(ratio):
         return ET.SubElement(r, "DateTime" if fmt else "Text", a)
 
     def img(name, x, y, w, h, show=None):
-        a = dict(
-            src="lc_" + name + ".png", x=str(x), y=cy(y) + "-" + str(h // 2), w=str(w), h=str(h)
-        )
+        a = {
+            "src": "lc_" + name + ".png",
+            "x": str(x),
+            "y": cy(y) + "-" + str(h // 2),
+            "w": str(w),
+            "h": str(h),
+        }
         if show:
             a["visibility"] = show
         ET.SubElement(r, "Image", a)
 
-    txt(540, 255, 298, show="#time_format", fmt="HH:mm")
-    txt(514, 255, 298, show="not(#time_format)", fmt="hh:mm")
-    txt(969, 303, 44, show="not(#time_format)", expr="ifelse(#ampm,'下午','上午')")
-    txt(54, 439, 113, "#A3201B", "left", fmt="EEEE")
-    txt(1026, 440, 76, INK, "right", BOLD, fmt="yyyy年M月d日")
-    img("bar", 420, 440, 4, round(72 * scale))
+    # Give localized weekday names their own full-width row.
+    txt(540, 246, 256, show="#time_format", fmt="HH:mm")
+    txt(540, 246, 256, show="not(#time_format)", fmt="hh:mm")
+    txt(969, 293, 44, show="not(#time_format)", expr="ifelse(#ampm,'下午','上午')")
+    txt(540, 411, 104, "#A3201B", fmt="EEEE")
+    txt(540, 510, 68, font=BOLD, fmt="yyyy年M月d日")
     img("grain", 270, 1640, 540, 100)
     for visible, color in [("le(#lc_album,2)", "#FFFFFF"), ("eq(#lc_album,3)", INK)]:
         for leap, size in [(0, 220), (1, 184)]:
@@ -86,6 +90,7 @@ def make_layout(ratio):
         type="number",
         expression="ifelse(eq(#battery_state,3),3,eq(#battery_state,1),2,lt(#battery_level,20),1,0)",
     )
+    battery_y = 618
     for st, w, variant in [
         (0, 298, "lt"),
         (0, 338, "eq"),
@@ -98,13 +103,13 @@ def make_layout(ratio):
         if variant:
             show += f"*{variant}(#battery_level,100)"
         x = (1080 - w) // 2
-        img(f"b{st}w{w}", x, 590, w, 100, show)
-        img(f"fill{st}", x + 36, 590, "max(1,round(#battery_level*0.6))", 28, show)
+        img(f"b{st}w{w}", x, battery_y, w, 100, show)
+        img(f"fill{st}", x + 36, battery_y, "max(1,round(#battery_level*0.6))", 28, show)
         if st:
-            img(f"mark{st}", x + 28, 590, 84, 44, show)
+            img(f"mark{st}", x + 28, battery_y, 84, 44, show)
         txt(
             671 if st else 591,
-            590,
+            battery_y,
             68,
             "#FFFFFF",
             "center",
@@ -242,7 +247,7 @@ def main():
         required=True,
         help="Source Han Sans CN Bold, Heavy and license directory",
     )
-    parser.add_argument("--title", default="三景稻穗电量")
+    parser.add_argument("--title", default="三景稻穗居中")
     args = parser.parse_args()
     title = args.title.strip()
     if not title or "/" in title or "\\" in title or not title.isprintable():

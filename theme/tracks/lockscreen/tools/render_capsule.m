@@ -275,7 +275,7 @@ void icons(int s) {
 
     savePNG(b, F(@"lc_mark%d", s));
 }
-// Tuned for the tested order. The second sky needs no lift and the third foreground is light.
+// Tuned for the tested order. The second date straddles the sky and the dark disc.
 void frame(NSString *file) {
     NSString *src = F(@"frames/%@", file);
     NSImage *im = [[NSImage alloc] initWithContentsOfFile:src];
@@ -285,14 +285,20 @@ void frame(NSString *file) {
     int p = [file hasPrefix:@"lcphoto2"] ? 1 : ([file hasPrefix:@"lcphoto3"] ? 2 : 0);
     double factor = height / 2400.;
     veil(b, 130, 950, round(144 * factor), round(371 * factor), YES);
-    if (p != 1)
-        veil(b, 51, 1030, round(396 * factor), round(493 * factor), YES);
+    if (p == 1) {
+        // A single feathered pass on the date instead of the mockup's two passes.
+        veil(b, 265, 815, round(469 * factor), round(549 * factor), YES);
+    } else {
+        veil(b, 51, 1030, round(389 * factor), round(558 * factor), YES);
+        if (p == 2)
+            veil(b, 332, 760, round(370 * factor), round(534 * factor), YES);
+    }
     veil(b, 284, 796, round(1598 * factor), round(1682 * factor), NO);
     if (p == 2)
         veil(b, 300, 715, round(1780 * factor), round(1930 * factor), YES);
     else
         veil(b, 76, 1004, round(1780 * factor), round(1996 * factor), NO);
-    blurUnder(b, NSMakeRect(391, height - round(590 * factor) - 50, 298, 100));
+    blurUnder(b, NSMakeRect(391, height - round(618 * factor) - 50, 298, 100));
 
     // The sample is rendered separately. Real date, time and level stay live.
     if ([file isEqualToString:@"default_lock_wallpaper.png"])
@@ -305,15 +311,14 @@ void preview(void) {
     height = 2400;
     NSBitmapImageRep *b = start(1080, height);
     photo(@"art/default_lock_wallpaper.png", 0, 0, 1080, height, 0);
-    type(@"10:30", HEAVY, 298, 540, 255, .5, -6, INK);
-    type(@"星期四", HEAVY, 113, 54, 439, 0, 0, 0xa3201b);
-    type(@"2026年10月29日", THICK, 76, 1026, 440, 1, -1, INK);
-    box(420, 404, 4, 72, 2, INK, .6);
+    type(@"10:30", HEAVY, 256, 540, 246, .5, -6, INK);
+    type(@"星期四", HEAVY, 104, 540, 411, .5, 0, 0xa3201b);
+    type(@"2026年10月29日", THICK, 68, 540, 510, .5, 0, INK);
     type(@"农历", HEAVY, 84, 540, 1640, .5, 10, 0xffedc0);
     sprig(413, 1640, -1, 0xffedc0);
     sprig(667, 1640, 1, 0xffedc0);
     type(@"九月二十", HEAVY, 220, 540, 1888, .5, 4, WHITE);
-    int left = 391, x = left + 28, y = 590, width = 298;
+    int left = 391, x = left + 28, y = 618, width = 298;
     box(left, y - 50, width, 100, 50, 0x141414, .60);
     NSBezierPath *border =
         [NSBezierPath bezierPathWithRoundedRect:NSMakeRect(left + .5, height - y - 49.5, width - 1, 99)
@@ -370,10 +375,6 @@ int main(int argc, const char **argv) {
         sprig(397, 50, 1, 0xffedc0);
         type(@"农历", HEAVY, 84, 270, 50, .5, 10, 0xffedc0);
         savePNG(grain, @"lc_grain");
-        height = 72;
-        NSBitmapImageRep *bar = start(4, 72);
-        box(0, 0, 4, 72, 2, INK, .6);
-        savePNG(bar, @"lc_bar");
         for (NSString *file in [NSFileManager.defaultManager contentsOfDirectoryAtPath:@"frames"
                                                                                  error:nil]) {
             @autoreleasepool {
