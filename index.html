@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="六款大字农历锁屏的静态设计展。切换三张生活照片，看不同排版如何呈现时间与农历。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="朝夕 · 六款农历锁屏设计">
+  <meta property="og:description" content="从天光到雾窗，换一张照片，看看你喜欢哪种排版。">
+  <meta property="og:image" content="https://ronliruonan.github.io/mama-lunar-canlander/overview.jpg">
+  <meta property="og:image:alt" content="天光、月白、暗房、长卷、雾窗和晴天六款农历锁屏效果图">
+  <title>朝夕 · 六款农历锁屏设计</title>
+  <link rel="icon" href="sun.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="compare" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="8" height="18" rx="2"/><rect x="14" y="3" width="8" height="18" rx="2"/>
+    </symbol>
+    <symbol id="tiles" viewBox="0 0 24 24">
+      <path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/>
+    </symbol>
+    <symbol id="padlock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/>
+    </symbol>
+    <symbol id="play-mark" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+    <symbol id="pause-mark" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="star" viewBox="0 0 20 20">
+      <path d="M10 0Q11.5 8.5 20 10Q11.5 11.5 10 20Q8.5 11.5 0 10Q8.5 8.5 10 0Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="system" viewBox="0 0 1080 2400">
+      <path fill="currentColor" d="M516 182h48v13a24 24 0 0 1-48 0Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="5" d="M528 181v-10a12 12 0 0 1 24 0v10"/>
+      <g transform="translate(966 2285)" fill="currentColor">
+        <path fill-rule="evenodd" d="M-31-13q0-6 6-6h9l6-8h20l6 8h9q6 0 6 6v31q0 6-6 6h-50q-6 0-6-6Z M-15 2a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+        <circle cy="2" r="10"/>
+      </g>
+    </symbol>
+  </svg>
+  <div class="wrap">
+    <header>
+      <h1><img width="54" height="46" src="sun.svg" alt="">朝夕<span>农历锁屏设计展</span></h1>
+      <button id="pair" class="action" aria-pressed="false" aria-controls="collection">
+        <svg class="icon" aria-hidden="true"><use href="#compare"/></svg><span>对比精选</span>
+      </button>
+    </header>
+
+    <section class="controls" aria-label="预览设置">
+      <div class="switches" role="group" aria-label="切换照片">
+        <button aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#tiles"/></svg>总览</button>
+        <button aria-pressed="false"><img src="thumb/1-1.jpg" alt="">屋檐</button>
+        <button aria-pressed="false"><img src="thumb/5-2.jpg" alt="">砂轮片</button>
+        <button aria-pressed="false"><img src="thumb/6-3.jpg" alt="">拌面</button>
+      </div>
+      <div class="actions">
+        <button id="icons" class="action" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#padlock"/></svg>模拟系统图标
+        </button>
+        <button id="play" class="action" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#play-mark"/></svg><span>轮换照片</span>
+        </button>
+      </div>
+    </section>
+
+    <main class="grid" id="collection" aria-label="锁屏款式">
+      <a class="card" href="img/1-1.jpg" data-style="1">
+        <span class="screen"><img src="thumb/1-1.jpg" width="540" height="1200" alt="天光 · 屋檐"></span>
+        <span class="caption"><small>01</small><strong>天光</strong><em><svg class="icon" aria-hidden="true"><use href="#star"/></svg>精选</em></span>
+        <span class="note">稻穗环着农历，留出整片天空</span>
+      </a>
+      <a class="card" href="img/2-2.jpg" data-style="2">
+        <span class="screen"><img src="thumb/2-2.jpg" width="540" height="1200" alt="月白 · 砂轮片"></span>
+        <span class="caption"><small>02</small><strong>月白</strong></span>
+        <span class="note">一扇月洞窗，一枚朱印</span>
+      </a>
+      <a class="card" href="img/3-3.jpg" data-style="3">
+        <span class="screen"><img src="thumb/3-3.jpg" width="540" height="1200" alt="暗房 · 拌面"></span>
+        <span class="caption"><small>03</small><strong>暗房</strong></span>
+        <span class="note">黑底大字，橙色双点</span>
+      </a>
+      <a class="card" href="img/4-1.jpg" data-style="4">
+        <span class="screen"><img src="thumb/4-1.jpg" width="540" height="1200" alt="长卷 · 屋檐"></span>
+        <span class="caption"><small>04</small><strong>长卷</strong></span>
+        <span class="note">沿着照片，从上往下读农历</span>
+      </a>
+      <a class="card" href="img/5-2.jpg" data-style="5">
+        <span class="screen"><img src="thumb/5-2.jpg" width="540" height="1200" alt="雾窗 · 砂轮片"></span>
+        <span class="caption"><small>05</small><strong>雾窗</strong><em><svg class="icon" aria-hidden="true"><use href="#star"/></svg>精选</em></span>
+        <span class="note">把时间与农历收进磨砂玻璃</span>
+      </a>
+      <a class="card" href="img/6-3.jpg" data-style="6">
+        <span class="screen"><img src="thumb/6-3.jpg" width="540" height="1200" alt="晴天 · 拌面"></span>
+        <span class="caption"><small>06</small><strong>晴天</strong></span>
+        <span class="note">方格纸上的拍立得</span>
+      </a>
+    </main>
+
+    <footer>
+      <span>点选款式放大<span class="keyboard-tip">，使用方向键切换款式和照片</span>。</span>
+      <a id="overview" href="overview.jpg" download="朝夕-六款锁屏总览.jpg">保存六款总览 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></a>
+      <span>静态效果图　·　1080 × 2400　·　图标位置为模拟</span>
+    </footer>
+    <noscript>开启 JavaScript 后可以切换照片和对比款式。</noscript>
+  </div>
+
+  <dialog aria-labelledby="name">
+    <div class="viewer">
+      <button class="closer" aria-label="关闭预览" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      <a id="big" target="_blank" rel="noopener" title="打开高清效果图"><span class="screen"><img width="1080" height="2400" alt=""></span></a>
+      <div class="details">
+        <div aria-live="polite" aria-atomic="true">
+          <p id="no"></p>
+          <h2 id="name"></h2>
+        </div>
+        <p id="desc"></p>
+        <div class="choice" role="group" aria-label="本款照片">
+          <button><img alt="屋檐"></button>
+          <button><img alt="砂轮片"></button>
+          <button><img alt="拌面"></button>
+        </div>
+        <div class="arrows">
+          <button id="prev"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>上一款</button>
+          <a id="full" target="_blank" rel="noopener">查看原图</a>
+          <button id="next">下一款<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
