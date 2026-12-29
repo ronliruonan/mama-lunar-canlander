@@ -49,11 +49,9 @@ def audit(out, legacy_row=False, avoid_lock_icon=False, style=None, count=3):
             root = ET.fromstring(lock.read(file))
             assert b"shadow" not in lock.read(file)
             formats = ["HH", "hh", "mm"] if style == "B" else ["HH:mm", "hh:mm"]
-            assert [n.get("format") for n in root.findall("DateTime")] == [
-                *formats,
-                "EEEE",
-                "yyyy年M月d日",
-            ]
+            date = ["EEEE", "yyyy年M月d日"]
+            expected = date + formats if style == "C" else formats + date
+            assert [n.get("format") for n in root.findall("DateTime")] == expected
             if style in (None, "S"):
                 assert root.find("Image[@src='lc_grain.png']") is not None
             ratio = file.split("/")[-2] if file.count("/") > 1 else "20x9"
