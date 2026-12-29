@@ -282,6 +282,7 @@ static void fade(int top, int bottom, int ink, double a, double b) {
 }
 
 #import "capsule_styles/split.h"
+#import "capsule_styles/paper.h"
 #import "capsule_styles/moon.h"
 
 // Scale the decorative layer only. The photo is already cropped to the exact screen ratio.
@@ -296,6 +297,7 @@ static void decorate(char style) {
     switch (style) {
     case 'B': splitArt(shift); break;
     case 'C': moonArt(shift); break;
+    case 'D': paperArt(shift); break;
     default: abort();
     }
     height = actual;
